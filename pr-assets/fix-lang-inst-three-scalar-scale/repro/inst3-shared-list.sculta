@@ -1,0 +1,2 @@
+_r = sphere(0.3, segs=8, rings=5)
+rocks = inst(_r, at=[(2*k, 0, 0) for k in range(3)], scale=[(1, 2, 3)], name="rock")

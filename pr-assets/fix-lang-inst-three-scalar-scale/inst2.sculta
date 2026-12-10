@@ -1,0 +1,2 @@
+_r = sphere(0.6, segs=32, rings=20) | mat("rock", color=(0.78, 0.52, 0.3))
+rocks = inst(_r, at=[(1.6*k - 0.8*(2 - 1), 0, 0) for k in range(2)], scale=[0.5 + 0.2*k for k in range(2)], name="rock")

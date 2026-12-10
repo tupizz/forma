@@ -1,0 +1,2 @@
+a = box(1,1,1) | mat("wood", color=(0.6,0.4,0.2))
+b = box(1,1,1, at=(2,0,0)) | mat("wood")

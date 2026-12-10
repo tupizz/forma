@@ -1,0 +1,4 @@
+_proto = box(1,2,1)
+a = _proto | group("house/floor")
+b = _proto | move(3,0,0)
+group("house/roof",["b"])

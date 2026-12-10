@@ -1,0 +1,1 @@
+NOTE: scene has 2 objects, but exported/rendered only the last part ('b') because --scene was not set. Pass --scene to export/render all 2 objects together.

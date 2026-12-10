@@ -1,0 +1,7 @@
+$ echo 'p = load("openbox.obj")' | sculta eval --allow-import-dir . -
+ERR: line 1: invariant violation on 'p': non-manifold result (WT=false, CW=true, NM=0, NMV=0, B=4, NaN=0); at (0.500, 0.500, 1.000) [4 bad edges, coplanar at z=1.000; extend cutter/overlap past z=1.000 by +0.020] (auto-rolled back)
+$ echo 'p = load("openbox.obj") | solidify(0.05)' | sculta eval --allow-import-dir . -
+OK [time masked] parts=1
+- p: V=16 F=14 WT=ok NM=0 B=0 g=0 vol=0.231 bbox=[0.00,0.00,0.00]..[1.00,1.00,1.00] size=[1.00,1.00,1.00]
+  tags: cavity(5) imported(5) outer(5) rim(4)
+diff: +p (vol=0.231)

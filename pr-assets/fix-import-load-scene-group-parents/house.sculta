@@ -1,0 +1,4 @@
+_proto = box(1,2,1)
+a = _proto | mat("floor", color=(0.85,0.55,0.25)) | group("house/floor")
+b = _proto | move(3,0,0) | mat("roof", color=(0.25,0.45,0.85))
+group("house/roof",["b"])
