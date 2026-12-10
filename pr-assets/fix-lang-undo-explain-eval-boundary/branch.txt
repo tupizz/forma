@@ -1,0 +1,6 @@
+$ sculta eval undo.sc
+ERR: line 3: undo(): nothing to undo (undo() reverts a whole earlier eval, not a line of this one; inside one script use checkpoint("x") ... rollback("x"))
+exit 1
+$ sculta eval --dialect compact undo.scc
+ERR: line 3: nothing to undo (undo reverts a whole earlier eval, not a line of this one; inside one script use ckpt TAG ... rb TAG)
+exit 1

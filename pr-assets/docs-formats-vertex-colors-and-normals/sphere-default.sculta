@@ -1,0 +1,1 @@
+p = sphere(1, segs=16, rings=10) | mat("grey", color=(0.72,0.72,0.75))

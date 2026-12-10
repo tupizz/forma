@@ -1,0 +1,1 @@
+p = sphere(1, segs=48, rings=32) | vcolor(low=(0.1,0.3,0.95), high=(0.95,0.2,0.1), axis=z)

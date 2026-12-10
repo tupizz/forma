@@ -1,0 +1,6 @@
+$ sculta eval undo.sc
+ERR: line 3: undo(): nothing to undo
+exit 1
+$ sculta eval --dialect compact undo.scc
+ERR: line 3: nothing to undo
+exit 1

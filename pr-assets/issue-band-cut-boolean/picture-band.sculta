@@ -1,0 +1,4 @@
+# Picture only: the band cut-13.150.sculta makes, in orange; the same cut with the lower face at 13.1 fails.
+units("mm")
+_r = load("relief.obj")
+band = _r | intersect(box(152, 152, 9.8, at=(75, 75, 18.05))) | mat("band", color=(0.93, 0.6, 0.2))

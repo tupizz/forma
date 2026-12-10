@@ -1,0 +1,5 @@
+# Picture only: relief.obj in blue, the cutter's lower face z = 13.1 as a thin translucent red sheet, and a red ball at the point the error names, (73.179, 66.443, 13.100).
+units("mm")
+relief = load("relief.obj") | mat("relief", color=(0.3, 0.5, 0.8))
+plane = box(150, 150, 0.05, at=(75, 75, 13.1)) | mat("plane", color=(0.85, 0.08, 0.08), alpha=0.35)
+failure_point = sphere(1.5, at=(73.179, 66.443, 13.1)) | mat("point", color=(0.85, 0.08, 0.08))

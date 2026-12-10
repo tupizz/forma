@@ -1,0 +1,14 @@
+Experiment only, run on a local copy of main 739a894 and discarded; not a proposed fix.
+In assemble_clean_mesh (crates/sculta-core/src/boolean.rs), after prune_folded_flaps and compact_unused_verts:
+
+             m.compact_unused_verts();
+             bad = count_bad_or_unoriented_edges(&m, fz);
++            if bad > 0 && std::env::var_os("SCULTA_EXP_TJ2").is_some() {
++                eliminate_t_junctions(&mut m, 1e-5, fz);
++                cancel_opposing_and_dup_tris(&mut m);
++                m.compact_unused_verts();
++                bad = count_bad_or_unoriented_edges(&m, fz);
++            }
+             if bad > 0 && bad <= 24 && seal_micro_tri_holes(&mut m, fz) {
+
+Result on cut-13.100.sculta: the same ERR, B=4; the stage counts were flaps 4, tjunc2 4, seal 4.

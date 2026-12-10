@@ -1,0 +1,2 @@
+# Picture only: tetra.obj in blue, from the same camera as picture-flipped.sculta.
+t = load("tetra.obj") | mat("tetra", color=(0.3, 0.5, 0.8))

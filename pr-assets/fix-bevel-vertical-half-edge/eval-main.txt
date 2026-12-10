@@ -1,0 +1,12 @@
+$ sculta eval --strict plate.sculta
+OK [..ms] parts=1 unit=mm
+- plate: V=40 F=22 WT=ok NM=0 B=0 g=0 vol=31784.229 bbox=[-30.00,-3.00,-45.00]..[30.00,3.00,45.00] size=[60.00,6.00,90.00]
+  tags: bevel(22) bottom(1) side(20) top(1)
+diff: +plate (vol=31784.229)
+WARN: bevel: width=3 clamped to 2.7000 to fit edge geometry
+$ sculta eval --strict plate-3.5.sculta
+OK [..ms] parts=1 unit=mm
+- plate: V=40 F=22 WT=ok NM=0 B=0 g=0 vol=31784.229 bbox=[-30.00,-3.00,-45.00]..[30.00,3.00,45.00] size=[60.00,6.00,90.00]
+  tags: bevel(22) bottom(1) side(20) top(1)
+diff: +plate (vol=31784.229)
+WARN: bevel: width=3.5 clamped to 2.7000 to fit edge geometry

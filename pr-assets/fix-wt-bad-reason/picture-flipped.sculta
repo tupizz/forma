@@ -1,0 +1,2 @@
+# Picture only: flipped.obj in blue, seen from the side of its wrongly wound face (x + y + z = 1).
+f = load("flipped.obj") | mat("flipped", color=(0.3, 0.5, 0.8))

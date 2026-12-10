@@ -1,0 +1,11 @@
+$ sculta eval cut-13.100.sculta
+ERR: line 3: invariant violation on 'c': non-manifold result (WT=false, CW=true, NM=0, NMV=0, B=4, NaN=0); at (73.179, 66.443, 13.100) [4 bad edges, coplanar at z=13.100; extend cutter/overlap past z=13.100 by +1.000] (auto-rolled back)
+exit=3
+$ sculta eval cut-13.150.sculta
+OK [..ms] parts=2 unit=mm
+- c: V=1405 F=2806 WT=ok NM=0 B=0 g=0 vol=31483.751 bbox=[2.55,12.56,13.15]..[128.15,122.65,22.95] size=[125.60,110.09,9.80]
+  tags: bottom(320) imported(2389) top(97)
+- r: V=3758 F=7512 WT=ok NM=0 B=0 g=0 vol=248581.810 bbox=[0.00,0.00,0.00]..[150.00,150.00,28.63] size=[150.00,150.00,28.63]
+  tags: imported(7512)
+diff: +c (vol=31483.751); +r (vol=248581.810)
+exit=0

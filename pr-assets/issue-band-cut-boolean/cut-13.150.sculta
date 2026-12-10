@@ -1,0 +1,3 @@
+units("mm")
+r = load("relief.obj")
+c = r | intersect(box(152, 152, 9.8, at=(75, 75, 18.05)))

@@ -1,0 +1,1 @@
+p = cyl(1,2) | vcolor(low=(0,0,1), high=(1,0,0), axis=z)

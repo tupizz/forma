@@ -1,0 +1,12 @@
+### main-739a894
+$ sculta-mcp < requests.jsonl   (native, reply to id 3)
+OK checkpoint 't1' saved (parts=1, rev=r1)
+$ node bin/sculta-mcp.mjs < requests.jsonl   (npm, WASM from the same commit, reply to id 3)
+OK checkpoint 't1' saved (parts=1)
+
+### branch-c5a9d93
+$ sculta-mcp < requests.jsonl   (native, reply to id 3)
+OK checkpoint 't1' saved (parts=1, rev=r1)
+$ node bin/sculta-mcp.mjs < requests.jsonl   (npm, WASM from the same commit, reply to id 3)
+OK checkpoint 't1' saved (parts=1, rev=r1)
+

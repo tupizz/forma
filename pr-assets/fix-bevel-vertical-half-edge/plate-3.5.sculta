@@ -1,0 +1,2 @@
+units("mm")
+plate = box(60, 6, 90) | bevel(vertical, 3.5, segs=4)
