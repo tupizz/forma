@@ -30,16 +30,20 @@ Every expression in `Sculta-Pipe` can use these, inside `at=[...]` comprehension
 | `clamp(x, lo, hi)` | `x` held inside `[lo, hi]`. | `lo > hi` |
 | `pow(base, exp)` | `base` raised to `exp`. | A result that is not finite, such as `pow(-8, 1/3)` |
 | `rand(i, seed=0)` | A number in `[0, 1)` fixed by `i` and `seed`. It has no state, so the same whole-number arguments give the same number on every run, platform and call order; use the loop index and a literal seed, as in `rand(i, 7)`. | `i` or `seed` is not a whole number from `-2^32` to `2^32` |
+| `noise(x, y=0, z=0, seed=0)` | Smooth noise in `[0, 1]`: points less than 1 apart give close values, points several units apart unrelated ones, so scale coordinates to set the feature size, as in `noise(x * 0.1, y * 0.1)`. The same arguments give the same number on every run and platform. | `seed` is not a whole number from `-2^32` to `2^32` |
 
 A zero result is always `0`, never `-0`, and a result that is not finite is an error.
 `sin`, `cos`, `atan2` and `pow` come from the platform maths library and can differ in the last bit between native and WASM.
 `floor`, `ceil`, `round` and `%` of such a value can therefore differ between the two when it sits exactly on a boundary, as in any language that uses the platform library.
 `rand` takes whole numbers so that passing such a value straight in fails with an error on at least one of the two instead of moving a part; a whole number computed from it, for example with `round` or a subtraction, can still differ.
 `rand` is SplitMix64 over the IEEE-754 bits of both arguments, with `-0` taken as `0`: `(mix(bits(i) ^ mix(bits(seed))) >> 11) / 2^53`.
+`noise` is Perlin's improved gradient noise: the point is shifted by `(0.317, 0.413, 0.271)`, each corner of its unit cell takes edge gradient `mix(mix(mix(mix(bits(seed)) ^ bits(cx)) ^ bits(cy)) ^ bits(cz)) % 12`, the corners are blended with `6t^5 - 15t^4 + 10t^3`, and the result `n` becomes `0.5 + 0.5 n`, held in `[0, 1]`.
+`noise` uses only `+`, `-`, `*` and `floor`, so it gives the same bits on native and WASM for the same arguments.
 
 ```text
 tiles  = box(0.9, 0.9, 0.1, at=[(i % 3, floor(i / 3), 0) for i in range(12)])
 apples = sphere(0.04, at=[(0.3 * rand(i, 1), 0.2 * rand(i, 2), 0.04) for i in range(21)])
+ground = sheet([[(i * 0.5, j * 0.5, 2 * noise(i * 0.1, j * 0.1, seed=3)) for i in range(21)] for j in range(21)], t=0.2)
 ```
 
 ## Core `Sculta-Pipe` primitives

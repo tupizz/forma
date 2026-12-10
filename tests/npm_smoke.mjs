@@ -395,6 +395,15 @@ section(flange, 0.0)
     );
   }
 
+  // noise uses only + - * and floor, so WASM gives the bits native gives. crates/sculta-lang/tests/expression_maths.rs
+  // pins noise(0.3, 0.7, 0.2, 1) = 0.48033954237388243 and noise(10.1, -3.9, 7.45) = 0.3905552005005728; the box adds 0.5.
+  const noiseRun = spawnSync(process.execPath, [cli, "eval", "--json", "-"], {
+    input: "p = box(1, 1, 1, at=(noise(0.3, 0.7, 0.2, 1), noise(10.1, -3.9, 7.45), 0))\n",
+    encoding: "utf-8",
+  });
+  assert.equal(noiseRun.status, 0, noiseRun.stderr);
+  assert.deepEqual(JSON.parse(noiseRun.stdout).parts.p.bbox_max, [0.9803395423738824, 0.8905552005005728, 0.5]);
+
   // --render always writes PNG and --draw always writes SVG: a path with another extension exits 2 and writes nothing
   for (const [args, msg, file] of [
     [["eval", "--render", join(tmp, "shot.jpg")], "--render expects a .png path", "shot.jpg"],

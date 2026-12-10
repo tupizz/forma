@@ -492,6 +492,61 @@ fn seeded_rand(i: f64, seed: f64) -> f64 {
     (h >> 11) as f64 / (1u64 << 53) as f64
 }
 
+/// Fixed offsets added to `noise` coordinates, so that whole-number points (where gradient noise is
+/// always 0) do not all read 0.5: `noise(i, j)` on a whole-number grid would otherwise be flat.
+const NOISE_OFFSET: [f64; 3] = [0.317, 0.413, 0.271];
+
+/// The 12 edge directions of Perlin's improved noise; their components are 0 or 1 in size, so each
+/// corner's dot product is a sum of exact terms.
+const NOISE_GRAD: [[f64; 3]; 12] = [
+    [1.0, 1.0, 0.0],
+    [-1.0, 1.0, 0.0],
+    [1.0, -1.0, 0.0],
+    [-1.0, -1.0, 0.0],
+    [1.0, 0.0, 1.0],
+    [-1.0, 0.0, 1.0],
+    [1.0, 0.0, -1.0],
+    [-1.0, 0.0, -1.0],
+    [0.0, 1.0, 1.0],
+    [0.0, -1.0, 1.0],
+    [0.0, 1.0, -1.0],
+    [0.0, -1.0, -1.0],
+];
+
+/// `noise(x, y, z, seed)`: Perlin's improved gradient noise, mapped to `[0, 1]`. Nearby points give
+/// nearby values, so it varies smoothly over distances of about 1. Lattice corners pick a gradient by a
+/// SplitMix64 hash of their whole-number coordinates and the seed, like `rand`, and every step is `+`,
+/// `-`, `*` or `floor`, which IEEE-754 rounds the same way on native and WASM: equal arguments give the
+/// same bits on both.
+fn gradient_noise(x: f64, y: f64, z: f64, seed: f64) -> f64 {
+    let p = [x + NOISE_OFFSET[0], y + NOISE_OFFSET[1], z + NOISE_OFFSET[2]];
+    let cell = [p[0].floor(), p[1].floor(), p[2].floor()];
+    let f = [p[0] - cell[0], p[1] - cell[1], p[2] - cell[2]];
+    let fade = |t: f64| t * t * t * (t * (t * 6.0 - 15.0) + 10.0);
+    let lerp = |t: f64, a: f64, b: f64| a + t * (b - a);
+    let seed_hash = mix64(no_negative_zero(seed).to_bits());
+    let corner = |dx: f64, dy: f64, dz: f64| -> f64 {
+        let h = mix64(
+            mix64(mix64(seed_hash ^ no_negative_zero(cell[0] + dx).to_bits()) ^ no_negative_zero(cell[1] + dy).to_bits())
+                ^ no_negative_zero(cell[2] + dz).to_bits(),
+        );
+        let g = NOISE_GRAD[(h % 12) as usize];
+        g[0] * (f[0] - dx) + g[1] * (f[1] - dy) + g[2] * (f[2] - dz)
+    };
+    let (u, v, w) = (fade(f[0]), fade(f[1]), fade(f[2]));
+    let near = lerp(
+        v,
+        lerp(u, corner(0.0, 0.0, 0.0), corner(1.0, 0.0, 0.0)),
+        lerp(u, corner(0.0, 1.0, 0.0), corner(1.0, 1.0, 0.0)),
+    );
+    let far = lerp(
+        v,
+        lerp(u, corner(0.0, 0.0, 1.0), corner(1.0, 0.0, 1.0)),
+        lerp(u, corner(0.0, 1.0, 1.0), corner(1.0, 1.0, 1.0)),
+    );
+    no_negative_zero((0.5 + 0.5 * lerp(w, near, far)).clamp(0.0, 1.0))
+}
+
 fn edit_distance(a: &str, b: &str) -> usize {
     let ab: Vec<char> = a.chars().collect();
     let bb: Vec<char> = b.chars().collect();
@@ -569,6 +624,7 @@ fn max_call_positional(name: &str) -> Option<usize> {
         "floor" | "ceil" | "round" => 1,
         "pow" | "rand" => 2,
         "clamp" => 3,
+        "noise" => 4,
         "bezier" => 2,
         "nurbs" | "bspline" => 3,
         "clearance" | "section" => 2,
@@ -741,6 +797,7 @@ const CALL_NAMES: &[&str] = &[
     "clamp",
     "pow",
     "rand",
+    "noise",
 ];
 
 const PIPE_OP_NAMES: &[&str] = &[
@@ -865,6 +922,7 @@ fn allowed_call_kwargs(name: &str) -> Option<&'static [&'static str]> {
         "clamp" => &["x", "lo", "hi"],
         "pow" => &["base", "exp"],
         "rand" => &["i", "seed"],
+        "noise" => &["x", "y", "z", "seed"],
         "bezier" => &["points", "pts", "segs", "segments"],
         "nurbs" | "bspline" => &[
             "points", "pts", "degree", "deg", "segs", "segments", "weights",
@@ -2070,6 +2128,13 @@ impl<'a> Parser<'a> {
                 let i = rand_arg(get_num(0, "i", None)?, "i", &ctx)?;
                 let seed = rand_arg(get_num(1, "seed", Some(0.0))?, "seed", &ctx)?;
                 return Ok(Val::Num(seeded_rand(i, seed)));
+            }
+            "noise" => {
+                let x = get_num(0, "x", None)?;
+                let y = get_num(1, "y", Some(0.0))?;
+                let z = get_num(2, "z", Some(0.0))?;
+                let seed = rand_arg(get_num(3, "seed", Some(0.0))?, "seed", &ctx)?;
+                return Ok(Val::Num(gradient_noise(x, y, z, seed)));
             }
             "bezier" => {
                 let ctrl = kw

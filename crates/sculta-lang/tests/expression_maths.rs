@@ -1,4 +1,4 @@
-//! Expression maths in Sculta-Pipe: the `%` operator, rounding and range functions, and seeded `rand`.
+//! Expression maths in Sculta-Pipe: the `%` operator, rounding and range functions, seeded `rand` and `noise`.
 use sculta_core::Scene;
 use sculta_lang::{eval_script, Dialect, SPEC_PIPE_GBNF};
 
@@ -365,6 +365,88 @@ fn rand_is_reserved_and_checks_its_arguments_like_its_neighbours() {
     assert!(typo.starts_with("line 1: rand(): unknown keyword argument 'sed'") && typo.contains("did you mean 'seed'?"), "{typo}");
     assert_eq!(err("v = rand(\"a\")"), "line 1: rand(): expected number");
     assert_eq!(err("v = rand()"), "line 1: rand(): missing argument 'i' (pos 0)");
+}
+
+/// Reference values for `noise(x, y, z, seed)`, computed outside Sculta from the algorithm in
+/// `docs/reference/language-and-formats.md` (Perlin's improved noise over SplitMix64 lattice hashes).
+const NOISE_REFERENCE: [(&str, f64); 13] = [
+    ("noise(0.5)", 0.5355662325256587),
+    ("noise(0.25, 0.75)", 0.5272388090431398),
+    ("noise(0.3, 0.7, 0.2)", 0.4676847794279483),
+    ("noise(0.3, 0.7, 0.2, 1)", 0.48033954237388243),
+    ("noise(-1.6, 2.35)", 0.4882741662941474),
+    ("noise(10.1, -3.9, 7.45)", 0.3905552005005728),
+    ("noise(1.5, 1.5, 1.5, 42)", 0.40089450199908566),
+    ("noise(100.25, 0, 0, -3)", 0.37505255759212064),
+    ("noise(0.9, 0.1, 0.5, 4294967296)", 0.45257871767299257),
+    ("noise(3)", 0.5823494754077637),
+    ("noise(0, 0)", 0.6574541012510493),
+    ("noise(1, 0)", 0.6162493246795095),
+    ("noise(0, 1)", 0.3603426345559902),
+];
+
+#[test]
+fn noise_matches_the_reference_values_exactly() {
+    for (expr, want) in NOISE_REFERENCE {
+        assert_num(expr, want);
+    }
+}
+
+#[test]
+fn noise_is_smooth_where_rand_jumps() {
+    // Neighbouring samples 0.01 apart stay close; rand of neighbouring indices does not.
+    let mut max_step: f64 = 0.0;
+    let mut lo: f64 = 1.0;
+    let mut hi: f64 = 0.0;
+    for i in 0..400 {
+        let a = num(&format!("noise({i} * 0.01, 0.4, seed=5)"));
+        let b = num(&format!("noise(({i} + 1) * 0.01, 0.4, seed=5)"));
+        assert!((0.0..=1.0).contains(&a), "noise at {i} = {a}");
+        max_step = max_step.max((a - b).abs());
+        lo = lo.min(a);
+        hi = hi.max(a);
+    }
+    assert!(max_step < 0.03, "largest step between neighbours: {max_step}");
+    assert!(hi - lo > 0.2, "noise barely moves over 4 units: {lo}..{hi}");
+}
+
+#[test]
+fn noise_differs_between_seeds_and_is_not_flat_on_a_whole_number_grid() {
+    let grid = |seed: i32| -> Vec<u64> {
+        (0..25).map(|k| num(&format!("noise({}, {}, seed={seed})", k % 5, k / 5)).to_bits()).collect()
+    };
+    let a = grid(1);
+    assert_ne!(a, grid(2));
+    let mut distinct = a;
+    distinct.sort_unstable();
+    distinct.dedup();
+    assert_eq!(distinct.len(), 25, "noise(i, j) on whole numbers must not collapse to one value");
+}
+
+#[test]
+fn noise_is_reserved_and_checks_its_arguments_like_rand() {
+    assert_eq!(err("def noise(x) = x"), "line 1: cannot redefine built-in 'noise'");
+    assert_num_in("noise = 2\nv = noise(noise) * 0 + noise", 2.0);
+    assert_num("noise(0.3, 0.7, 0.2, 1)", num("noise(x=0.3, y=0.7, z=0.2, seed=1)"));
+    assert_num("noise(0.5)", num("noise(0.5, 0, 0, 0)"));
+    assert_eq!(err("v = noise(1, 2, 3, 4, 5)"), "line 1: noise(): takes at most 4 positional argument(s), got 5; keywords: x, y, z, seed");
+    assert_eq!(
+        err("v = noise(0.5, seed=0.5)"),
+        "line 1: noise(): seed must be a whole number from -2^32 to 2^32, such as a loop index or a literal seed"
+    );
+    assert_eq!(err("v = noise(\"a\")"), "line 1: noise(): expected number");
+    assert_eq!(err("v = noise()"), "line 1: noise(): missing argument 'x' (pos 0)");
+}
+
+#[test]
+fn a_noise_terrain_gives_the_same_mesh_every_time() {
+    let src = "ground = sheet([[(i * 0.25, j * 0.25, 2 * noise(i * 0.08, j * 0.08, seed=3)) for i in range(17)] for j in range(17)], t=0.2)";
+    let verts = |s: Scene| -> Vec<[u64; 3]> {
+        s.get_part("ground").unwrap().verts.iter().map(|v| [v.x.to_bits(), v.y.to_bits(), v.z.to_bits()]).collect()
+    };
+    let first = verts(run(src).unwrap());
+    assert!(!first.is_empty());
+    assert_eq!(first, verts(run(src).unwrap()));
 }
 
 #[test]
