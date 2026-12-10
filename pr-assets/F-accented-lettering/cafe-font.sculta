@@ -1,0 +1,1 @@
+p = text3d("café", height=1, depth=0.2, font="/System/Library/Fonts/Supplemental/Arial Bold.ttf") | mat("label", color=(0.75,0.35,0.2))

@@ -1,0 +1,4 @@
+# A flat 20 m ground, one rock sunk 15 cm into it, two rocks that overlap like a scatter would place them
+ground = sheet([[(-10 + 0.5 * i, -10 + 0.5 * j, 0) for i in range(41)] for j in range(41)], t=0.3)
+_r = sphere(0.3, segs=8, rings=5)
+rocks = inst(_r, at=[(1, 1, 0.15), (3, 1, 0.45), (3.4, 1, 0.45)], name="rock")

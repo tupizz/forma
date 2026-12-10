@@ -1,0 +1,6 @@
+# The same roof split in two, because one range() stops at 512; colours mark the two calls.
+roof = box(15, 10, 0.2, z0=-0.2) | mat("slab", color=(0.6, 0.6, 0.62))
+_front = box(0.3, 0.5, 0.03, z0=0) | mat("terracotta", color=(0.72, 0.36, 0.22))
+_back = box(0.3, 0.5, 0.03, z0=0) | mat("slate", color=(0.25, 0.32, 0.42))
+front = inst(_front, at=[(-7.35 + 0.3 * (k - 50 * floor(k / 50)), -4.75 + 0.5 * floor(k / 50), 0) for k in range(500)], name="f")
+back = inst(_back, at=[(-7.35 + 0.3 * (k - 50 * floor(k / 50)), 0.25 + 0.5 * floor(k / 50), 0) for k in range(500)], name="b")

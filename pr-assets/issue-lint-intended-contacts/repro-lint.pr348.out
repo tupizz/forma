@@ -1,0 +1,49 @@
+$ sculta lint <tmp>/scatter.sculta
+LINT: 2 finding(s)
+- [WARN|PART_INTERSECTION] ground<->rock_0: parts volumetrically interpenetrate (add clearance or boolean-union)
+- [WARN|PART_INTERSECTION] rock_1<->rock_2: parts volumetrically interpenetrate (add clearance or boolean-union)
+contacts: ground<->rock_0=INTERSECTING, ground<->rock_1=CONTACT, ground<->rock_2=CONTACT, rock_1<->rock_2=INTERSECTING
+exit=0
+
+$ sculta lint <tmp>/reveal.sculta
+LINT: 1 finding(s)
+- [WARN|GRAZING_GAP] trim<->wall: unintended micro-gap (min_dist=0.00500); seat flush with on()/align() or widen clearance
+contacts: trim<->wall=NEAR_GAP(0.0050)
+exit=0
+
+$ sculta lint <tmp>/cove.sculta
+LINT: 2 finding(s)
+- [WARN|THIN_WALL] cove: thin wall (diag=721.11095; p01/diag=0.00139 < 0.00500)
+- [WARN|EXTREME_ASPECT] cove: extreme aspect ratio (600.0:1 > 200.0:1)
+exit=0
+
+$ sculta lint <tmp>/drawers.sculta
+LINT: 1 finding(s)
+- [WARN|FLOATING_SHELL] drawers: 6 disconnected shells in one part (overlap/union or split into named parts)
+exit=0
+
+$ sculta lint <tmp>/carton.sculta
+LINT: 1 finding(s)
+- [WARN|THIN_WALL] carton: thin wall (diag=144.56832; p01/diag=0.00346 < 0.00500)
+exit=0
+
+$ sculta lint <tmp>/roof.sculta
+LINT: 1 finding(s)
+- [WARN|CONTACT_CHECK_INCOMPLETE] scene: contact check reached its pair budget; some pairs were not checked
+contacts: b_0<->b_1=CONTACT, b_0<->b_50=CONTACT, b_0<->b_51=CONTACT, b_0<->f_450=CONTACT, b_0<->f_451=CONTACT, b_0<->roof=CONTACT, b_1<->b_2=CONTACT, b_1<->b_50
+exit=0
+
+$ sculta lint <tmp>/at-points.sculta
+LINT: 1 finding(s)
+- [WARN|FLOATING_SHELL] b: 3 disconnected shells in one part (overlap/union or split into named parts)
+exit=0
+
+$ sculta lint <tmp>/pattern.sculta
+LINT: 1 finding(s)
+- [WARN|FLOATING_SHELL] b: 3 disconnected shells in one part (overlap/union or split into named parts)
+exit=0
+
+$ sculta lint --contact-tolerance 0.001 <tmp>/reveal.sculta
+OK lint: 0 findings
+exit=0
+

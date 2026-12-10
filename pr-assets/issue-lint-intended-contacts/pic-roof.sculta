@@ -1,0 +1,6 @@
+# A 15 x 10 roof slab with 1,000 tiles laid edge to edge on its top: every tile touches its neighbours and the slab, nothing overlaps.
+# Tile k sits in column k - 50 * floor(k / 50) and row floor(k / 50); two inst() calls of 500, because one range() stops at 512.
+roof = box(15, 10, 0.2, z0=-0.2) | mat("slab", color=(0.6, 0.6, 0.62))
+_tile = box(0.3, 0.5, 0.03, z0=0) | mat("terracotta", color=(0.72, 0.36, 0.22))
+front = inst(_tile, at=[(-7.35 + 0.3 * (k - 50 * floor(k / 50)), -4.75 + 0.5 * floor(k / 50), 0) for k in range(500)], name="f")
+back = inst(_tile, at=[(-7.35 + 0.3 * (k - 50 * floor(k / 50)), 0.25 + 0.5 * floor(k / 50), 0) for k in range(500)], name="b")

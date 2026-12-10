@@ -1,0 +1,2 @@
+units("mm")
+p = load("bracket-from-step.glb") | mat("steel", color=(0.55,0.62,0.72))

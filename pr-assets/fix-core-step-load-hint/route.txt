@@ -1,0 +1,8 @@
+$ sculta-cad import-step bracket.step --out bracket-from-step.glb
+Imported 1 part(s) from 'bracket.step' (unit=mm): plate
+Wrote bracket-from-step.glb (4800 bytes)
+$ sculta eval --strict --allow-import-dir . load-glb.sculta
+OK [time masked] parts=1 unit=mm
+- p: V=56 F=112 WT=ok NM=0 B=0 g=1 vol=6734.125 bbox=[-20.00,-15.00,0.00]..[20.00,15.00,6.00] size=[40.00,30.00,6.00]
+  tags: imported(112)
+diff: +p (vol=6734.125)

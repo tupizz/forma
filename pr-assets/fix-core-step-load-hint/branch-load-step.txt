@@ -1,0 +1,2 @@
+$ sculta eval --strict --allow-import-dir . load-step.sculta
+ERR: line 1: load(): unsupported import extension '.step' (supported: .glb, .obj, .stl); STEP import is in the opt-in sculta-cad: sculta-cad import-step part.step --out part.glb, then load the .glb (usage: load("path.glb|obj|stl", yup=))

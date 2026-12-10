@@ -1,0 +1,18 @@
+## main 739a894
+$ sculta render --scene --camera camera-2049.json --out cam-2049.png part.sculta
+ERR: render failed: operation failed: camera width and height must each be in 1..=2048
+exit 1
+$ sculta render --scene --camera camera-2048.json --out cam-2048.png part.sculta
+OK [time masked] parts=2 unit=mm
+exit 0
+$ sculta render --scene --size 4096 --view iso --out size-4096-main.png part.sculta
+OK [time masked] parts=2 unit=mm
+exit 0
+## #160 09c19a8
+$ forma render --scene --size 4096 --view iso --out size-4096-pr160.png part.sculta
+OK [time masked] parts=2 unit=mm
+exit 0
+$ forma render --scene --camera camera-2049.json --out cam-2049.png part.sculta
+ERR: unknown flag '--camera'. Run `forma --help`.
+exit 2
+PNG size asked 4096: main (2048, 2048) #160 (4096, 4096)

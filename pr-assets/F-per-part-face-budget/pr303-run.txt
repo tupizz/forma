@@ -1,0 +1,42 @@
+## main 739a894 (sculta)
+$ sculta eval --no-strict faces-44.sculta
+ERR: line 1: | array(): array exceeded face limit (202752 > 200000); reduce count or simplify input
+exit=1
+
+$ sculta eval --no-strict --max-faces 250000 faces-44.sculta
+ERR: unknown flag '--max-faces'. Run `sculta --help`.
+exit=2
+
+## #303 head 92cfc52 (forma)
+$ forma eval --no-strict faces-44.sculta
+ERR: line 1: | array(): array exceeded face limit (202752 > 200000); reduce count or simplify input
+exit=1
+
+$ forma eval --no-strict --max-faces 250000 faces-44.sculta
+OK [48.56ms] parts=1
+- p: V=198616 F=202752 WT=ok NM=0 B=0 g=0 vol=183.978 bbox=[-1.00,-1.00,-1.00]..[130.00,1.00,1.00] size=[131.00,2.00,2.00]
+exit=0
+
+$ forma eval --no-strict --max-faces 0 faces-44.sculta
+OK [46.30ms] parts=1
+- p: V=198616 F=202752 WT=ok NM=0 B=0 g=0 vol=183.978 bbox=[-1.00,-1.00,-1.00]..[130.00,1.00,1.00] size=[131.00,2.00,2.00]
+exit=0
+
+$ forma eval --no-strict --max-faces 250000 at-44.sculta
+OK [59.47ms] parts=1
+- p: V=198616 F=202752 WT=ok NM=0 B=0 g=0 vol=183.978 bbox=[-1.00,-1.00,-1.00]..[130.00,1.00,1.00] size=[131.00,2.00,2.00]
+exit=0
+
+$ forma eval --max-faces 250000 faces-44.sculta
+OK [1825.20ms] parts=1
+- p: V=198616 F=202752 WT=ok NM=0 B=0 g=0 vol=183.978 bbox=[-1.00,-1.00,-1.00]..[130.00,1.00,1.00] size=[131.00,2.00,2.00]
+exit=0
+
+$ forma eval --no-strict --max-faces 100000 faces-44.sculta
+ERR: line 1: | array(): array exceeded face limit (101376 > 100000); reduce count or simplify input
+exit=1
+
+$ forma eval --no-strict --max-faces lots faces-44.sculta
+ERR: invalid --max-faces 'lots': expected non-negative integer
+exit=2
+

@@ -1,0 +1,3 @@
+# A 6 m x 4 m studio backdrop, 1 cm thick: render-only, it is never manufactured.
+units("cm")
+cove = box(600, 400, 1)

@@ -1,0 +1,18 @@
+## main
+$ sculta eval --scene unpack.sculta
+ERR: line 3: list comprehension: expected loop variable name after 'for', got '('
+$ sculta eval --scene index.sculta
+ERR: line 3: list comprehension: expected 'range(...)' after 'in', got identifier 'pairs'
+$ sculta eval --scene written-out.sculta
+OK [time masked] parts=2
+- frame: V=16 F=32 WT=ok NM=0 B=0 g=1 vol=0.069 bbox=[-0.60,-0.04,-0.60]..[1.60,0.04,1.70] size=[2.20,0.08,2.30]
+- panes: V=32 F=24 WT=ok NM=0 B=0 g=0 vol=0.108 bbox=[-0.45,-0.01,-0.50]..[1.45,0.01,1.60] size=[1.90,0.03,2.10]
+## pr391
+$ sculta eval --scene unpack.sculta
+ERR: line 3: list comprehension: expected loop variable name after 'for', got '('
+$ sculta eval --scene index.sculta
+ERR: line 3: expected ')', got '['
+$ sculta eval --scene written-out.sculta
+OK [time masked] parts=2
+- frame: V=16 F=32 WT=ok NM=0 B=0 g=1 vol=0.069 bbox=[-0.60,-0.04,-0.60]..[1.60,0.04,1.70] size=[2.20,0.08,2.30]
+- panes: V=32 F=24 WT=ok NM=0 B=0 g=0 vol=0.108 bbox=[-0.45,-0.01,-0.50]..[1.45,0.01,1.60] size=[1.90,0.03,2.10]

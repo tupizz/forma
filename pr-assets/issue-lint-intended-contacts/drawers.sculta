@@ -1,0 +1,2 @@
+# Six drawer fronts in one part, 1 m apart, kept separate on purpose with union=false.
+drawers = box(1, 1, 1) | array(6, (2, 0, 0), union=false)

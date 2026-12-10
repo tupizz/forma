@@ -1,0 +1,2 @@
+# The same three copies from pattern_linear(union=false).
+b = box(1, 1, 1) | pattern_linear(3, step=(2, 0, 0), union=false)

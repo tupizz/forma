@@ -1,0 +1,2 @@
+$ echo 'c = icosphere(1)' | sculta eval --strict - 2>&1 | cut -d ';' -f 1
+ERR: line 1: icosphere(): unknown function 'icosphere' (did you mean 'sphere'?)

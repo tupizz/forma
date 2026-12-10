@@ -1,0 +1,1 @@
+p = text3d("café", height=1, depth=0.2)

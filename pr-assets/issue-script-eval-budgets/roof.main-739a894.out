@@ -1,0 +1,7 @@
+$ sculta eval roof-one-call.sculta
+ERR: line 4: list comprehension: range count (1000) exceeds limit (512)
+exit=1
+$ sculta eval roof-split.sculta
+OK [1.04ms] parts=1 insts=1000
+- roof: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=30.000 bbox=[-7.50,-5.00,-0.20]..[7.50,5.00,0.00] size=[15.00,10.00,0.20]
+exit=0

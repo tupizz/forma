@@ -1,0 +1,92 @@
+### placements-512
+$ sculta eval <tmp>/placements-512.sculta
+OK [4.65ms] parts=1
+- p: V=4096 F=3072 WT=ok NM=0 B=0 g=0 vol=64.000 bbox=[-0.25,-0.25,-0.25]..[511.25,0.25,0.25] size=[511.50,0.50,0.50]
+  tags: back(512) bottom(512) front(512) left(512) right(512) top(512)
+diff: +p (vol=64.000)
+exit=0
+
+### placements-513
+$ sculta eval <tmp>/placements-513.sculta
+ERR: line 1: box(): at=[...] count 513 exceeds limit (512)
+exit=1
+
+### inst-5000
+$ sculta eval <tmp>/inst-5000.sculta
+OK [1.53ms] parts=0 insts=5000
+instances: 5000 (1 proto: b x5000)
+exit=0
+
+### range-512
+$ sculta eval <tmp>/range-512.sculta
+OK [0.08ms] parts=0
+exit=0
+
+### range-513
+$ sculta eval <tmp>/range-513.sculta
+ERR: line 1: list comprehension: range count (513) exceeds limit (512)
+exit=1
+
+### comprehension-8192
+$ sculta eval <tmp>/comprehension-8192.sculta
+OK [0.84ms] parts=0
+exit=0
+
+### comprehension-8193
+$ sculta eval <tmp>/comprehension-8193.sculta
+ERR: line 17: list comprehension: total list comprehension iterations exceed limit (8192)
+exit=1
+
+### macro-calls-2048
+$ sculta eval <tmp>/macro-calls-2048.sculta
+OK [0.88ms] parts=0
+exit=0
+
+### macro-calls-2049
+$ sculta eval <tmp>/macro-calls-2049.sculta
+ERR: line 6: f(): total macro calls exceed limit (2048)
+exit=1
+
+### statements-4096
+$ sculta eval <tmp>/statements-4096.sculta
+OK [0.50ms] parts=0
+exit=0
+
+### statements-4097
+$ sculta eval <tmp>/statements-4097.sculta
+ERR: script exceeds maximum statement limit (4096)
+exit=1
+
+### macro-depth-16
+$ sculta eval <tmp>/macro-depth-16.sculta
+OK [0.06ms] parts=0
+exit=0
+
+### macro-depth-17
+$ sculta eval <tmp>/macro-depth-17.sculta
+ERR: line 2: m0(): macro call depth exceeds limit (16)
+exit=1
+
+### nest-63
+$ sculta eval <tmp>/nest-63.sculta
+OK [0.04ms] parts=0
+exit=0
+
+### nest-64
+$ sculta eval <tmp>/nest-64.sculta
+ERR: line 1: expression nesting exceeds limit (128)
+exit=1
+
+### faces-43
+$ sculta eval --no-strict <tmp>/faces-43.sculta
+OK [32.68ms] parts=1
+- p: V=194102 F=198144 WT=ok NM=0 B=0 g=0 vol=179.797 bbox=[-1.00,-1.00,-1.00]..[127.00,1.00,1.00] size=[128.00,2.00,2.00]
+  tags: surface(198144)
+diff: +p (vol=179.797)
+exit=0
+
+### faces-44
+$ sculta eval --no-strict <tmp>/faces-44.sculta
+ERR: line 1: | array(): array exceeded face limit (202752 > 200000); reduce count or simplify input
+exit=1
+

@@ -1,0 +1,1 @@
+c = load("icosphere-1.obj") | mat("crown", color=(0.85,0.7,0.25)) | flat()

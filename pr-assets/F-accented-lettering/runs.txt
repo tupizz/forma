@@ -1,0 +1,12 @@
+## main
+$ sculta eval --strict --scene cafe-builtin.sculta
+ERR: line 1: text3d(): text3d: unsupported character(s) 'é' (the built-in font has A-Z, 0-9, space and - . _ : only)
+## pr209
+$ sculta eval --strict --scene cafe-builtin.sculta
+ERR: line 1: text3d(): text3d: unsupported character(s) 'é' (the built-in font has A-Z, 0-9, space and - . _ : only)
+## pr209
+$ sculta eval --strict --scene --allow-import-dir /System/Library/Fonts/Supplemental cafe-font.sculta
+OK [time masked] parts=1
+- p: V=414 F=609 WT=ok NM=0 B=0 g=2 vol=0.240 bbox=[-1.34,-0.52,0.00]..[1.34,0.52,0.20] size=[2.68,1.03,0.20]
+  tags: bottom(201) hole(26) side(181) text(609) top(201)
+diff: +p (vol=0.240)

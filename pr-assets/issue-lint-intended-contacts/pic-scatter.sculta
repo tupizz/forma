@@ -1,0 +1,4 @@
+# 40 rocks seated a little into the ground, as a scatter tool places them.
+ground = box(12, 12, 0.3, z0=-0.3) | mat("grass", color=(0.36, 0.55, 0.27))
+_r = sphere(0.35, segs=10, rings=6) | scale(1, 0.8, 0.6) | mat("rock", color=(0.55, 0.52, 0.48))
+rocks = inst(_r, at=[(5 * sin(i * 2.399) * sqrt((i + 0.5) / 40), 5 * cos(i * 2.399) * sqrt((i + 0.5) / 40), 0.05) for i in range(40)], name="rock")
