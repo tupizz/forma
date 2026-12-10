@@ -1,0 +1,4 @@
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"p","version":"1"}}}
+{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"eval","arguments":{"code":"a = box(1,1,1) | mat(\"a\", color=(0.3, 0.5, 0.8))\nb = sphere(0.5, at=(3,0,0)) | mat(\"b\", color=(0.93, 0.6, 0.2))"}}}
+{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"export","arguments":{"path":"export-misspelt.png","scene":true,"veiw":"top"}}}
+{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"export","arguments":{"path":"export-right-name.png","scene":true,"view":"top"}}}

@@ -1,0 +1,4 @@
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}
+{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"eval","arguments":{"code":"b = box(1,1,1)","out":["b.glb"]}}}
+{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"inspect","arguments":{"lint":true}}}
+{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"inspect","arguments":{}}}

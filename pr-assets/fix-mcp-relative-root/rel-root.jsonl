@@ -1,0 +1,5 @@
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}
+{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"eval","arguments":{"code":"b = box(1,1,1)","out":["b.glb"]}}}
+{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"export","arguments":{"paths":["sub/b.stl","b.png"]}}}
+{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"eval","arguments":{"code":"c = load(\"b.glb\")"}}}
+{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"export","arguments":{"path":"../escape.glb"}}}

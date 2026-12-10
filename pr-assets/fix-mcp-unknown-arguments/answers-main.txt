@@ -1,0 +1,9 @@
+2 isError=False OK parts=2
+- a: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=1.000 bbox=[-0.50,-0.50,-0.50]..[0.50,0.50,0.50] size=[1.00,1.00,1.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- b: V=482 F=512 WT=ok NM=0 B=0 g=0 vol=0.515 bbox=[2.50,-0.50,-0.50]..[3.50,0.50,0.50] size=[1.00,1.00,1.00]
+  tags: surface(512)
+diff: +a (vol=1.000); +b (vol=0.515)
+3 isError=False OK rendered 512x512 scene quad preview 'export-misspelt.png' (parts=2)
+4 isError=False OK rendered 512x512 scene top preview 'export-right-name.png' (parts=2)
+files written: export-misspelt.png export-right-name.png 

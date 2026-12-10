@@ -1,0 +1,6 @@
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}
+{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"eval","arguments":{"code":"b = box(1,1,1)"}}}
+{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"export","arguments":{"path":"cam.png","scene":true,"camera":{"eye":[3,-4,2],"target":[0,0,0],"up":[0,0,1],"ortho_height":3}}}}
+{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"eval","arguments":{"code":"c = box(1,1,1)","stirct":false}}}
+{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"inspect","arguments":{"lnit":true}}}
+{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"tx","arguments":{"action":"checkpoint","name":"v1"}}}

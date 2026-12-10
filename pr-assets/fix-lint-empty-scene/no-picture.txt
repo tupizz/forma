@@ -1,0 +1,6 @@
+Why this pull request has no picture.
+
+$ sculta render --scene --out e.png scalars.sculta    # scalars.sculta is "w = 5", main 739a894
+ERR: render failed: scene has no parts to export
+
+An empty scene cannot be rendered, so the description uses a sequence diagram of the MCP calls instead.
