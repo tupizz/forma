@@ -148,7 +148,7 @@ Import and export support are tracked separately below for core Sculta (`sculta`
 | Normal, metallic-roughness and occlusion maps | Dropped | Not exported | |
 | UV coordinates (`TEXCOORD_0`) | Yes | Yes | Imported UVs are kept; `\| unwrap(...)` replaces them with new LSCM UVs. |
 | Normals (`NORMAL`) & tangents (`TANGENT`) | Dropped | Recomputed on export | Export writes flat face normals by default, or angle-weighted smooth normals after `\| smooth(...)`; tangents are not written. |
-| Vertex colors (`COLOR_0`) | Dropped | Not exported | Per-vertex color attributes are not stored in core `PolyMesh`. |
+| Vertex colors (`COLOR_0`) | Yes | Yes, for parts that have them | `\| vcolor(...)` paints per-corner colors. Moves, rotations, scaling and `smooth()` keep them; booleans, `mirror()` and `decimate()` drop them. |
 | Skeletons, skin weights (`JOINTS_0`/`WEIGHTS_0`), morph targets, animations, cameras & lights | Dropped | Not exported | Handled downstream in Blender or dedicated companion tools. |
 
 Import safety budgets (`crates/sculta-core/src/import.rs`): 32 MB max file size, 200,000 faces per import, 4,096 mesh instances, and 16,384 node visits.
