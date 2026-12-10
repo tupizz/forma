@@ -1,0 +1,25 @@
+$ sculta eval terrain-rand.sculta
+ERR: line 2: invariant violation on 'ground': self-intersecting surface on result (faces of one shell pass through each other) near (2.833, 0.250, 0.103); reduce bevel/shell/solidify thickness or wide
+exit=3
+
+$ sculta eval terrain-sines.sculta
+OK [35.87ms] parts=1
+- ground: V=13122 F=13120 WT=ok NM=0 B=0 g=0 vol=533.617 bbox=[-0.09,-0.04,-0.14]..[40.09,40.09,3.14] size=[40.18,40.13,3.28]
+exit=0
+
+$ sculta eval terrain-noise.sculta
+ERR: line 2: noise(): unknown function 'noise'; accepted: box, cyl, cylinder, prism, cone, frustum, sphere, torus, revolve, arc_tube, tube, extrude2d, pipe, hollow_cyl, loft, sheet, thread, helix, swe
+exit=1
+
+$ sculta eval noise-call.sculta
+ERR: line 1: noise(): unknown function 'noise'; accepted: box, cyl, cylinder, prism, cone, frustum, sphere, torus, revolve, arc_tube, tube, extrude2d, pipe, hollow_cyl, loft, sheet, thread, helix, swe
+exit=1
+
+$ sculta eval jitter.sculta
+ERR: line 1: | jitter_vertices(): unknown pipeline op 'jitter_vertices'; accepted: add, union, cut, sub, diff, intersect, bevel, shell, extrude, inset, subsurf, subdiv, move, translate, rot, rotate, s
+exit=1
+
+$ sculta eval scatter.sculta
+ERR: line 2: scatter(): unknown function 'scatter'; accepted: box, cyl, cylinder, prism, cone, frustum, sphere, torus, revolve, arc_tube, tube, extrude2d, pipe, hollow_cyl, loft, sheet, thread, helix,
+exit=1
+

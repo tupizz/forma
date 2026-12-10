@@ -1,0 +1,2 @@
+# The closest main can write: summed sines over a 40 x 40 tile, coloured by height; the pattern repeats.
+ground = sheet([[(i * 0.5, j * 0.5, 1.5 + 0.9 * sin(i * 0.35) * cos(j * 0.3) + 0.6 * sin(i * 0.17 + j * 0.21)) for i in range(81)] for j in range(81)], t=0.3) | vcolor(low=(0.2, 0.42, 0.18), high=(0.93, 0.9, 0.78), axis=z)

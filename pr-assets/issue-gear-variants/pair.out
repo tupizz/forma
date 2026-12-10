@@ -1,0 +1,25 @@
+$ sculta eval --scene pair-twist.sculta   (main 739a894)
+OK [70.59ms] parts=2 unit=mm
+- pinion: V=8704 F=17408 WT=ok NM=0 B=0 g=1 vol=11659.400 bbox=[-22.00,-22.00,-5.00]..[22.00,22.00,5.00] size=[44.00,44.00,10.00]
+- wheel: V=12544 F=25088 WT=ok NM=0 B=0 g=1 vol=26959.244 bbox=[18.02,-32.00,-5.00]..[81.98,32.00,5.00] size=[63.95,64.00,10.00]
+diff: +pinion (vol=11659.400); +wheel (vol=26959.244)
+$ sculta lint pair-twist.sculta
+OK lint: 0 findings
+
+$ sculta eval --scene pair-helix.sculta   (main 739a894)
+ERR: line 3: gear(): unknown keyword argument 'helix' (valid: teeth, z, n, module, m, h, height, pressure_angle, pa, bore, bore_r, rot, rotate, at, center, z0)
+
+$ sculta eval --scene pair-helix.sculta   (feat/core-helical-gear 15bc40e)
+OK [7.81ms] parts=2 unit=mm
+- pinion: V=1360 F=1632 WT=ok NM=0 B=0 g=1 vol=11667.231 bbox=[-22.00,-22.00,-5.00]..[22.00,22.00,5.00] size=[44.00,44.00,10.00]
+- wheel: V=1568 F=1960 WT=ok NM=0 B=0 g=1 vol=26965.105 bbox=[18.02,-32.00,-5.00]..[81.98,32.00,5.00] size=[63.95,64.00,10.00]
+diff: +pinion (vol=11667.231); +wheel (vol=26965.105)
+$ sculta lint pair-helix.sculta
+OK lint: 0 findings
+
+$ printf 'g = gear(40, module=2, h=10, internal=true)' | sculta eval -   (main 739a894)
+ERR: line 1: gear(): unknown keyword argument 'internal' (valid: teeth, z, n, module, m, h, height, pressure_angle, pa, bore, bore_r, rot, rotate, at, center, z
+$ printf 'g = bevel_gear(20, module=2, cone=45)' | sculta eval -   (main 739a894)
+ERR: line 1: bevel_gear(): unknown function 'bevel_gear'; accepted: box, cyl, cylinder, prism, cone, frustum, sphere, torus, revolve, arc_tube, tube, extrude2d,
+$ printf 'g = worm(module=2, starts=1, length=30)' | sculta eval -   (main 739a894)
+ERR: line 1: worm(): unknown function 'worm'; accepted: box, cyl, cylinder, prism, cone, frustum, sphere, torus, revolve, arc_tube, tube, extrude2d, pipe, hollo

@@ -1,0 +1,4 @@
+# Branch: the same pair with helix=; the wheel takes the opposite hand.
+units("mm")
+pinion = gear(20, module=2, h=10, bore=4, helix=15) | mat("pinion", color=(0.72, 0.45, 0.2))
+wheel = gear(30, module=2, h=10, bore=5, helix=-15) | rot(0, 0, 6) | move(50, 0, 0) | mat("wheel", color=(0.35, 0.45, 0.6))

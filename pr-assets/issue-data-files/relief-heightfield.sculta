@@ -1,0 +1,2 @@
+# Branch: the same grid from the .asc file, with vertical walls and a flat base at 0.
+relief = heightfield("relief.asc", base=0, at=(16, 16, 0)) | mat("relief", color=(0.55, 0.6, 0.45))

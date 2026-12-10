@@ -1,0 +1,19 @@
+$ sculta eval --scene lid-main.sculta   (main 739a894)
+OK [0.10ms] parts=2 unit=mm
+- flap: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=525.000 bbox=[-35.00,0.44,37.15]..[35.00,13.68,45.09] size=[70.00,13.24,7.93]
+- lid: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=1400.000 bbox=[-35.00,-0.47,0.00]..[35.00,13.68,37.76] size=[70.00,14.15,37.76]
+diff: +flap (vol=525.000); +lid (vol=1400.000)
+
+$ sculta lint lid-main.sculta
+LINT: 1 finding(s)
+- [WARN|PART_INTERSECTION] flap<->lid: parts volumetrically interpenetrate (add clearance or boolean-union)
+contacts: flap<->lid=INTERSECTING
+
+$ forma eval --scene lid-pr218.sculta   (#218 918cefa)
+OK [0.46ms] parts=2 unit=mm
+- flap: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=525.000 bbox=[-35.00,0.44,37.15]..[35.00,13.68,45.09] size=[70.00,13.24,7.93]
+- lid: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=1400.000 bbox=[-35.00,-0.47,0.00]..[35.00,13.68,37.76] size=[70.00,14.15,37.76]
+diff: +flap (vol=525.000); +lid (vol=1400.000)
+
+$ printf 'p = box(1) | fold(110)\n' | sculta eval --strict -   (main 739a894)
+ERR: line 1: | fold(): unknown pipeline op 'fold' (did you mean 'lod'?); accepted: add, union, cut, sub, diff, intersect, bevel, shell, extrude, inset, subsurf,

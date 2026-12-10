@@ -1,0 +1,4 @@
+# main: a helical pair from spur gears and deform("twist"); the twist angles are worked out by hand from h * tan(15 deg) / r_pitch.
+units("mm")
+pinion = gear(20, module=2, h=10, bore=4) | deform("twist", axis=z, angle=7.676) | mat("pinion", color=(0.72, 0.45, 0.2))
+wheel = gear(30, module=2, h=10, bore=5) | deform("twist", axis=z, angle=-5.117) | rot(0, 0, 6) | move(50, 0, 0) | mat("wheel", color=(0.35, 0.45, 0.6))

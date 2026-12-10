@@ -1,0 +1,34 @@
+$ sculta eval --allow-import-dir <tmp> csv
+  t = load("variants.csv")
+ERR: line 1: load(): unsupported import extension '.csv' (supported: .glb, .obj, .stl) (usage: load("path.glb|obj|stl", yup=))
+
+$ sculta eval --allow-import-dir <tmp> json
+  t = load("params.json")
+ERR: line 1: load(): unsupported import extension '.json' (supported: .glb, .obj, .stl) (usage: load("path.glb|obj|stl", yup=))
+
+$ sculta eval --allow-import-dir <tmp> svg
+  t = load("triangle.svg")
+ERR: line 1: load(): unsupported import extension '.svg' (supported: .glb, .obj, .stl) (usage: load("path.glb|obj|stl", yup=))
+
+$ sculta eval --allow-import-dir <tmp> dxf
+  t = load("plan.dxf")
+ERR: line 1: load(): unsupported import extension '.dxf' (supported: .glb, .obj, .stl) (usage: load("path.glb|obj|stl", yup=))
+
+$ sculta eval --allow-import-dir <tmp> asc
+  t = load("relief.asc")
+ERR: line 1: load(): unsupported import extension '.asc' (supported: .glb, .obj, .stl) (usage: load("path.glb|obj|stl", yup=))
+
+$ sculta eval --allow-import-dir <tmp> heightfield
+  t = heightfield("relief.asc", base=0)
+ERR: line 1: heightfield(): unknown function 'heightfield'; accepted: box, cyl, cylinder, prism, cone, frustum, sphere, torus, revolve, arc_tube, tube, extrude2d, pipe, hollow_cyl, loft, sheet, thread, helix, sweep, text
+
+$ sculta eval --allow-import-dir <tmp> heightfield-outside
+  t = heightfield("<other>/outside.asc", base=0)
+ERR: line 1: heightfield(): unknown function 'heightfield'; accepted: box, cyl, cylinder, prism, cone, frustum, sphere, torus, revolve, arc_tube, tube, extrude2d, pipe, hollow_cyl, loft, sheet, thread, helix, sweep, text
+
+$ sculta eval --no-fs  (heightfield of relief.asc)
+ERR: line 1: heightfield(): unknown function 'heightfield'; accepted: box, cyl, cylinder, prism, cone, frustum, sphere, torus, revolve, arc_tube, tube, extrude2d, pipe, hollow_cyl, loft, sheet, thread, helix, sweep, text
+
+$ { printf "w = 80\nd = 45\n"; cat model.sculta; } | sculta eval -   (a parameter row today: generated assignments in front of the script)
+OK [0.08ms] parts=1
+- b: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=36000.000 bbox=[-40.00,-22.50,-5.00]..[40.00,22.50,5.00] size=[80.00,45.00,10.00]

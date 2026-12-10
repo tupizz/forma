@@ -1,0 +1,2 @@
+# main: the closest a script can write is sheet() over the same heights; it thickens along normals, so the walls lean and the base follows the top.
+relief = sheet([[(i * 0.5, j * 0.5, 3 + 1.5 * sin(i * 0.5 * 0.4) * cos(j * 0.5 * 0.35) + 6 / (1 + ((i * 0.5 - 16) * (i * 0.5 - 16) + (j * 0.5 - 16) * (j * 0.5 - 16)) / 30)) for i in range(65)] for j in range(65)], t=2) | mat("relief", color=(0.55, 0.6, 0.45))

@@ -1,0 +1,2 @@
+# The same tile with noise(): two octaves, no repeat; change seed= for another terrain of the same kind.
+ground = sheet([[(i * 0.5, j * 0.5, 4 * noise(i * 0.06, j * 0.06, seed=3) + 1.2 * noise(i * 0.2, j * 0.2, seed=4)) for i in range(81)] for j in range(81)], t=0.3) | vcolor(low=(0.2, 0.42, 0.18), high=(0.93, 0.9, 0.78), axis=z)

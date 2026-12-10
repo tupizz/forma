@@ -1,0 +1,2 @@
+# rand() on a height grid: each point gets an unrelated height, and strict mode refuses the thickened sheet.
+ground = sheet([[(i * 0.5, j * 0.5, 0.4 * rand(i * 41 + j, 3)) for i in range(41)] for j in range(41)], t=0.05)

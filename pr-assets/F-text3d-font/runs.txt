@@ -1,0 +1,12 @@
+OK [2.92ms] parts=1
+- t: V=1084 F=1586 WT=ok NM=0 B=0 g=4 vol=0.023 bbox=[-2.09,-0.31,0.00]..[2.09,0.31,0.05] size=[4.19,0.62,0.05]
+  tags: bottom(522) hole(83) side(459) text(1586) top(522)
+diff: +t (vol=0.023)
+OK [1.34ms] parts=1
+- t: V=856 F=642 WT=ok NM=0 B=0 g=0 vol=0.025 bbox=[-2.03,-0.20,0.00]..[2.03,0.20,0.05] size=[4.05,0.40,0.05]
+  tags: back(107) bottom(107) front(107) left(107) right(107) text(642) top(107)
+diff: +t (vol=0.025)
+OK [3.14ms] parts=1
+- t: V=1084 F=2128 WT=ok NM=0 B=0 g=4 vol=0.023 bbox=[-2.09,-0.31,0.00]..[2.09,0.31,0.05] size=[4.19,0.62,0.05]
+  tags: imported(2128)
+diff: +t (vol=0.023)
