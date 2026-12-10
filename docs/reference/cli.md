@@ -74,6 +74,8 @@ Sculta ships two command-line executables backed by the same `sculta-lang` and `
 
 `sculta lint`, `eval --critique`, MCP `inspect({ lint: true })` and JS `session.lint()` report these codes.
 Thresholds are given for the `general` (default), `mechanical` and `print` profiles (`--profile`).
+No profile checks overhangs, bridges, cantilevers or bed adhesion, so `--profile print` passes a part with an unsupported shelf.
+The opt-in [`sculta-print check`](../../contribute/sculta-print.md) reports those.
 
 | Code | Severity | Reported when |
 | --- | --- | --- |
