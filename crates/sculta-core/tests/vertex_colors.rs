@@ -100,6 +100,93 @@ fn vcolor_height_gradient_and_glb_color0_roundtrip() {
     assert!(rt_low && rt_high);
 }
 
+/// Linear mix used by the ramp tests: `a + (b - a) * t` per channel, as `op_vcolor` computes it.
+fn mix4(a: [f32; 4], b: [f32; 4], t: f32) -> [f32; 4] {
+    [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, a[3] + (b[3] - a[3]) * t]
+}
+
+fn assert_rgba_near(got: [f32; 4], want: [f32; 4], what: &str) {
+    for k in 0..4 {
+        assert!((got[k] - want[k]).abs() < 1e-5, "{what}: got {got:?}, want {want:?}");
+    }
+}
+
+const GREEN: [f32; 4] = [0.3, 0.5, 0.2, 1.0];
+const TAN: [f32; 4] = [0.65, 0.54, 0.39, 1.0];
+const WHITE: [f32; 4] = [0.95, 0.95, 0.95, 1.0];
+
+#[test]
+fn vcolor_ramp_places_colour_stops_at_heights_in_model_units() {
+    // A 30-high box spans z = -15..15; the stops sit at absolute heights, not at fractions of the box.
+    let tower = make_box(10.0, 10.0, 30.0, 1);
+    let painted = op_vcolor(
+        &tower,
+        &VColorParams { ramp: vec![(-20.0, GREEN), (0.0, TAN), (10.0, WHITE)], ..Default::default() },
+    )
+    .expect("ramp vcolor");
+    let (mut saw_low, mut saw_high) = (false, false);
+    for f in &painted.faces {
+        assert_eq!(f.colors.len(), f.verts.len());
+        for (&vi, &col) in f.verts.iter().zip(&f.colors) {
+            if painted.verts[vi].z < 0.0 {
+                // z = -15 is a quarter of the way from the stop at -20 to the stop at 0.
+                assert_rgba_near(col, mix4(GREEN, TAN, 0.25), "bottom corner");
+                saw_low = true;
+            } else {
+                // z = 15 is above the last stop, which holds.
+                assert_rgba_near(col, WHITE, "top corner");
+                saw_high = true;
+            }
+        }
+    }
+    assert!(saw_low && saw_high);
+
+    // A ramp entirely above the part paints it with the first stop's colour.
+    let above = op_vcolor(
+        &tower,
+        &VColorParams { ramp: vec![(100.0, GREEN), (200.0, WHITE)], ..Default::default() },
+    )
+    .expect("ramp above");
+    assert!(above.faces.iter().all(|f| f.colors.iter().all(|&c| c == GREEN)));
+}
+
+#[test]
+fn vcolor_ramp_with_two_stops_at_one_height_is_a_sharp_band_edge() {
+    // Green up to z = 0, tan from z = 0 up: corners below the edge are green, corners above it tan.
+    let sphere = make_sphere(1.0, 12, 9, 1);
+    let banded = op_vcolor(
+        &sphere,
+        &VColorParams { ramp: vec![(0.0, GREEN), (0.0, TAN)], ..Default::default() },
+    )
+    .expect("banded");
+    let (mut below, mut above) = (0, 0);
+    for f in &banded.faces {
+        for (&vi, &col) in f.verts.iter().zip(&f.colors) {
+            let z = banded.verts[vi].z;
+            if z < -1e-9 {
+                assert_eq!(col, GREEN, "corner at z={z}");
+                below += 1;
+            } else if z > 1e-9 {
+                assert_eq!(col, TAN, "corner at z={z}");
+                above += 1;
+            }
+        }
+    }
+    assert!(below > 0 && above > 0);
+}
+
+#[test]
+fn vcolor_ramp_rejects_bad_stops() {
+    let cube = make_box(1.0, 1.0, 1.0, 1);
+    let err = |ramp: Vec<(f64, [f32; 4])>| match op_vcolor(&cube, &VColorParams { ramp, ..Default::default() }) {
+        Ok(_) => String::new(),
+        Err(e) => e,
+    };
+    assert_eq!(err(vec![(0.0, GREEN)]), "vcolor: ramp needs at least 2 stops (got 1)");
+    assert_eq!(err(vec![(1.0, GREEN), (0.0, TAN)]), "vcolor: ramp positions must not decrease (stop 2 at 0 is below stop 1 at 1)");
+    assert_eq!(err(vec![(0.0, GREEN), (f64::NAN, TAN)]), "vcolor: ramp positions must be finite (stop 2)");
+}
+
 #[test]
 fn vcolor_toon_steps_and_ao_directional_shading() {
     let sphere = make_sphere(1.0, 12, 8, 1);

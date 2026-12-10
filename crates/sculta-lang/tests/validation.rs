@@ -571,6 +571,32 @@ fn finite_numbers_still_parse_in_every_notation() {
 }
 
 #[test]
+fn pipe_vcolor_ramp_colours_a_part_by_height_in_model_units() {
+    let mut s = Scene::new();
+    s.strict_manifold = true;
+    eval_script(
+        &mut s,
+        Dialect::Pipe,
+        "units(\"mm\")\nrelief = box(10, 10, 30, z0=0) | vcolor(ramp=[(0, (0.3, 0.5, 0.2)), (8, (0.65, 0.54, 0.39)), (18, (0.95, 0.95, 0.95))])",
+    )
+    .expect("vcolor ramp in pipe");
+    let relief = s.get_part("relief").expect("relief");
+    for f in &relief.faces {
+        for (&vi, col) in f.verts.iter().zip(&f.colors) {
+            let want = if relief.verts[vi].z > 1.0 { 0.95 } else { 0.3 };
+            assert!((col[0] - want).abs() < 1e-5, "corner at z={}: {col:?}", relief.verts[vi].z);
+        }
+    }
+
+    let err = pipe_err("p = box(1,1,1) | vcolor(ramp=[(0, (1,0,0))])");
+    assert!(err.contains("ramp needs at least 2 stops"), "{err}");
+    let err = pipe_err("p = box(1,1,1) | vcolor(ramp=[(0, (1,0,0)), (1, (0,0,1))], low=(1,1,1), high=(0,0,0))");
+    assert!(err.contains("use ramp= or low=/high=, not both"), "{err}");
+    let err = pipe_err("p = box(1,1,1) | vcolor(ramp=[0, 1])");
+    assert!(err.contains("ramp= takes a list of (position, color) pairs"), "{err}");
+}
+
+#[test]
 fn pipe_vcolor_and_bake_color_export_glb_color0() {
     let mut s = Scene::new();
     s.strict_manifold = true;

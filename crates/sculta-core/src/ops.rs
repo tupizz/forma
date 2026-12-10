@@ -3598,6 +3598,10 @@ pub struct VColorParams {
     pub low: Option<[f32; 4]>,
     /// Optional gradient high-end color (display sRGB + alpha) along `axis`.
     pub high: Option<[f32; 4]>,
+    /// Colour stops `(position, colour)` along `axis`, in model units: linear between stops, held
+    /// below the first and above the last, and a sharp edge where two stops share a position.
+    /// Positions must not decrease. When set, it replaces `low`/`high` (default empty).
+    pub ramp: Vec<(f64, [f32; 4])>,
     /// Gradient axis: `0` = X, `1` = Y, `2` = Z (default `2`).
     pub axis: usize,
     /// Optional directional light vector for baked shading (normalized internally).
@@ -3621,6 +3625,7 @@ impl Default for VColorParams {
             color: None,
             low: None,
             high: None,
+            ramp: Vec::new(),
             axis: 2,
             sun: None,
             shadow: None,
@@ -3630,6 +3635,32 @@ impl Default for VColorParams {
             multiply: false,
         }
     }
+}
+
+/// Colour of a validated `ramp` (at least 2 stops, positions not decreasing) at `x`: the first stop's
+/// colour below it, the last stop's above it, linear in between. At a position two stops share, the
+/// later stop wins, so `[(8, a), (8, b)]` is a sharp edge from `a` to `b` at 8.
+fn ramp_colour(ramp: &[(f64, [f32; 4])], x: f64) -> [f32; 4] {
+    let Some(&(first_pos, first_col)) = ramp.first() else {
+        return [1.0, 1.0, 1.0, 1.0];
+    };
+    if x < first_pos {
+        return first_col;
+    }
+    for w in ramp.windows(2) {
+        let ((a_pos, a), (b_pos, b)) = (w[0], w[1]);
+        if x < b_pos {
+            // a_pos <= x < b_pos, so the span is positive.
+            let t = ((x - a_pos) / (b_pos - a_pos)) as f32;
+            return [
+                a[0] + (b[0] - a[0]) * t,
+                a[1] + (b[1] - a[1]) * t,
+                a[2] + (b[2] - a[2]) * t,
+                a[3] + (b[3] - a[3]) * t,
+            ];
+        }
+    }
+    ramp.last().map_or(first_col, |&(_, c)| c)
 }
 
 /// Paint or bake per-face-corner vertex colors (`Face::colors`, display sRGB RGBA) for
@@ -3653,6 +3684,27 @@ pub fn op_vcolor(mesh: &PolyMesh, params: &VColorParams) -> Result<PolyMesh, Str
     }
     if params.steps == 1 {
         return Err("vcolor: steps must be 0 (smooth) or >= 2 (toon bands)".into());
+    }
+    if !params.ramp.is_empty() {
+        if params.ramp.len() < 2 {
+            return Err(format!("vcolor: ramp needs at least 2 stops (got {})", params.ramp.len()));
+        }
+        for (i, &(pos, _)) in params.ramp.iter().enumerate() {
+            if !pos.is_finite() {
+                return Err(format!("vcolor: ramp positions must be finite (stop {})", i + 1));
+            }
+        }
+        for (i, w) in params.ramp.windows(2).enumerate() {
+            if w[1].0 < w[0].0 {
+                return Err(format!(
+                    "vcolor: ramp positions must not decrease (stop {} at {} is below stop {} at {})",
+                    i + 2,
+                    w[1].0,
+                    i + 1,
+                    w[0].0
+                ));
+            }
+        }
     }
 
     let do_shade = params.sun.is_some() || params.steps >= 2 || params.shadow.is_some();
@@ -3725,8 +3777,15 @@ pub fn op_vcolor(mesh: &PolyMesh, params: &VColorParams) -> Result<PolyMesh, Str
                 .copied()
                 .unwrap_or(face_n);
 
-            // 1. Base color: gradient (low..high) > explicit color > existing corner color > white
-            let mut rgba = if let (Some(lo_c), Some(hi_c)) = (params.low, params.high) {
+            // 1. Base color: ramp > gradient (low..high) > explicit color > existing corner color > white
+            let mut rgba = if !params.ramp.is_empty() {
+                let coord = match params.axis {
+                    0 => p.x,
+                    1 => p.y,
+                    _ => p.z,
+                };
+                ramp_colour(&params.ramp, coord)
+            } else if let (Some(lo_c), Some(hi_c)) = (params.low, params.high) {
                 let coord = match params.axis {
                     0 => p.x,
                     1 => p.y,

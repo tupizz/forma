@@ -954,8 +954,8 @@ fn allowed_pipe_kwargs(op_name: &str) -> Option<&'static [&'static str]> {
         "tangents" => &["mode", "origin", "at", "axis"],
         "decal_anchor" | "anchor" => &["name", "size", "at", "origin", "normal", "up", "mode"],
         "vcolor" | "bake_color" => &[
-            "color", "low", "high", "axis", "sun", "shadow", "ambient", "steps", "ao", "faces",
-            "multiply",
+            "color", "low", "high", "ramp", "axis", "sun", "shadow", "ambient", "steps", "ao",
+            "faces", "multiply",
         ],
         "remesh" => &["voxel_size", "size"],
         "bisect" => &["normal", "offset", "clear_inner"],
@@ -3923,6 +3923,26 @@ impl<'a> Parser<'a> {
                     return Err(format!(
                         "{ctx}: gradient requires both low= and high= colors"
                     ));
+                }
+                if let Some(rv) = kw.get("ramp") {
+                    if params.low.is_some() {
+                        return Err(format!("{ctx}: use ramp= or low=/high=, not both"));
+                    }
+                    let bad = || format!("{ctx}: ramp= takes a list of (position, color) pairs, such as [(0, (0.3, 0.5, 0.2)), (8, (0.95, 0.95, 0.95))]");
+                    let Val::List(items) = rv else {
+                        return Err(bad());
+                    };
+                    for item in items {
+                        match item {
+                            Val::List(pair) if pair.len() == 2 => {
+                                let Val::Num(pos) = pair[0] else {
+                                    return Err(bad());
+                                };
+                                params.ramp.push((pos, pair[1].as_rgba(&ctx)?));
+                            }
+                            _ => return Err(bad()),
+                        }
+                    }
                 }
                 if let Some(axv) = kw.get("axis") {
                     let s = axv.as_str(&ctx)?;
