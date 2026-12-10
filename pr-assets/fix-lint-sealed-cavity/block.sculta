@@ -1,0 +1,1 @@
+block = box(4, 4, 4) | cut(sphere(1))

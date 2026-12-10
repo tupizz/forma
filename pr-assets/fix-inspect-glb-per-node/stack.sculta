@@ -1,0 +1,2 @@
+a = revolve([(4,0),(4,1)],segs=16)
+b = revolve([(2,1),(2,3)],segs=16)

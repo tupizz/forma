@@ -1,0 +1,5 @@
+# Picture only: rattle.sculta drawn as two parts, with the front half of the box cut away.
+# Blue: the hollow box, box(4,4,4) | cut(box(3,3,3)). Orange: the ball, sphere(0.5), sitting in the void.
+# In rattle.sculta these are one part with three shells: the box's outside, the void's walls and the ball.
+box_shell = box(4,4,4) | cut(box(3,3,3)) | cut(box(5,5,5, at=(0,-2.5,0))) | mat("box", color=(0.3, 0.5, 0.8))
+ball = sphere(0.5) | mat("ball", color=(0.93, 0.6, 0.2))

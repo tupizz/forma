@@ -1,0 +1,2 @@
+r = box(4,4,4) | cut(box(3,3,3))
+ball = sphere(0.5)

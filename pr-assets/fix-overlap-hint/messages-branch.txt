@@ -1,0 +1,14 @@
+$ sculta eval --strict rattle.sculta
+ERR: line 1: invariant violation on 'r': overlapping/self-intersecting multi-shell result (3 components overlap; split them into separate parts, or pass union=true to mirror/array/radial) (auto-rolled back)
+$ sculta eval --no-strict rattle.sculta  (WARN line only)
+WARN: part 'r' has overlapping/self-intersecting shells (3 components; split them into separate parts, or pass union=true to mirror/array/radial)
+$ sculta eval --strict array.sculta
+ERR: line 1: invariant violation on 'r': overlapping/self-intersecting multi-shell result (3 components overlap; split them into separate parts, or pass union=true to mirror/array/radial) (auto-rolled back)
+$ sculta eval --no-strict array.sculta  (WARN line only)
+WARN: part 'r' has overlapping/self-intersecting shells (3 components; split them into separate parts, or pass union=true to mirror/array/radial)
+$ sculta eval --strict rattle-union.sculta
+ERR: line 1: | add(): unknown keyword argument 'union' (valid: other, at)
+$ sculta eval --strict rattle-split.sculta
+OK [..ms] parts=2
+$ sculta eval --strict array-union.sculta
+OK [..ms] parts=1

@@ -1,0 +1,8 @@
+# Picture only: a thin horizontal section of both-turned.sculta at mid-height (z = 3.9 to 4.0 mm), seen from above.
+# Blue: the gear. Orange: the shaft, drawn a hair lower so the gear covers it.
+# No red layer: here shaft intersect gear is empty, and eval refuses an empty part.
+units("mm")
+_wheel = gear(40, module=2, h=8, bore=5) | rot(0, 0, 180 / 40)
+_shaft = cyl(5, 20) | rot(0, 0, 180 / 40)
+gear_section = _wheel | intersect(box(120, 120, 0.1, at=(0, 0, 3.95))) | mat("gear", color=(0.3, 0.5, 0.8))
+shaft_section = _shaft | intersect(box(20, 20, 0.08, at=(0, 0, 3.94))) | mat("shaft", color=(0.93, 0.6, 0.2))

@@ -1,0 +1,4 @@
+# Picture only: turned.sculta with colours. Blue: the gear, turned by 180/40 degrees. Orange: the shaft cyl(5, 20), not turned.
+units("mm")
+wheel = gear(40, module=2, h=8, bore=5) | rot(0, 0, 180 / 40) | mat("gear", color=(0.3, 0.5, 0.8))
+shaft = cyl(5, 20) | mat("shaft", color=(0.93, 0.6, 0.2))

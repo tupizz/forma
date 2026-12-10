@@ -1,0 +1,5 @@
+# Picture only: block.sculta with the void's surface coloured orange,
+# and the front half of the block cut away so the sealed void shows in the section.
+_void = sphere(1) | mat("void", color=(0.95, 0.55, 0.15))
+_block = box(4, 4, 4) | mat("block", color=(0.35, 0.55, 0.8)) | cut(_void)
+block = _block | cut(box(5, 2.5, 5, at=(0, -1.25, 0)))

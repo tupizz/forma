@@ -1,0 +1,1 @@
+{"clean":false,"findings":[{"severity":"warn","code":"FLOATING_SHELL","part":"block","message":"2 disconnected shells in one part (overlap/union or split into named parts)"}],"contacts":[]}

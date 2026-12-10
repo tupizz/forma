@@ -1,0 +1,9 @@
+# Picture only: a thin horizontal section of turned.sculta at mid-height (z = 3.9 to 4.0 mm), seen from above.
+# Blue: the gear. Orange: the shaft, drawn a hair lower so the gear covers it.
+# Red: where the shaft and the gear overlap (shaft intersect gear), lifted 0.02 mm so it shows on top.
+units("mm")
+_wheel = gear(40, module=2, h=8, bore=5) | rot(0, 0, 180 / 40)
+_shaft = cyl(5, 20)
+gear_section = _wheel | intersect(box(120, 120, 0.1, at=(0, 0, 3.95))) | mat("gear", color=(0.3, 0.5, 0.8))
+shaft_section = _shaft | intersect(box(20, 20, 0.08, at=(0, 0, 3.94))) | mat("shaft", color=(0.93, 0.6, 0.2))
+overlap = _shaft | intersect(_wheel) | intersect(box(20, 20, 0.1, at=(0, 0, 3.95))) | move(0, 0, 0.02) | mat("overlap", color=(0.85, 0.08, 0.08))

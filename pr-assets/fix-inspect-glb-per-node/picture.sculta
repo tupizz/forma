@@ -1,0 +1,6 @@
+# Picture only: stack.sculta in two colours, a quarter cut away so the axis shows,
+# and a red marker sphere on the vertex the two parts share at (0, 0, 1).
+_quarter = box(5, 5, 4, at=(2.5, -2.5, 1.5))
+a = revolve([(4,0),(4,1)],segs=16) | cut(_quarter) | mat("a", color=(0.25, 0.45, 0.85))
+b = revolve([(2,1),(2,3)],segs=16) | cut(_quarter) | mat("b", color=(0.92, 0.6, 0.2))
+marker = sphere(0.22, at=(0, 0, 1)) | mat("marker", color=(0.85, 0.08, 0.08))

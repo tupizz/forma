@@ -1,0 +1,14 @@
+$ printf %s\n 'carton = box(70, 40, 120) | cut(box(69, 39, 119))' | sculta lint --json -
+{"clean":false,"findings":[{"severity":"warn","code":"FLOATING_SHELL","part":"carton","message":"2 disconnected shells in one part (overlap/union or split into named parts)"},{"severity":"warn","code":"THIN_WALL","part":"carton","message":"paper-thin geometry (wall_proxy=0.0035 < 0.0050)"}],"contacts":[]}
+$ printf %s\n 'block = box(4, 4, 4) | cut(sphere(1))' | sculta lint --json -
+{"clean":false,"findings":[{"severity":"warn","code":"FLOATING_SHELL","part":"block","message":"2 disconnected shells in one part (overlap/union or split into named parts)"}],"contacts":[]}
+$ printf %s\n 'block = box(4, 4, 4) | cut(box(1, 1, 1, at=(-1, 0, 0))) | cut(box(1, 1, 1, at=(1, 0, 0)))' | sculta lint --json -
+{"clean":false,"findings":[{"severity":"warn","code":"FLOATING_SHELL","part":"block","message":"3 disconnected shells in one part (overlap/union or split into named parts)"}],"contacts":[]}
+$ printf %s\n '_hollow = box(4, 4, 4) | cut(box(2, 2, 2)); inst(_hollow, at=[(0, 0, 0), (10, 0, 0)])' | sculta lint --json -
+{"clean":false,"findings":[{"severity":"warn","code":"FLOATING_SHELL","part":"hollow","message":"2 disconnected shells in one part (overlap/union or split into named parts)"}],"contacts":[]}
+$ printf %s\n 'two = box(1, 1, 1) | add(box(1, 1, 1, at=(4, 0, 0)))' | sculta lint --json -
+{"clean":false,"findings":[{"severity":"warn","code":"FLOATING_SHELL","part":"two","message":"2 disconnected shells in one part (overlap/union or split into named parts)"}],"contacts":[]}
+$ printf %s\n 'two = box(4, 4, 4) | cut(box(2, 2, 2)) | add(box(1, 1, 1, at=(6, 0, 0)))' | sculta lint --json -
+{"clean":false,"findings":[{"severity":"warn","code":"FLOATING_SHELL","part":"two","message":"3 disconnected shells in one part (overlap/union or split into named parts)"}],"contacts":[]}
+$ printf %s\n 'cup = cyl(1.2, 2.4, segs=24) | shell(0.15)' | sculta lint --json -
+{"clean":true,"findings":[],"contacts":[]}
