@@ -1,0 +1,2 @@
+a = box(4, 3, 2, at=(-5,0,0)) | bevel(all, 0.2, segs=2) | subsurf(4) | mat("m1", color=(0.8,0.3,0.2))
+b = box(4, 3, 2, at=(5,0,0)) | bevel(all, 0.2, segs=2) | subsurf(4) | mat("m2", color=(0.2,0.5,0.8))
