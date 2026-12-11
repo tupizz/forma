@@ -1,0 +1,1 @@
+p = sphere(1,segs=12) | unwrap(angle=45,margin=0.01) | vcolor(low=(0.1,0.2,0.3),high=(0.8,0.7,0.5),axis=z,sun=(1,-1,2),steps=3,ao=0.2)

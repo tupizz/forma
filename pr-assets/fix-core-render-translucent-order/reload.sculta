@@ -1,0 +1,1 @@
+g = load_scene("three-boxes.glb")

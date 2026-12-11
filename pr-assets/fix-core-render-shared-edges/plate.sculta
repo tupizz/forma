@@ -1,0 +1,2 @@
+units("mm")
+plate = box(40, 30, 6, z0=0) | cut(cyl(5, 20, at=(0, 0, 0))) | mat("steel", color=(0.55,0.62,0.72))

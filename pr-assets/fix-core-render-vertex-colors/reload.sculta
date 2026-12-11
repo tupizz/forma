@@ -1,0 +1,1 @@
+p = load_scene("gradient.glb")
