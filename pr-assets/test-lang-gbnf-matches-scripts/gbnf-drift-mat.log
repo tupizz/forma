@@ -1,0 +1,48 @@
+
+running 2 tests
+test the_grammar_refuses_the_invalid_syntax_fixture_where_it_breaks ... ok
+test the_grammar_accepts_every_script_in_the_repository ... FAILED
+
+failures:
+
+---- the_grammar_accepts_every_script_in_the_repository stdout ----
+
+thread 'the_grammar_accepts_every_script_in_the_repository' (20610373) panicked at crates/sculta-lang/tests/gbnf_grammar.rs:445:5:
+grammar/sculta_pipe.gbnf refuses 27 of 35 scripts in the repository:
+SKILL.md:131: the grammar stops at line 12, column 5:   | mat("steel", color=(0.62, 0.68, 0.76), metallic=0.9, roughness=0.25)
+SKILL.md:153: the grammar stops at line 2, column 5:   | mat("brushed_steel", color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)
+SKILL.md:162: the grammar stops at line 4, column 5:   | mat("anodized_teal", color=(0.18, 0.56, 0.60), metallic=0.7, roughness=0.35)
+SKILL.md:170: the grammar stops at line 4, column 5:   | mat("titanium", color=(0.74, 0.78, 0.84), metallic=0.92, roughness=0.22)
+SKILL.md:178: the grammar stops at line 4, column 5:   | mat("terracotta", color=(0.72, 0.36, 0.24), metallic=0.0, roughness=0.72)
+examples/rigid-stack/hinge.sculta: the grammar stops at line 7, column 5:   | mat("slate",color=(0.17,0.29,0.42),metallic=0.65,roughness=0.31)
+tests/e2e/fixtures/box_meters.sculta: the grammar stops at line 2, column 5:   | mat("pla_grey", color=(0.7, 0.7, 0.7))
+tests/e2e/fixtures/box_mm.sculta: the grammar stops at line 2, column 5:   | mat("pla_grey", color=(0.7, 0.7, 0.7))
+tests/e2e/fixtures/bridge_vs_cantilever.sculta: the grammar stops at line 4, column 5:   | mat("pla_slate", color=(0.45, 0.5, 0.55))
+tests/e2e/fixtures/floating_island.sculta: the grammar stops at line 3, column 5:   | mat("pla_yellow", color=(0.9, 0.8, 0.1))
+tests/e2e/fixtures/functional_bracket.sculta: the grammar stops at line 6, column 5:   | mat("petg_black", color=(0.15, 0.15, 0.17))
+tests/e2e/fixtures/h2d_dual_span.sculta: the grammar stops at line 2, column 5:   | mat("pla_teal", color=(0.15, 0.65, 0.65))
+tests/e2e/fixtures/high_poly.sculta: the grammar stops at line 4, column 5:   | mat("pla_silver", color=(0.78, 0.80, 0.84), metallic=0.3, roughness=0.4)
+tests/e2e/fixtures/hollow_closed.sculta: the grammar stops at line 3, column 5:   | mat("resin_grey", color=(0.6, 0.62, 0.65))
+tests/e2e/fixtures/hollow_drained.sculta: the grammar stops at line 4, column 5:   | mat("resin_grey", color=(0.6, 0.62, 0.65))
+tests/e2e/fixtures/multi_color_ams.sculta: the grammar stops at line 1, column 40: combo = (box(0.03, 0.03, 0.01, z0=0) | mat("red_pla", color=(0.9, 0.1, 0.1)))
+tests/e2e/fixtures/multi_color_enclosure.sculta: the grammar stops at line 4, column 5:   | mat("enclosure_dark", color=(0.18, 0.20, 0.24))
+tests/e2e/fixtures/multi_part_clear.sculta: the grammar stops at line 2, column 5:   | mat("part_a", color=(0.3, 0.7, 0.4))
+tests/e2e/fixtures/multi_part_collision.sculta: the grammar stops at line 2, column 5:   | mat("part_a", color=(0.8, 0.3, 0.3))
+tests/e2e/fixtures/overhang_cone.sculta: the grammar stops at line 2, column 5:   | mat("pla_red", color=(0.85, 0.2, 0.2))
+tests/e2e/fixtures/oversized_part.sculta: the grammar stops at line 2, column 5:   | mat("pla_orange", color=(0.9, 0.45, 0.1))
+tests/e2e/fixtures/p1s_cutter_zone.sculta: the grammar stops at line 2, column 5:   | mat("pla_blue", color=(0.2, 0.4, 0.85))
+tests/e2e/fixtures/sls_batch.sculta: the grammar stops at line 2, column 5:   | mat("pa12_nylon", color=(0.82, 0.82, 0.80))
+tests/e2e/fixtures/tall_unstable.sculta: the grammar stops at line 4, column 5:   | mat("pla_amber", color=(0.9, 0.6, 0.1))
+tests/e2e/fixtures/thin_wall.sculta: the grammar stops at line 3, column 5:   | mat("pla_purple", color=(0.6, 0.2, 0.8))
+tests/e2e/fixtures/unsupported_ceiling.sculta: the grammar stops at line 3, column 5:   | mat("pla_coral", color=(0.9, 0.4, 0.35))
+tests/e2e/fixtures/upside_down_t.sculta: the grammar stops at line 3, column 5:   | mat("petg_blue", color=(0.2, 0.5, 0.8))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    the_grammar_accepts_every_script_in_the_repository
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+
+error: test failed, to rerun pass `-p sculta-lang --test gbnf_grammar`
+exit=101

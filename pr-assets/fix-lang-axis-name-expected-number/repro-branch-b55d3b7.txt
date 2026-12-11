@@ -1,0 +1,41 @@
+$ sculta eval case1.sculta
+  # c = box(z, 1, 1)
+ERR: line 1: box(): expected number, got axis name 'z' (no variable 'z' is defined)
+$ sculta eval case2.sculta
+  # v = [(z, 0, 0) for z in range(2)]
+  # c = box(z, 1, 1)
+ERR: line 2: box(): expected number, got axis name 'z' (no variable 'z' is defined)
+$ sculta eval case3.sculta
+  # c = sphere(y)
+ERR: line 1: sphere(): expected number, got axis name 'y' (no variable 'y' is defined)
+$ sculta eval case4.sculta
+  # c = box(1, 1, 1) | move(x, 0, 0)
+ERR: line 1: | move(): expected number, got axis name 'x' (no variable 'x' is defined)
+$ sculta eval case5.sculta
+  # v = z * 2
+ERR: line 1: arithmetic: expected number, got axis name 'z' (no variable 'z' is defined)
+$ sculta eval case6.sculta
+  # c = box(1, 1, 1, at=(0, x, 0))
+ERR: line 1: box(): expected number, got axis name 'x' (no variable 'x' is defined)
+$ sculta eval case7.sculta
+  # c = box(1, 1, 1, at=(x, 0, 0))
+ERR: line 1: box(): expected 3-tuple (x, y, z)
+$ sculta eval case8.sculta
+  # z = 2
+  # c = box(z, 1, 1)
+OK [0.22ms] parts=1
+$ sculta eval case9.sculta
+  # c = cyl(1, 2, axis=z)
+OK [0.18ms] parts=1
+$ sculta eval case10.sculta
+  # c = box("z", 1, 1)
+ERR: line 1: box(): expected number, got axis name 'z' (no variable 'z' is defined)
+$ sculta eval case11.sculta
+  # c = box("a", 1, 1)
+ERR: line 1: box(): expected number
+$ sculta eval case12.sculta
+  # c = box(q, 1, 1)
+ERR: line 1: unknown identifier 'q'
+$ sculta eval case13.sculta
+  # c = box(top, 1, 1)
+ERR: line 1: box(): expected number

@@ -1,0 +1,8 @@
+
+running 2 tests
+test the_grammar_refuses_the_invalid_syntax_fixture_where_it_breaks ... ok
+test the_grammar_accepts_every_script_in_the_repository ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+
+exit=0

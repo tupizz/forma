@@ -1,0 +1,13 @@
+diff --git a/grammar/sculta_pipe.gbnf b/grammar/sculta_pipe.gbnf
+index 9c44ddd9..77492bae 100644
+--- a/grammar/sculta_pipe.gbnf
++++ b/grammar/sculta_pipe.gbnf
+@@ -25,7 +25,7 @@ arg-list   ::= arg (ws-nl "," ws-nl arg)* (ws-nl ",")?
+ arg        ::= (ident ws "=" ws)? expr
+ 
+ tuple-or-paren ::= "(" ws-nl (expr (ws-nl "," ws-nl expr)* (ws-nl ",")?)? ws-nl ")"
+-list-lit       ::= "[" ws-nl (list-comp | expr (ws-nl "," ws-nl expr)* (ws-nl ",")?)? ws-nl "]"
++list-lit       ::= "[" ws-nl (expr (ws-nl "," ws-nl expr)* (ws-nl ",")?)? ws-nl "]"
+ list-comp      ::= expr [ \t\r\n]+ "for" [ \t\r\n]+ ident [ \t\r\n]+ "in" [ \t\r\n]+ "range" "(" ws-nl range-args ws-nl ")"
+ range-args     ::= expr (ws-nl "," ws-nl expr (ws-nl "," ws-nl expr)?)?
+ 

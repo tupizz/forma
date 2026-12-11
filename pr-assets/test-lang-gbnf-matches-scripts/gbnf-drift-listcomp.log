@@ -1,0 +1,26 @@
+
+running 2 tests
+test the_grammar_refuses_the_invalid_syntax_fixture_where_it_breaks ... ok
+test the_grammar_accepts_every_script_in_the_repository ... FAILED
+
+failures:
+
+---- the_grammar_accepts_every_script_in_the_repository stdout ----
+
+thread 'the_grammar_accepts_every_script_in_the_repository' (20611135) panicked at crates/sculta-lang/tests/gbnf_grammar.rs:445:5:
+grammar/sculta_pipe.gbnf refuses 5 of 35 scripts in the repository:
+SKILL.md:131: the grammar stops at line 8, column 78: def ring(n, r, z=0) = [(r * cos(2 * pi * i / n), r * sin(2 * pi * i / n), z) for i in range(n)]
+bench/csg/bracket_agent.sculta: the grammar stops at line 7, column 72: b = b | cut(cyl(3.2, 20), at=[(-35 + 25*(i%4), -28 + 56*floor(i/4), 3) for i in range(8)])
+bench/csg/flange72_batch.sculta: the grammar stops at line 2, column 115: f = cyl(5, 1, segs=96) | cut(cyl(2, 2, segs=64)) | cut(cyl(0.2, 2), at=[(3.5*cos(2*pi*i/n), 3.5*sin(2*pi*i/n), 0) for i in range(n)])
+bench/csg/plate100_batch.sculta: the grammar stops at line 1, column 93: p = box(10, 10, 0.5) | cut(cyl(0.15, 1), at=[(-4.5 + 1.0*(i%10), -4.5 + 1.0*floor(i/10), 0) for i in range(100)])
+bench/csg/plate20_batch.sculta: the grammar stops at line 1, column 92: p = box(10, 6, 0.5) | cut(cyl(0.15, 1), at=[(-4.5 + 1.0*(i%10), -1.5 + 3.0*floor(i/10), 0) for i in range(20)])
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    the_grammar_accepts_every_script_in_the_repository
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+
+error: test failed, to rerun pass `-p sculta-lang --test gbnf_grammar`
+exit=101

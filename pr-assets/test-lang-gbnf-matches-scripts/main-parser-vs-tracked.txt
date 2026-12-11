@@ -1,0 +1,36 @@
+bracket_agent.sculta: OK [34.23ms] parts=3 unit=mm
+chain40_holes.sculta: OK [25.38ms] parts=1
+flange72_batch.sculta: OK [47.20ms] parts=1
+mill_slots_bores.sculta: OK [8.25ms] parts=1
+plate100_batch.sculta: OK [57.30ms] parts=1
+plate20_batch.sculta: OK [13.08ms] parts=1
+seq24_bosses_union.sculta: OK [11.34ms] parts=1
+seq30_holes.sculta: OK [21.13ms] parts=1
+hinge.sculta: OK [6.26ms] parts=2
+box_meters.sculta: OK [0.11ms] parts=1
+box_mm.sculta: OK [0.07ms] parts=1
+bridge_vs_cantilever.sculta: OK [0.31ms] parts=1
+floating_island.sculta: OK [0.12ms] parts=1
+functional_bracket.sculta: OK [3.37ms] parts=1
+h2d_dual_span.sculta: OK [0.07ms] parts=1
+high_poly.sculta: OK [11.18ms] parts=1
+hollow_closed.sculta: OK [0.17ms] parts=1
+hollow_drained.sculta: OK [1.24ms] parts=1
+invalid_syntax.sculta: ERR: line 2: expected ')', got end of input
+multi_color_ams.sculta: OK [0.26ms] parts=1
+multi_color_enclosure.sculta: OK [0.39ms] parts=2
+multi_part_clear.sculta: OK [0.09ms] parts=2
+multi_part_collision.sculta: OK [0.08ms] parts=2
+overhang_cone.sculta: OK [0.16ms] parts=1
+oversized_part.sculta: OK [0.09ms] parts=1
+p1s_cutter_zone.sculta: OK [0.08ms] parts=1
+sls_batch.sculta: OK [1.10ms] parts=3
+tall_unstable.sculta: OK [0.24ms] parts=1
+thin_wall.sculta: OK [0.17ms] parts=1
+unsupported_ceiling.sculta: OK [0.22ms] parts=1
+upside_down_t.sculta: OK [0.18ms] parts=1
+SKILL.md__0.sculta: OK [12.36ms] parts=2 unit=mm
+SKILL.md__1.sculta: OK [2.61ms] parts=1
+SKILL.md__2.sculta: OK [0.44ms] parts=1
+SKILL.md__3.sculta: OK [5.48ms] parts=1
+SKILL.md__4.sculta: OK [2.34ms] parts=1

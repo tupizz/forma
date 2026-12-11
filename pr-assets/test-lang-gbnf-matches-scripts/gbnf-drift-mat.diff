@@ -1,0 +1,13 @@
+diff --git a/grammar/sculta_pipe.gbnf b/grammar/sculta_pipe.gbnf
+index 9c44ddd9..dc08087a 100644
+--- a/grammar/sculta_pipe.gbnf
++++ b/grammar/sculta_pipe.gbnf
+@@ -34,7 +34,7 @@ pipe-op    ::= "add" | "union" | "cut" | "sub" | "diff" | "intersect"
+              | "move" | "translate" | "rot" | "rotate" | "scale"
+              | "align_z0" | "align" | "on" | "place_on" | "mirror"
+              | "pattern_linear" | "pattern_radial" | "array" | "radial"
+-             | "mat" | "material" | "color"
++             | "material" | "color"
+              | "decimate" | "lod" | "smooth" | "flat" | "solidify" | "deform"
+              | "unwrap" | "uv" | "tangents" | "decal_anchor" | "anchor" | "vcolor" | "bake_color" | "remesh" | "bisect" | "pivot" | "group"
+ 
