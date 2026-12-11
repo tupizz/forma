@@ -1,0 +1,23 @@
+sculta-print check <fixture> --json --detail summary, on main 739a894: checks.bridges and checks.overhangs
+box_meters.sculta bridges=pass overhangs=pass
+box_mm.sculta bridges=pass overhangs=pass
+bridge_vs_cantilever.sculta bridges=fail overhangs=pass
+floating_island.sculta bridges=fail overhangs=pass
+functional_bracket.sculta bridges=pass overhangs=fail
+h2d_dual_span.sculta bridges=pass overhangs=pass
+high_poly.sculta bridges=pass overhangs=fail
+hollow_closed.sculta bridges=fail overhangs=pass
+hollow_drained.sculta bridges=fail overhangs=pass
+invalid_syntax.sculta no report (script does not evaluate)
+multi_color_ams.sculta bridges=pass overhangs=pass
+multi_color_enclosure.sculta bridges=pass overhangs=pass
+multi_part_clear.sculta bridges=pass overhangs=pass
+multi_part_collision.sculta bridges=pass overhangs=pass
+overhang_cone.sculta bridges=pass overhangs=warn
+oversized_part.sculta bridges=pass overhangs=pass
+p1s_cutter_zone.sculta bridges=pass overhangs=pass
+sls_batch.sculta bridges=pass overhangs=pass
+tall_unstable.sculta bridges=fail overhangs=pass
+thin_wall.sculta bridges=pass overhangs=pass
+unsupported_ceiling.sculta bridges=fail overhangs=pass
+upside_down_t.sculta bridges=fail overhangs=pass

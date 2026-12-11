@@ -1,0 +1,2 @@
+$ sculta lint --profile print --json shelf.sculta
+{"clean":true,"findings":[],"contacts":[]}

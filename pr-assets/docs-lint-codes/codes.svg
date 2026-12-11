@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="430" font-family="Arial, Helvetica, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="24" font-size="15" fill="#191919">Where the docs name each lint code</text>
+<text x="20" y="64" font-size="12" font-weight="bold" fill="#666666">Code</text>
+<text x="260" y="64" font-size="12" font-weight="bold" fill="#666666">Emitted by</text>
+<text x="470" y="64" font-size="12" font-weight="bold" fill="#666666">main: contribute/craftsmanship.md</text>
+<text x="690" y="64" font-size="12" font-weight="bold" fill="#666666">this branch: docs/reference/cli.md</text>
+<rect x="10" y="74" width="1200" height="28" fill="#f7f7f7"/>
+<text x="20" y="92" font-size="12" font-family="Menlo, monospace" fill="#191919">INVALID_SOLID</text>
+<text x="260" y="92" font-size="12" fill="#191919">main</text>
+<rect x="470" y="78" width="51" height="20" rx="10" fill="#257de0"/><text x="478" y="92" font-size="12" fill="#ffffff">named</text>
+<rect x="690" y="78" width="37" height="20" rx="10" fill="#00b894"/><text x="698" y="92" font-size="12" fill="#ffffff">row</text>
+<text x="20" y="120" font-size="12" font-family="Menlo, monospace" fill="#191919">FLOATING_SHELL</text>
+<text x="260" y="120" font-size="12" fill="#191919">main</text>
+<rect x="470" y="106" width="51" height="20" rx="10" fill="#257de0"/><text x="478" y="120" font-size="12" fill="#ffffff">named</text>
+<rect x="690" y="106" width="37" height="20" rx="10" fill="#00b894"/><text x="698" y="120" font-size="12" fill="#ffffff">row</text>
+<rect x="10" y="130" width="1200" height="28" fill="#f7f7f7"/>
+<text x="20" y="148" font-size="12" font-family="Menlo, monospace" fill="#191919">DEGENERATE_FACES</text>
+<text x="260" y="148" font-size="12" fill="#191919">main</text>
+<rect x="470" y="134" width="51" height="20" rx="10" fill="#257de0"/><text x="478" y="148" font-size="12" fill="#ffffff">named</text>
+<rect x="690" y="134" width="37" height="20" rx="10" fill="#00b894"/><text x="698" y="148" font-size="12" fill="#ffffff">row</text>
+<text x="20" y="176" font-size="12" font-family="Menlo, monospace" fill="#191919">THIN_WALL</text>
+<text x="260" y="176" font-size="12" fill="#191919">main</text>
+<rect x="470" y="162" width="51" height="20" rx="10" fill="#257de0"/><text x="478" y="176" font-size="12" fill="#ffffff">named</text>
+<rect x="690" y="162" width="121" height="20" rx="10" fill="#00b894"/><text x="698" y="176" font-size="12" fill="#ffffff">row, 3 profiles</text>
+<rect x="10" y="186" width="1200" height="28" fill="#f7f7f7"/>
+<text x="20" y="204" font-size="12" font-family="Menlo, monospace" fill="#191919">EXTREME_ASPECT</text>
+<text x="260" y="204" font-size="12" fill="#191919">main</text>
+<rect x="470" y="190" width="121" height="20" rx="10" fill="#f2a600"/><text x="478" y="204" font-size="12" fill="#ffffff">wrong threshold</text>
+<rect x="690" y="190" width="121" height="20" rx="10" fill="#00b894"/><text x="698" y="204" font-size="12" fill="#ffffff">row, 3 profiles</text>
+<text x="850" y="204" font-size="11" fill="#666666">20:1 is the print profile's; default 45:1</text>
+<text x="20" y="232" font-size="12" font-family="Menlo, monospace" fill="#191919">RAW_BOX</text>
+<text x="260" y="232" font-size="12" fill="#191919">main</text>
+<rect x="470" y="218" width="51" height="20" rx="10" fill="#257de0"/><text x="478" y="232" font-size="12" fill="#ffffff">named</text>
+<rect x="690" y="218" width="37" height="20" rx="10" fill="#00b894"/><text x="698" y="232" font-size="12" fill="#ffffff">row</text>
+<rect x="10" y="242" width="1200" height="28" fill="#f7f7f7"/>
+<text x="20" y="260" font-size="12" font-family="Menlo, monospace" fill="#191919">OVERLAPPING_SHELLS</text>
+<text x="260" y="260" font-size="12" fill="#191919">main</text>
+<rect x="470" y="246" width="65" height="20" rx="10" fill="#f47230"/><text x="478" y="260" font-size="12" fill="#ffffff">missing</text>
+<rect x="690" y="246" width="37" height="20" rx="10" fill="#00b894"/><text x="698" y="260" font-size="12" fill="#ffffff">row</text>
+<text x="20" y="288" font-size="12" font-family="Menlo, monospace" fill="#191919">SELF_INTERSECTION</text>
+<text x="260" y="288" font-size="12" fill="#191919">main</text>
+<rect x="470" y="274" width="65" height="20" rx="10" fill="#f47230"/><text x="478" y="288" font-size="12" fill="#ffffff">missing</text>
+<rect x="690" y="274" width="37" height="20" rx="10" fill="#00b894"/><text x="698" y="288" font-size="12" fill="#ffffff">row</text>
+<rect x="10" y="298" width="1200" height="28" fill="#f7f7f7"/>
+<text x="20" y="316" font-size="12" font-family="Menlo, monospace" fill="#191919">PART_INTERSECTION</text>
+<text x="260" y="316" font-size="12" fill="#191919">main</text>
+<rect x="470" y="302" width="51" height="20" rx="10" fill="#257de0"/><text x="478" y="316" font-size="12" fill="#ffffff">named</text>
+<rect x="690" y="302" width="37" height="20" rx="10" fill="#00b894"/><text x="698" y="316" font-size="12" fill="#ffffff">row</text>
+<text x="20" y="344" font-size="12" font-family="Menlo, monospace" fill="#191919">GRAZING_GAP</text>
+<text x="260" y="344" font-size="12" fill="#191919">main</text>
+<rect x="470" y="330" width="121" height="20" rx="10" fill="#f2a600"/><text x="478" y="344" font-size="12" fill="#ffffff">wrong threshold</text>
+<rect x="690" y="330" width="121" height="20" rx="10" fill="#00b894"/><text x="698" y="344" font-size="12" fill="#ffffff">row, 3 profiles</text>
+<text x="850" y="344" font-size="11" fill="#666666">5e-4 is the print profile's; default 3e-4</text>
+<rect x="10" y="354" width="1200" height="28" fill="#f7f7f7"/>
+<text x="20" y="372" font-size="12" font-family="Menlo, monospace" fill="#191919">CONTACT_CHECK_INCOMPLETE</text>
+<text x="260" y="372" font-size="12" fill="#191919">main</text>
+<rect x="470" y="358" width="65" height="20" rx="10" fill="#f47230"/><text x="478" y="372" font-size="12" fill="#ffffff">missing</text>
+<rect x="690" y="358" width="37" height="20" rx="10" fill="#00b894"/><text x="698" y="372" font-size="12" fill="#ffffff">row</text>
+<text x="20" y="400" font-size="12" font-family="Menlo, monospace" fill="#191919">EMPTY_SCENE</text>
+<text x="260" y="400" font-size="12" fill="#191919">#435</text>
+<rect x="470" y="386" width="65" height="20" rx="10" fill="#f47230"/><text x="478" y="400" font-size="12" fill="#ffffff">missing</text>
+<rect x="690" y="386" width="37" height="20" rx="10" fill="#00b894"/><text x="698" y="400" font-size="12" fill="#ffffff">row</text>
+<text x="850" y="400" font-size="11" fill="#666666">new in #435</text>
+</svg>

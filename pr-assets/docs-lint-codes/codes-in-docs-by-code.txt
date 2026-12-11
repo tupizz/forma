@@ -1,0 +1,12 @@
+INVALID_SOLID | main: contribute/craftsmanship.md  | branch: contribute/craftsmanship.md docs/reference/cli.md 
+FLOATING_SHELL | main: contribute/craftsmanship.md  | branch: contribute/craftsmanship.md docs/reference/cli.md 
+DEGENERATE_FACES | main: contribute/craftsmanship.md  | branch: contribute/craftsmanship.md docs/reference/cli.md 
+THIN_WALL | main: contribute/craftsmanship.md  | branch: contribute/craftsmanship.md docs/reference/cli.md 
+EXTREME_ASPECT | main: contribute/craftsmanship.md  | branch: contribute/craftsmanship.md docs/reference/cli.md 
+RAW_BOX | main: contribute/craftsmanship.md  | branch: contribute/craftsmanship.md docs/reference/cli.md 
+OVERLAPPING_SHELLS | main: none | branch: contribute/craftsmanship.md docs/reference/cli.md 
+SELF_INTERSECTION | main: none | branch: contribute/craftsmanship.md docs/reference/cli.md 
+PART_INTERSECTION | main: contribute/craftsmanship.md  | branch: contribute/craftsmanship.md docs/reference/cli.md 
+GRAZING_GAP | main: contribute/craftsmanship.md  | branch: contribute/craftsmanship.md docs/reference/cli.md 
+CONTACT_CHECK_INCOMPLETE | main: none | branch: contribute/craftsmanship.md docs/reference/cli.md 
+EMPTY_SCENE | main: none | branch: contribute/craftsmanship.md docs/reference/cli.md 

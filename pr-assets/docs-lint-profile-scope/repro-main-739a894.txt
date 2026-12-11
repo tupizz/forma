@@ -1,0 +1,21 @@
+$ sculta lint --profile print --json shelf.sculta
+{"clean":true,"findings":[],"contacts":[]}
+
+$ sculta lint --profile print shelf.sculta
+OK lint: 0 findings
+
+$ sculta eval -o shelf.stl shelf.sculta && sculta-print check shelf.stl --unit mm
+FAIL printer=bambu_p1s material=PLA size=36.0x20.0x30.5mm vol=5.46cm3 mass=3.7g time=6.7min swaps=0 purge=0.00g
+  check bed_adhesion: fail
+  check bridges: fail
+  check build_volume: pass
+  check clearance: pass
+  check floating_islands: pass
+  check material_and_swaps: pass
+  check overhangs: pass
+  check wall_thickness: pass
+  check watertight: pass
+  [Critical] bed_adhesion: center of mass (5.93, 0.00, 19.78) mm projects outside bed contact footprint — part will tip
+  [Warning] bed_adhesion: tall/slender height-to-width ratio 5.08 exceeds 4.0 (CoreXy); risk of wobble or bed detachment
+  [Critical] bridges: unsupported downward ceiling / cantilever at z=27.50 mm (area 600.00 mm^2) requires supports
+exit=3

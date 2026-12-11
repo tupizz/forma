@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="306" font-family="Arial, Helvetica, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16" y="24" font-size="15" fill="#191919">Overlap check on 10,000 fins, release build, against the test's 2.0 s limit</text>
+<line x1="330.0" x2="330.0" y1="50" y2="266" stroke="#e6e6e6"/>
+<text x="330.0" y="282" font-size="11" fill="#666666" text-anchor="middle">0.0 s</text>
+<line x1="406.0" x2="406.0" y1="50" y2="266" stroke="#e6e6e6"/>
+<text x="406.0" y="282" font-size="11" fill="#666666" text-anchor="middle">0.5 s</text>
+<line x1="482.0" x2="482.0" y1="50" y2="266" stroke="#e6e6e6"/>
+<text x="482.0" y="282" font-size="11" fill="#666666" text-anchor="middle">1.0 s</text>
+<line x1="558.0" x2="558.0" y1="50" y2="266" stroke="#e6e6e6"/>
+<text x="558.0" y="282" font-size="11" fill="#666666" text-anchor="middle">1.5 s</text>
+<line x1="634.0" x2="634.0" y1="50" y2="266" stroke="#e6e6e6"/>
+<text x="634.0" y="282" font-size="11" fill="#666666" text-anchor="middle">2.0 s</text>
+<line x1="710.0" x2="710.0" y1="50" y2="266" stroke="#e6e6e6"/>
+<text x="710.0" y="282" font-size="11" fill="#666666" text-anchor="middle">2.5 s</text>
+<text x="320" y="73" font-size="12" fill="#191919" text-anchor="end">main, idle (slowest of 3)</text>
+<rect x="330.0" y="60" width="112.5" height="20" rx="3" fill="#257de0"/>
+<text x="448.5" y="74" font-size="11" fill="#191919">0.74 s</text>
+<text x="726.0" y="74" font-size="12" fill="#666666"></text>
+<text x="320" y="107" font-size="12" fill="#191919" text-anchor="end">main, efficiency cores (slowest of 3)</text>
+<rect x="330.0" y="94" width="176.3" height="20" rx="3" fill="#257de0"/>
+<text x="512.3" y="108" font-size="11" fill="#191919">1.16 s</text>
+<text x="726.0" y="108" font-size="12" fill="#666666"></text>
+<text x="320" y="141" font-size="12" fill="#191919" text-anchor="end">main, 36 busy loops on 18 cores (slowest of 3)</text>
+<rect x="330.0" y="128" width="106.4" height="20" rx="3" fill="#257de0"/>
+<text x="442.4" y="142" font-size="11" fill="#191919">0.70 s</text>
+<text x="726.0" y="142" font-size="12" fill="#666666"></text>
+<text x="320" y="175" font-size="12" fill="#191919" text-anchor="end">main, during a full release build (slowest of 8)</text>
+<rect x="330.0" y="162" width="60.8" height="20" rx="3" fill="#257de0"/>
+<text x="396.8" y="176" font-size="11" fill="#191919">0.40 s</text>
+<text x="726.0" y="176" font-size="12" fill="#666666"></text>
+<text x="320" y="209" font-size="12" fill="#191919" text-anchor="end">main, once, during CI with another release build</text>
+<rect x="330.0" y="196" width="313.1" height="20" rx="3" fill="#f47230"/>
+<text x="649.1" y="210" font-size="11" fill="#191919">2.06 s</text>
+<text x="726.0" y="210" font-size="12" fill="#f47230">failed the limit, nothing broken</text>
+<text x="320" y="243" font-size="12" fill="#191919" text-anchor="end">fallback frames switched off (code broken)</text>
+<rect x="330.0" y="230" width="65.4" height="20" rx="3" fill="#00b894"/>
+<text x="401.4" y="244" font-size="11" fill="#191919">0.43 s</text>
+<text x="726.0" y="244" font-size="12" fill="#00b894">passes the limit; the Clear assertion fails</text>
+<line x1="634.0" x2="634.0" y1="46" y2="266" stroke="#191919" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="634.0" y="42" font-size="11" fill="#191919" text-anchor="middle">limit</text>
+</svg>

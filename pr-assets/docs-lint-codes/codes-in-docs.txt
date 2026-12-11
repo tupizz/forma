@@ -1,0 +1,17 @@
+### main
+$ git grep -c OVERLAPPING_SHELLS -- docs contribute
+(no match)
+$ git grep -c SELF_INTERSECTION -- docs contribute
+(no match)
+$ git grep -c CONTACT_CHECK_INCOMPLETE -- docs contribute
+(no match)
+### docs/lint-codes
+$ git grep -c OVERLAPPING_SHELLS -- docs contribute
+docs/lint-codes:contribute/craftsmanship.md:1
+docs/lint-codes:docs/reference/cli.md:1
+$ git grep -c SELF_INTERSECTION -- docs contribute
+docs/lint-codes:contribute/craftsmanship.md:1
+docs/lint-codes:docs/reference/cli.md:1
+$ git grep -c CONTACT_CHECK_INCOMPLETE -- docs contribute
+docs/lint-codes:contribute/craftsmanship.md:1
+docs/lint-codes:docs/reference/cli.md:1
