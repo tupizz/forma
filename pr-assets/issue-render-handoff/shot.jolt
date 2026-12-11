@@ -1,0 +1,5 @@
+stage = studio_cyclorama(size=3, color=(0.30, 0.31, 0.33), rough=0.85)
+hero  = import("bottle.glb", as="hero") | place(z=0)
+rig   = env("studio_soft", ev=-1.0) + area_light("key", size=(0.5, 0.4), ev=1.0, temp=5200) | aim(hero, az=40, el=35, dist=0.9) + area_light("rim", size=(0.25, 0.8), ev=1.0, temp=7500) | aim(hero, az=210, el=25, dist=0.8)
+cam   = camera(fov=30) | frame(hero, fill=0.72, az=25, el=12)
+render(engine="fast", res=(800, 600), tone="agx", strict=true)

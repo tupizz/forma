@@ -1,0 +1,7 @@
+units("mm")
+def ceramic(p) = p | mat("jade ceramic", color=(0.10,0.47,0.42), metallic=0.08, roughness=0.27)
+def charcoal(p) = p | mat("graphite", color=(0.21,0.22,0.24), metallic=0.45, roughness=0.33)
+base = charcoal(revolve([(57,0),(60,2),(60,6),(58,8)],segs=96))
+bottle = ceramic(revolve([(0,9.4),(19,9.4),(20,8),(22,8),(25,10),(26,14),(26,87),(25.5,91),(23,95),(17,101),(13,103),(13,111),(10,111),(10,108),(0,108)],segs=96))
+band = pipe(26.80,26.0,23,segs=96,z0=43) | mat("linen", color=(0.93,0.80,0.54), metallic=0, roughness=0.84)
+cap = charcoal(revolve([(14,111),(15,112),(15,124),(14,125)],segs=64))

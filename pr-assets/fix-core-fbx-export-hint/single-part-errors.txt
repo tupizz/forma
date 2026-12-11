@@ -1,0 +1,6 @@
+== 739a894
+ERR: export failed: operation failed: unsupported export extension '.fbx' (supported: .glb, .obj, .stl, .3mf, .step, .blend)
+ERR: export failed: operation failed: unsupported export extension '.dae' (supported: .glb, .obj, .stl, .3mf, .step, .blend)
+== fbxhint
+ERR: export failed: operation failed: unsupported export extension '.fbx' (supported: .glb, .obj, .stl, .3mf, .step, .blend); for FBX, export .glb and convert it in Blender or another DCC tool
+ERR: export failed: operation failed: unsupported export extension '.dae' (supported: .glb, .obj, .stl, .3mf, .step, .blend)

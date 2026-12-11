@@ -1,0 +1,11 @@
+$ sculta eval --strict --allow-import-dir . load.sculta   # g = load_scene("desk.glb")
+OK [<time>] parts=9
+$ sculta eval --strict --allow-import-dir . load-quantize.sculta   # g = load_scene("desk-quantize.glb")
+OK [<time>] parts=9
+$ sculta eval --strict --allow-import-dir . load-meshopt.sculta   # g = load_scene("desk-meshopt.glb")
+ERR: line 1: load_scene(): GLB requires glTF extension 'EXT_meshopt_compression', which this importer cannot decode; write an uncompressed copy first, for example `gltf-transform copy in.glb out.glb` (usage: load_scene("path.glb", yup=))
+$ sculta eval --strict --allow-import-dir . load-draco.sculta   # g = load_scene("desk-draco.glb")
+ERR: line 1: load_scene(): GLB requires glTF extension 'KHR_draco_mesh_compression', which this importer cannot decode; write an uncompressed copy first, for example `gltf-transform copy in.glb out.glb` (usage: load_scene("path.glb", yup=))
+$ gltf-transform copy desk-meshopt.glb desk-copied.glb
+$ sculta eval --strict --allow-import-dir . load-copied.sculta   # g = load_scene("desk-copied.glb")
+OK [<time>] parts=9

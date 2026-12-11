@@ -1,0 +1,11 @@
+$ sculta eval --strict --allow-import-dir . load.sculta   # g = load_scene("desk.glb")
+OK [<time>] parts=9
+$ sculta eval --strict --allow-import-dir . load-quantize.sculta   # g = load_scene("desk-quantize.glb")
+OK [<time>] parts=9
+$ sculta eval --strict --allow-import-dir . load-meshopt.sculta   # g = load_scene("desk-meshopt.glb")
+ERR: line 1: load_scene(): GLB POSITION buffer slice out of bounds (usage: load_scene("path.glb", yup=))
+$ sculta eval --strict --allow-import-dir . load-draco.sculta   # g = load_scene("desk-draco.glb")
+ERR: line 1: load_scene(): GLB POSITION missing bufferView (usage: load_scene("path.glb", yup=))
+$ gltf-transform copy desk-meshopt.glb desk-copied.glb
+$ sculta eval --strict --allow-import-dir . load-copied.sculta   # g = load_scene("desk-copied.glb")
+OK [<time>] parts=9

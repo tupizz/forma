@@ -1,0 +1,4 @@
+cube.glb: images 1, textures 1, attributes ['NORMAL', 'POSITION', 'TEXCOORD_0']
+cube-main.glb: images 0, textures 0, attributes ['NORMAL', 'POSITION']
+cube-branch.glb: images 0, textures 0, attributes ['NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0']
+cube-pr33.glb: images 1, textures 1, attributes ['NORMAL', 'POSITION', 'TEXCOORD_0']

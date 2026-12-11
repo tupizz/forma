@@ -1,0 +1,3 @@
+$ shasum -a 256 main-matte.png main-metal.png
+952dedc630cbab2da891cabb88723fa7487efc41b1c22274396160bdf7d74a53  main-matte.png
+952dedc630cbab2da891cabb88723fa7487efc41b1c22274396160bdf7d74a53  main-metal.png

@@ -1,0 +1,10 @@
+OK [49.0ms cpu:fast] 800x600 hash=759540c892e298df strict=PASS
+cam: pos=(0.23,-0.50,0.18) fov=30 clear=0.18m clip=0 nan=0
+photo: Y_p05=0.47 p50=0.82 p95=0.88 | black=0.0% blown=0.0% stdev=0.15 | noise_p95=0.000 (100.0% conv)
+objs(5):
+  stage: uv=[0.00..1.00,0.00..1.00] fill=100x100% vis=100% border=2796 dom=#bcbabb
+  band: uv=[0.43..0.56,0.49..0.58] fill=13x10% vis=84% border=0 dom=#e3d3bb
+  base: uv=[0.35..0.64,0.63..0.76] fill=29x13% vis=62% border=0 dom=#aaabaf
+  bottle: uv=[0.44..0.56,0.34..0.69] fill=13x35% vis=87% border=0 dom=#6caa9a
+  cap: uv=[0.46..0.54,0.29..0.34] fill=7x6% vis=100% border=0 dom=#767273
+lights(3): key=37% rim=56% env=6% (shadow_cov=0%)

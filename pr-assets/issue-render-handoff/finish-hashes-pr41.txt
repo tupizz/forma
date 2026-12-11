@@ -1,0 +1,6 @@
+$ shasum -a 256 base-afa9ca5-matte.png base-afa9ca5-metal.png  # base-afa9ca5
+d12b90183280b1d822461010159791c2b964bfcb1578cea959759414f1f80ae1  base-afa9ca5-matte.png
+d12b90183280b1d822461010159791c2b964bfcb1578cea959759414f1f80ae1  base-afa9ca5-metal.png
+$ shasum -a 256 pr41-801019f-matte.png pr41-801019f-metal.png  # pr41-801019f
+e7ed8de776fcf5a656a43ac019f4d654f9513062abc36ee397163d4d312dbb7c  pr41-801019f-matte.png
+0a19af5c500d368f20201cf5a9a0e05908d0ff526b7daec4972864cde3ef2239  pr41-801019f-metal.png

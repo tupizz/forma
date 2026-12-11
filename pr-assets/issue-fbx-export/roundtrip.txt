@@ -1,0 +1,22 @@
+glb: objects=9 triangles=1888 materials=5
+  chair: dims=(0.510, 0.533, 0.950) loc=(0.025, -0.620, 0.000)
+  keyboard: dims=(0.440, 0.140, 0.020) loc=(0.000, -0.150, 0.750)
+  lamp: dims=(0.331, 0.175, 0.467) loc=(-0.525, 0.132, 0.750)
+  monitor_body: dims=(0.600, 0.160, 0.480) loc=(0.000, 0.120, 0.750)
+  mug: dims=(0.110, 0.080, 0.100) loc=(0.435, -0.120, 0.750)
+  plant_leaves: dims=(0.205, 0.165, 0.195) loc=(0.558, 0.198, 0.874)
+  plant_pot: dims=(0.160, 0.160, 0.120) loc=(0.550, 0.200, 0.750)
+  screen: dims=(0.560, 0.006, 0.320) loc=(0.000, 0.102, 0.890)
+  table: dims=(1.400, 0.700, 0.750) loc=(0.000, 0.000, 0.000)
+fbx: objects=9 triangles=1888 materials=5
+  chair: dims=(0.510, 0.533, 0.950) loc=(0.025, -0.620, 0.000)
+  keyboard: dims=(0.440, 0.140, 0.020) loc=(0.000, -0.150, 0.750)
+  lamp: dims=(0.331, 0.175, 0.467) loc=(-0.525, 0.133, 0.750)
+  monitor_body: dims=(0.600, 0.160, 0.480) loc=(0.000, 0.120, 0.750)
+  mug: dims=(0.110, 0.080, 0.100) loc=(0.435, -0.120, 0.750)
+  plant_leaves: dims=(0.205, 0.165, 0.195) loc=(0.558, 0.198, 0.874)
+  plant_pot: dims=(0.160, 0.160, 0.120) loc=(0.550, 0.200, 0.750)
+  screen: dims=(0.560, 0.006, 0.320) loc=(0.000, 0.102, 0.890)
+  table: dims=(1.400, 0.700, 0.750) loc=(0.000, 0.000, 0.000)
+desk.fbx: 81964 bytes, header: Kaydara FBX Binary
+pixels that differ between the two renders: 86.2614 (0.000319487) of 270000

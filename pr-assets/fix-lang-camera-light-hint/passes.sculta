@@ -1,0 +1,2 @@
+a = box(1,1,1) | mat("red", color=(0.8,0.2,0.2))
+b = sphere(0.5) | move(2,0,0.5) | mat("blue", color=(0.2,0.3,0.8))

@@ -1,0 +1,82 @@
+# The beginner donut: dough, pink icing with drips, 150 sprinkles on the icing only, a plate and a mug.
+units("mm")
+
+# Donut parameters
+R = 45.0            # ring radius
+r_dough = 22.0      # dough tube radius
+squash = 0.85       # dough Z scale
+ice_gap = 0.3       # air between dough and icing, so their surfaces never coincide
+ice_t = 2.0         # icing thickness
+r_in = r_dough + ice_gap
+r_out = r_in + ice_t
+plate_top = 4.0     # top of the plate's flat centre
+zc = plate_top + squash * r_dough   # donut centre height
+
+# Sprinkle parameters: 150 capsules r 0.8, 6 mm long, in 5 rows around the tube
+sp_r = 0.8
+sp_len = 6.0
+sp_lift = sp_r + 0.3        # centre height above the smooth icing surface
+
+# Colours
+dough_c = (0.851, 0.627, 0.4)
+icing_c = (0.969, 0.631, 0.769)
+
+# Plate: a revolved dish r 90 mm, 12 mm tall
+plate = revolve([(0, 0), (60, 0), (64, 1.5), (82, 8), (90, 12), (87, 12), (79, 9.5), (61, plate_top), (0, plate_top)], segs=96)
+  | mat("porcelain", color=(0.961, 0.961, 0.961), roughness=0.25)
+
+# Dough: a squashed torus resting on the plate
+dough = torus(R, r_dough, segs=96, rings=48)
+  | scale(1, 1, squash)
+  | move(0, 0, zc)
+  | mat("dough", color=dough_c, roughness=0.75)
+
+# Icing: a 2 mm shell over the upper half; its edge is waved by 28 short drips and broken by 9 long ones.
+# Each drip keeps a radial bar of the shell and ends in a rounded bulb a little wider than the bar.
+# The longest drip ends about 7 mm above the plate.
+n_drip = 37
+def drip_len(k) = 1 + 3 * rand(k, 11) + 6 * clamp(k - 27, 0, 1) * rand(k, 14)
+def drip_th(k) = 360 * (k + 0.7 * rand(k, 12)) / 28 * (1 - clamp(k - 27, 0, 1)) + 360 * (k - 28 + 0.5 * rand(k, 12)) / 9 * clamp(k - 27, 0, 1)
+def drip_w(k) = 3.0 + 2.0 * rand(k, 13)
+def drip_bar(k) = box(40, 2 * drip_w(k), drip_len(k) + 1, rot=(0, 0, drip_th(k)), at=(65 * cos(rad(drip_th(k))), 65 * sin(rad(drip_th(k))), zc - drip_len(k) / 2 + 0.5))
+def drip_tip(k) = cyl(1.2 * drip_w(k), 40, segs=24, axis=x, rot=(0, 0, drip_th(k)), at=(65 * cos(rad(drip_th(k))), 65 * sin(rad(drip_th(k))), zc - drip_len(k)))
+_ice_outer = torus(R, r_out, segs=96, rings=48) | scale(1, 1, squash) | move(0, 0, zc)
+_ice_inner = torus(R, r_in, segs=96, rings=48) | scale(1, 1, squash) | move(0, 0, zc)
+_keep = box(200, 200, 60, at=(0, 0, zc + 30))
+  | add([drip_bar(k) for k in range(n_drip)])
+  | add([drip_tip(k) for k in range(n_drip)])
+icing = _ice_outer
+  | cut(_ice_inner)
+  | intersect(_keep)
+  | mat("icing", color=icing_c, roughness=0.35)
+
+# Sprinkle layout: rows at 30..150 degrees around the tube, with counts proportional to the ring radius
+# (44, 38, 30, 22, 16 = 150) so neighbours stay about 9 mm apart; small seeded jitter and a random spin.
+# Each macro is written out flat: a script may make at most 2,048 macro calls, and nested helpers
+# for 150 sprinkles would need tens of thousands. clamp(i - 43, 0, 1) is "i >= 44" for whole i.
+def th(i) = 2 * pi * (i - (44 * clamp(i - 43, 0, 1) + 38 * clamp(i - 81, 0, 1) + 30 * clamp(i - 111, 0, 1) + 22 * clamp(i - 133, 0, 1)) + 0.5 * ((clamp(i - 43, 0, 1) + clamp(i - 81, 0, 1) + clamp(i - 111, 0, 1) + clamp(i - 133, 0, 1)) % 2) + 0.5 * (rand(i, 1) - 0.5)) / (44 - 6 * clamp(i - 43, 0, 1) - 8 * clamp(i - 81, 0, 1) - 8 * clamp(i - 111, 0, 1) - 6 * clamp(i - 133, 0, 1))
+def ph(i) = rad(30 + 30 * (clamp(i - 43, 0, 1) + clamp(i - 81, 0, 1) + clamp(i - 111, 0, 1) + clamp(i - 133, 0, 1)) + 16 * (rand(i, 2) - 0.5))
+# Point on the squashed icing torus at (t, p), lifted along its exact normal (squash*cos p*cos t, squash*cos p*sin t, sin p)
+def place(t, p) = ((R + r_out * cos(p) + sp_lift * squash * cos(p) / sqrt(pow(squash * cos(p), 2) + pow(sin(p), 2))) * cos(t), (R + r_out * cos(p) + sp_lift * squash * cos(p) / sqrt(pow(squash * cos(p), 2) + pow(sin(p), 2))) * sin(t), zc + squash * r_out * sin(p) + sp_lift * sin(p) / sqrt(pow(squash * cos(p), 2) + pow(sin(p), 2)))
+# Capsule axis d = cos(s) * ring tangent + sin(s) * tube tangent, turned into rot=(0, -asin(dz), atan2(dy, dx))
+def orient(t, p, s) = (0, -deg(asin(sin(s) * squash * cos(p) / sqrt(pow(sin(p), 2) + pow(squash * cos(p), 2)))), deg(atan2(cos(s) * cos(t) - sin(s) * sin(p) * sin(t) / sqrt(pow(sin(p), 2) + pow(squash * cos(p), 2)), -cos(s) * sin(t) - sin(s) * sin(p) * cos(t) / sqrt(pow(sin(p), 2) + pow(squash * cos(p), 2)))))
+def sp_at(i) = place(th(i), ph(i))
+def sp_rot(i) = orient(th(i), ph(i), 2 * pi * rand(i, 3))
+def sprinkle(c) = cyl(sp_r, sp_len - 2 * sp_r, segs=10, axis=x) | add(sphere(sp_r, segs=10, rings=6), at=[(-(sp_len / 2 - sp_r), 0, 0), (sp_len / 2 - sp_r, 0, 0)]) | mat("sprinkle", color=c, roughness=0.4)
+
+sprinkles_red = inst(sprinkle((1.0, 0.349, 0.369)), at=[sp_at(5 * j) for j in range(30)], rot=[sp_rot(5 * j) for j in range(30)], name="sprinkle_red")
+sprinkles_yellow = inst(sprinkle((1.0, 0.792, 0.227)), at=[sp_at(5 * j + 1) for j in range(30)], rot=[sp_rot(5 * j + 1) for j in range(30)], name="sprinkle_yellow")
+sprinkles_green = inst(sprinkle((0.541, 0.788, 0.149)), at=[sp_at(5 * j + 2) for j in range(30)], rot=[sp_rot(5 * j + 2) for j in range(30)], name="sprinkle_green")
+sprinkles_blue = inst(sprinkle((0.098, 0.51, 0.769)), at=[sp_at(5 * j + 3) for j in range(30)], rot=[sp_rot(5 * j + 3) for j in range(30)], name="sprinkle_blue")
+sprinkles_purple = inst(sprinkle((0.416, 0.298, 0.576)), at=[sp_at(5 * j + 4) for j in range(30)], rot=[sp_rot(5 * j + 4) for j in range(30)], name="sprinkle_purple")
+
+# Mug of coffee beside the plate
+mug_x = 150
+mug_y = 50
+mug = cyl(40, 95, segs=64, z0=0)
+  | shell(4, open_top=true)
+  | add(arc_tube(center=(34, 0, 50), rx=26, rz=26, start=-80, end=80, r=6))
+  | move(mug_x, mug_y, 0)
+  | mat("mug_glaze", color=(0.3, 0.45, 0.62), roughness=0.3)
+coffee = cyl(35.5, 4, segs=64, at=(mug_x, mug_y, 80))
+  | mat("coffee", color=(0.24, 0.13, 0.06), roughness=0.4)

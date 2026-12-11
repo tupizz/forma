@@ -1,0 +1,18 @@
+$ sculta render --scene --pass segmentation --out seg.png passes.sculta
+ERR: unknown flag '--pass'. Run `sculta --help`.
+exit=2
+$ sculta render --scene --view depth --out depth.png passes.sculta
+ERR: render failed: operation failed: unknown render view 'depth' (expected quad|front|back|right|left|top|iso)
+exit=1
+$ jolteon render passes.glb --mode fast --env studio_3point --res 512x384 --out beauty.png --exr passes.exr
+OK [18.9ms cpu:fast] 512x384 hash=649e4fb9af56a88f strict=PASS
+$ python3 exr_channels.py passes.exr
+channels: A:half, B:half, CryptoObject00.A:float, CryptoObject00.B:float, CryptoObject00.G:float, CryptoObject00.R:float, G:half, R:half, Z:float, albedo.B:half, albedo.G:half, albedo.R:half, normal.Z:half
+cryptomatte/f834d0a/conversion uint32_to_float32
+cryptomatte/f834d0a/hash MurmurHash3_32
+cryptomatte/f834d0a/name CryptoObject
+cryptomatte/f834d0a/manifest {"a":"3c2569b2","b":"95de7e03"}
+$ python3 exr_probe.py passes.exr
+512x384 channels=13
+id=3c2569b2 part=a pixels=7945 Z=[6.875..8.090]
+id=95de7e03 part=b pixels=5181 Z=[6.022..6.560]

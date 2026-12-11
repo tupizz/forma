@@ -1,0 +1,76 @@
+# Portfolio desk for a three.js page: light, named, metre-scaled, every object's origin at its base.
+pivot("base")
+
+# Palette: one material per colour
+light = (0.949, 0.914, 0.894)     # #F2E9E4
+ink = (0.133, 0.133, 0.231)       # #22223B
+slate = (0.290, 0.306, 0.412)     # #4A4E69
+rose = (0.788, 0.678, 0.655)      # #C9ADA7
+glow = (0.498, 0.859, 1.0)        # #7FDBFF
+
+# Desk
+desk_w = 1.4
+desk_d = 0.7
+desk_h = 0.75
+top_t = 0.04
+leg = 0.05
+table = box(desk_w, desk_d, top_t, z0=desk_h - top_t)
+  | add([box(leg, leg, desk_h - top_t + 0.01, at=((2 * (i % 2) - 1) * (desk_w / 2 - 0.06), (2 * floor(i / 2) - 1) * (desk_d / 2 - 0.06), (desk_h - top_t + 0.01) / 2)) for i in range(4)])
+  | mat("rose", color=rose, roughness=0.6)
+  | group("desk")
+
+# Monitor on a stand, with an emissive screen on its front
+mon_w = 0.6
+mon_t = 0.03
+mon_h = 0.36
+mon_y = 0.12                       # distance behind the desk centre
+mon_z0 = desk_h + 0.12             # bottom edge of the panel
+monitor_body = box(0.22, 0.16, 0.012, at=(0, mon_y, desk_h + 0.006))
+  | add(box(0.04, 0.025, 0.13, at=(0, mon_y + 0.02, desk_h + 0.07)))
+  | add(box(mon_w, mon_t, mon_h, at=(0, mon_y, mon_z0 + mon_h / 2)))
+  | mat("ink", color=ink, roughness=0.4)
+  | group("desk/monitor")
+screen = box(mon_w - 0.04, 0.006, mon_h - 0.04, at=(0, mon_y - mon_t / 2 - 0.003, mon_z0 + mon_h / 2))
+  | mat("screen", color=glow, emissive=glow, roughness=0.2)
+  | group("desk/monitor")
+
+# Keyboard and mug
+keyboard = box(0.44, 0.14, 0.02, at=(0, -0.15, desk_h + 0.01))
+  | mat("ink", color=ink, roughness=0.4)
+  | group("desk")
+mug = cyl(0.04, 0.1, segs=32, z0=desk_h)
+  | cut(cyl(0.034, 0.1, segs=32, z0=desk_h + 0.008))
+  | add(arc_tube(center=(0.038, 0, desk_h + 0.05), rx=0.026, rz=0.03, start=-90, end=90, r=0.006))
+  | move(0.42, -0.12, 0)
+  | mat("light", color=light, roughness=0.3)
+  | group("desk")
+
+# Desk lamp: round base, two arm tubes, cone head
+lamp = cyl(0.07, 0.02, segs=32, z0=desk_h)
+  | add(tube([(0, 0, desk_h + 0.01), (0.05, 0.02, desk_h + 0.3), (0.2, -0.04, desk_h + 0.42)], r=0.012))
+  | add(cone(0.06, 0.015, 0.1, segs=24, rot=(0, 120, 0), at=(0.21, -0.045, desk_h + 0.39)))
+  | move(-0.62, 0.15, 0)
+  | mat("slate", color=slate, roughness=0.5)
+  | group("desk")
+
+# Plant: pot and a cluster of leaves just above its rim
+pot_h = 0.12
+plant_pot = cone(0.06, 0.08, pot_h, segs=24, z0=desk_h)
+  | move(0.55, 0.2, 0)
+  | mat("light", color=light, roughness=0.3)
+  | group("desk/plant")
+plant_leaves = sphere(0.075, segs=12, rings=8, at=(0, 0, 0.075))
+  | add(sphere(0.06, segs=12, rings=8, at=(0.05, 0.02, 0.13)))
+  | add(sphere(0.055, segs=12, rings=8, at=(-0.04, -0.03, 0.14)))
+  | move(0.55, 0.2, desk_h + pot_h + 0.004)
+  | mat("slate", color=slate, roughness=0.5)
+  | group("desk/plant")
+
+# Office chair on the floor in front of the desk
+seat_h = 0.46
+chair = cyl(0.28, 0.03, segs=5, z0=0)
+  | add(cyl(0.03, seat_h - 0.05, z0=0.02))
+  | add(box(0.46, 0.44, 0.06, at=(0, 0, seat_h - 0.03)))
+  | add(box(0.44, 0.05, 0.5, at=(0, -0.21, seat_h + 0.24)))
+  | move(0, -0.62, 0)
+  | mat("slate", color=slate, roughness=0.5)

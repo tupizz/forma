@@ -1,0 +1,71 @@
+desk-copied.glb: validator 2.0.0-dev.3.10 errors=0 warnings=0 infos=0 hints=0
+desk-draco.glb: validator 2.0.0-dev.3.10 errors=0 warnings=0 infos=10 hints=0
+  [I] UNSUPPORTED_EXTENSION /extensionsUsed/0 Cannot validate an extension as it is not supported by the validator: 'KHR_draco_mesh_compression'.
+  [I] UNUSED_OBJECT /bufferViews/0 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/1 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/2 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/3 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/4 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/5 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/6 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/7 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/8 This object may be unused.
+desk-meshopt.glb: validator 2.0.0-dev.3.10 errors=0 warnings=0 infos=2 hints=0
+  [I] UNSUPPORTED_EXTENSION /extensionsUsed/0 Cannot validate an extension as it is not supported by the validator: 'EXT_meshopt_compression'.
+  [I] UNUSED_OBJECT /buffers/0 This object may be unused.
+desk-quantize.glb: validator 2.0.0-dev.3.10 errors=0 warnings=0 infos=0 hints=0
+desk.glb: validator 2.0.0-dev.3.10 errors=0 warnings=0 infos=0 hints=0
+donut-draco.glb: validator 2.0.0-dev.3.10 errors=0 warnings=0 infos=11 hints=0
+  [I] UNSUPPORTED_EXTENSION /extensionsUsed/0 Cannot validate an extension as it is not supported by the validator: 'KHR_draco_mesh_compression'.
+  [I] UNUSED_OBJECT /bufferViews/0 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/1 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/2 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/3 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/4 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/5 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/6 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/7 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/8 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/9 This object may be unused.
+donut-meshopt.glb: validator 2.0.0-dev.3.10 errors=0 warnings=0 infos=2 hints=0
+  [I] UNSUPPORTED_EXTENSION /extensionsUsed/0 Cannot validate an extension as it is not supported by the validator: 'EXT_meshopt_compression'.
+  [I] UNUSED_OBJECT /buffers/0 This object may be unused.
+donut-quantize.glb: validator 2.0.0-dev.3.10 errors=0 warnings=0 infos=0 hints=0
+donut.glb: validator 2.0.0-dev.3.10 errors=0 warnings=0 infos=0 hints=0
+kitchen-draco.glb: validator 2.0.0-dev.3.10 errors=0 warnings=0 infos=18 hints=0
+  [I] UNSUPPORTED_EXTENSION /extensionsUsed/0 Cannot validate an extension as it is not supported by the validator: 'KHR_draco_mesh_compression'.
+  [I] UNUSED_OBJECT /bufferViews/0 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/1 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/2 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/3 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/4 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/5 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/6 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/7 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/8 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/9 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/10 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/11 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/12 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/13 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/14 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/15 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/16 This object may be unused.
+kitchen-meshopt.glb: validator 2.0.0-dev.3.10 errors=0 warnings=0 infos=2 hints=0
+  [I] UNSUPPORTED_EXTENSION /extensionsUsed/0 Cannot validate an extension as it is not supported by the validator: 'EXT_meshopt_compression'.
+  [I] UNUSED_OBJECT /buffers/0 This object may be unused.
+kitchen-quantize.glb: validator 2.0.0-dev.3.10 errors=0 warnings=0 infos=0 hints=0
+kitchen.glb: validator 2.0.0-dev.3.10 errors=0 warnings=0 infos=0 hints=0
+scatter-draco.glb: validator 2.0.0-dev.3.10 errors=0 warnings=0 infos=7 hints=0
+  [I] UNSUPPORTED_EXTENSION /extensionsUsed/0 Cannot validate an extension as it is not supported by the validator: 'KHR_draco_mesh_compression'.
+  [I] UNUSED_OBJECT /bufferViews/0 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/1 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/2 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/3 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/4 This object may be unused.
+  [I] UNUSED_OBJECT /bufferViews/5 This object may be unused.
+scatter-meshopt.glb: validator 2.0.0-dev.3.10 errors=0 warnings=0 infos=2 hints=0
+  [I] UNSUPPORTED_EXTENSION /extensionsUsed/0 Cannot validate an extension as it is not supported by the validator: 'EXT_meshopt_compression'.
+  [I] UNUSED_OBJECT /buffers/0 This object may be unused.
+scatter-quantize.glb: validator 2.0.0-dev.3.10 errors=0 warnings=0 infos=0 hints=0
+scatter.glb: validator 2.0.0-dev.3.10 errors=0 warnings=0 infos=0 hints=0

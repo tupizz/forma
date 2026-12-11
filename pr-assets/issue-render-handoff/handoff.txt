@@ -1,0 +1,7 @@
+$ jolteon render cam.glb --mode fast --env studio_3point --res 800x600
+OK [31.9ms cpu:fast] 800x600 hash=ff92cf87e0d1a9e3 strict=PASS
+cam: pos=(4.00,-5.00,3.00) fov=35 clear=999.00m clip=0 nan=0
+$ jolteon render lit.glb --mode fast --env studio_soft --env-ev -3 --res 800x600
+OK [30.2ms cpu:fast] 800x600 hash=c3ef8f43139ad8cc strict=PASS
+cam: pos=(4.00,-5.00,3.00) fov=35 clear=999.00m clip=0 nan=0
+lights(3): key=36% rim=16% env=49% (shadow_cov=2%)

@@ -1,0 +1,9 @@
+cube.glb: validator 2.0.0-dev.3.10 errors=0 warnings=0 infos=0 hints=0
+main export (cube-main.glb): validator 2.0.0-dev.3.10 errors=0 warnings=0 infos=0 hints=0
+branch export (cube-branch.glb): validator 2.0.0-dev.3.10 errors=0 warnings=0 infos=2 hints=0
+  [I] UNUSED_MESH_TANGENT /meshes/0/primitives/0/attributes/TANGENT Tangents are not used because the material has no normal texture.
+  [I] UNUSED_OBJECT /meshes/0/primitives/0/attributes/TEXCOORD_0 This object may be unused.
+main-image-back.glb: validator 2.0.0-dev.3.10 errors=1 warnings=0 infos=0 hints=0
+  [E] MESH_PRIMITIVE_TOO_FEW_TEXCOORDS /meshes/0/primitives/0/material Material is incompatible with mesh primitive: Texture binding '/materials/0/pbrMetallicRoughness/baseColorTexture' needs 'TEXCOORD_0' attribute.
+branch-image-back.glb: validator 2.0.0-dev.3.10 errors=0 warnings=0 infos=1 hints=0
+  [I] UNUSED_MESH_TANGENT /meshes/0/primitives/0/attributes/TANGENT Tangents are not used because the material has no normal texture.

@@ -1,0 +1,142 @@
+# Scatter rocks, bushes and trees on rolling terrain, keeping a winding path clear (Geometry Nodes style).
+# Change `seed` for a new layout: every instance rests on the ground and no two touch.
+seed = 7
+
+# Terrain: 20 x 20 m, the sum of two sine waves of 0.2 m each (0.4 m in all)
+ground_size = 20
+grid_n = 41                     # height samples per side, 0.5 m apart
+grid_step = ground_size / (grid_n - 1)
+wave_amp = 0.2
+wave_x = 9
+wave_y = 7
+ground_t = 0.5
+
+# Path: a 1.5 m band along a sine curve, set into a trench in the ground
+path_amp = 1.5
+path_len = 20
+path_w = 1.5
+path_t = 0.2
+path_lift = 0.01                # path top sits 1 cm above the ground
+path_n = 61                     # samples along the path
+path_x = ground_size / 2 + 0.5  # the band runs past both ground edges
+trench_gap = 0.03               # clearance between path and trench on every side
+clear = 2                       # metres kept free of instances on each side of the band
+
+# Scatter: 10 x 6 blocks; each block holds one tree in the middle and 8 cells around it
+block_cols = 10
+block_rows = 6
+blocks = block_cols * block_rows
+edge = ground_size / 2 - 0.4
+excl = (path_w / 2 + clear) * sqrt(1 + pow(path_amp * 2 * pi / path_len, 2))   # vertical half-width that keeps `clear` at the steepest bend
+block_w = 2 * edge / block_cols
+block_h = (2 * edge - 2 * excl) / block_rows
+cell_w = block_w / 3
+cell_h = block_h / 3
+margin = 0.016                  # each instance stays this far inside its cell, so neighbours are over 3 cm apart
+rest_gap = 0.03                 # instances float 3 cm above the ground (lint rejects touching or sunk instances)
+
+# Prototype sizes
+rock_r = 0.3
+rock_squash = 0.75
+bush_r = 0.4
+bush_squash = 0.6
+trunk_r = 0.1
+trunk_h = 1.5
+crown_r = 0.8
+crown_h = 2.5
+crown_gap = 0.04
+
+# Ground height is h(x, y) = wave_amp*sin(2 pi x / wave_x) + wave_amp*sin(2 pi y / wave_y + 1).
+# The macros below write it out instead of calling a helper, because Sculta allows 2,048 macro calls per script
+# and 510 instances with nested helpers would spend several times that.
+
+# A heightfield slab whose top lies `top` above the ground surface, reaching `pad` past the ground edges
+def terrain(top, t, pad) = sheet([[(-ground_size / 2 - pad + (grid_step + 2 * pad / (grid_n - 1)) * i, -ground_size / 2 - pad + (grid_step + 2 * pad / (grid_n - 1)) * j, wave_amp * sin(2 * pi * (-ground_size / 2 - pad + (grid_step + 2 * pad / (grid_n - 1)) * i) / wave_x) + wave_amp * sin(2 * pi * (-ground_size / 2 - pad + (grid_step + 2 * pad / (grid_n - 1)) * j) / wave_y + 1) + top - t / 2) for i in range(grid_n)] for j in range(grid_n)], t=t)
+
+# A vertical prism around the path centre line, `w` wide measured across the path.
+# Index i walks the left edge forward, then the right edge back: u is the sample, s the side.
+def band(w) = extrude2d([(
+    -path_x + 2 * path_x * (i + (2 * path_n - 1 - 2 * i) * clamp(i - path_n + 1, 0, 1)) / (path_n - 1)
+      - (2 * clamp(i - path_n + 1, 0, 1) - 1) * w / 2 * (path_amp * 2 * pi / path_len * cos(2 * pi * (-path_x + 2 * path_x * (i + (2 * path_n - 1 - 2 * i) * clamp(i - path_n + 1, 0, 1)) / (path_n - 1)) / path_len))
+        / sqrt(1 + pow(path_amp * 2 * pi / path_len * cos(2 * pi * (-path_x + 2 * path_x * (i + (2 * path_n - 1 - 2 * i) * clamp(i - path_n + 1, 0, 1)) / (path_n - 1)) / path_len), 2)),
+    path_amp * sin(2 * pi * (-path_x + 2 * path_x * (i + (2 * path_n - 1 - 2 * i) * clamp(i - path_n + 1, 0, 1)) / (path_n - 1)) / path_len)
+      + (2 * clamp(i - path_n + 1, 0, 1) - 1) * w / 2
+        / sqrt(1 + pow(path_amp * 2 * pi / path_len * cos(2 * pi * (-path_x + 2 * path_x * (i + (2 * path_n - 1 - 2 * i) * clamp(i - path_n + 1, 0, 1)) / (path_n - 1)) / path_len), 2))
+  ) for i in range(2 * path_n)], -3, 3)
+
+# Cell position of item k: block b = (mul*floor(k/n) + add) mod blocks, ring slot p = (k mod n + off + block turn) mod 8.
+# Slot p sits at dx = clamp(2 - |p - 3|, -1, 1), dy = -clamp(|p - 5| - 2, -1, 1) cells from the block centre.
+# d is the item's footprint; the jitter keeps it inside its cell.
+def cell_x(k, n, off, mul, add, d) = (
+  -edge + ((mul * floor(k / n) + add) % blocks % block_cols + 0.5) * block_w
+  + clamp(2 - abs((k % n + off + floor(8 * rand((mul * floor(k / n) + add) % blocks, seed))) % 8 - 3), -1, 1) * cell_w
+  + ((cell_w - d) / 2 - margin) * (2 * rand(k + 1000 * off, seed + 1) - 1))
+
+# Same cell in y; cells at or above the path's lower clearance line move up by 2*excl, past the path.
+def cell_y(k, n, off, mul, add, d) = (
+  -edge + (floor((mul * floor(k / n) + add) % blocks / block_cols) + 0.5) * block_h
+  - clamp(abs((k % n + off + floor(8 * rand((mul * floor(k / n) + add) % blocks, seed))) % 8 - 5) - 2, -1, 1) * cell_h
+  + ((cell_h - d) / 2 - margin) * (2 * rand(k + 1000 * off, seed + 2) - 1)
+  + 2 * excl * clamp(1e6 * (
+      -edge + (floor((mul * floor(k / n) + add) % blocks / block_cols) + 0.5) * block_h
+      - clamp(abs((k % n + off + floor(8 * rand((mul * floor(k / n) + add) % blocks, seed))) % 8 - 5) - 2, -1, 1) * cell_h
+      + ((cell_h - d) / 2 - margin) * (2 * rand(k + 1000 * off, seed + 2) - 1)
+      - path_amp * sin(2 * pi * (-edge + ((mul * floor(k / n) + add) % blocks % block_cols + 0.5) * block_w
+          + clamp(2 - abs((k % n + off + floor(8 * rand((mul * floor(k / n) + add) % blocks, seed))) % 8 - 3), -1, 1) * cell_w) / path_len)
+      + excl), 0, 1))
+
+# Tree t stands in the middle of block t
+def tree_x(t) = -edge + (t % block_cols + 0.5) * block_w
+def tree_y(t) = (
+  -edge + (floor(t / block_cols) + 0.5) * block_h
+  + 2 * excl * clamp(1e6 * (-edge + (floor(t / block_cols) + 0.5) * block_h
+      - path_amp * sin(2 * pi * (-edge + (t % block_cols + 0.5) * block_w) / path_len) + excl), 0, 1))
+
+# Rest an instance at (x, y) on the ground slope: an ellipsoid with radii (a, a, c) centred on its origin
+# needs sqrt(a^2 |grad h|^2 + c^2) of height; a flat disc of radius a on its origin needs a |grad h| (c = 0).
+def rest(x, y, a, c) = (x, y,
+  wave_amp * sin(2 * pi * x / wave_x) + wave_amp * sin(2 * pi * y / wave_y + 1)
+  + sqrt(a * a * (pow(wave_amp * 2 * pi / wave_x * cos(2 * pi * x / wave_x), 2) + pow(wave_amp * 2 * pi / wave_y * cos(2 * pi * y / wave_y + 1), 2)) + c * c)
+  + rest_gap)
+
+# Ground with a trench, and the path set into it
+ground = terrain(0, ground_t, 0)
+  | cut(terrain(0.3, 0.3 - (path_lift - path_t - trench_gap), 0.5) | intersect(band(path_w + 2 * trench_gap)))
+  | mat("ground", color=(0.416, 0.553, 0.227), roughness=0.95)
+path = terrain(path_lift, path_t, 0)
+  | intersect(band(path_w))
+  | mat("path", color=(0.710, 0.608, 0.478), roughness=0.9)
+
+# Prototypes, each on its own origin
+_rock = sphere(rock_r, segs=8, rings=5) | scale(1, 1, rock_squash) | flat() | mat("rock", color=(0.541, 0.553, 0.569), roughness=0.85)
+_bush = sphere(bush_r, segs=14, rings=8) | scale(1, 1, bush_squash) | mat("bush", color=(0.306, 0.478, 0.180), roughness=0.9)
+_trunk = cyl(trunk_r, trunk_h, segs=10, z0=0) | mat("trunk", color=(0.353, 0.227, 0.133), roughness=0.9)
+_crown = cone(crown_r, 0, crown_h, segs=16, z0=trunk_h + crown_gap) | mat("tree", color=(0.184, 0.365, 0.227), roughness=0.8)
+
+# 300 rocks: 5 per block, scale 0.55 to 0.95
+rocks = inst(_rock,
+  at=[rest(cell_x(k, 5, 0, 1, 0, 2 * rock_r * (0.55 + 0.4 * rand(k, seed + 3))), cell_y(k, 5, 0, 1, 0, 2 * rock_r * (0.55 + 0.4 * rand(k, seed + 3))),
+           rock_r * (0.55 + 0.4 * rand(k, seed + 3)), rock_r * rock_squash * (0.55 + 0.4 * rand(k, seed + 3))) for k in range(300)],
+  rot=[(0, 0, 360 * rand(k, seed + 6)) for k in range(300)],
+  scale=[(0.55 + 0.4 * rand(k, seed + 3), 0.55 + 0.4 * rand(k, seed + 3), 0.55 + 0.4 * rand(k, seed + 3)) for k in range(300)],
+  name="rock")
+
+# 150 bushes: 3 per block in 50 of the 60 blocks, scale 0.5 to 0.75
+bushes = inst(_bush,
+  at=[rest(cell_x(k, 3, 5, 7, 3 * seed, 2 * bush_r * (0.5 + 0.25 * rand(k, seed + 4))), cell_y(k, 3, 5, 7, 3 * seed, 2 * bush_r * (0.5 + 0.25 * rand(k, seed + 4))),
+           bush_r * (0.5 + 0.25 * rand(k, seed + 4)), bush_r * bush_squash * (0.5 + 0.25 * rand(k, seed + 4))) for k in range(150)],
+  rot=[(0, 0, 360 * rand(k, seed + 7)) for k in range(150)],
+  scale=[(0.5 + 0.25 * rand(k, seed + 4), 0.5 + 0.25 * rand(k, seed + 4), 0.5 + 0.25 * rand(k, seed + 4)) for k in range(150)],
+  name="bush")
+
+# 60 trees, one per block, scale 0.7 to 1.15: trunk and crown share each placement
+tree_trunks = inst(_trunk,
+  at=[rest(tree_x(t), tree_y(t), trunk_r * (0.7 + 0.45 * rand(t, seed + 5)), 0) for t in range(60)],
+  rot=[(0, 0, 360 * rand(t, seed + 8)) for t in range(60)],
+  scale=[(0.7 + 0.45 * rand(t, seed + 5), 0.7 + 0.45 * rand(t, seed + 5), 0.7 + 0.45 * rand(t, seed + 5)) for t in range(60)],
+  name="tree_trunk")
+tree_crowns = inst(_crown,
+  at=[rest(tree_x(t), tree_y(t), trunk_r * (0.7 + 0.45 * rand(t, seed + 5)), 0) for t in range(60)],
+  rot=[(0, 0, 360 * rand(t, seed + 8)) for t in range(60)],
+  scale=[(0.7 + 0.45 * rand(t, seed + 5), 0.7 + 0.45 * rand(t, seed + 5), 0.7 + 0.45 * rand(t, seed + 5)) for t in range(60)],
+  name="tree_crown")

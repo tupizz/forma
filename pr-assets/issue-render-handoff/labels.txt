@@ -1,0 +1,10 @@
+$ python3 exr_channels.py labels.exr
+channels: A:half, B:half, CryptoObject00.A:float, CryptoObject00.B:float, CryptoObject00.G:float, CryptoObject00.R:float, G:half, R:half, Z:float, albedo.B:half, albedo.G:half, albedo.R:half, normal.Z:half
+cryptomatte/f834d0a/conversion uint32_to_float32
+cryptomatte/f834d0a/hash MurmurHash3_32
+cryptomatte/f834d0a/name CryptoObject
+cryptomatte/f834d0a/manifest {"a":"3c2569b2","b":"95de7e03"}
+$ python3 exr_probe.py labels.exr
+400x300 channels=13
+id=3c2569b2 part=a pixels=7881 Z=[6.191..7.414]
+id=95de7e03 part=b pixels=5209 Z=[5.376..5.920]

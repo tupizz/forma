@@ -1,0 +1,4 @@
+OK [0.22ms] parts=1
+- cube: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=8.000 bbox=[-1.00,-1.00,-1.00]..[1.00,1.00,1.00] size=[2.00,2.00,2.00]
+  tags: imported(12)
+diff: +cube (vol=8.000)

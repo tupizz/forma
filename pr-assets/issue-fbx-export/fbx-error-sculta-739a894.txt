@@ -1,0 +1,2 @@
+$ sculta eval --strict --scene --out desk.fbx desk.sculta
+ERR: scene export failed: operation failed: unsupported scene export extension '.fbx' (supported: .glb, .blend, .obj, .3mf, .stl, .step, .png, .svg)

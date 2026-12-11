@@ -1,0 +1,6 @@
+<tmp>/matte.glb: validator 2.0.0-dev.3.10 errors=0 warnings=0 infos=0 hints=0
+<tmp>/metal.glb: validator 2.0.0-dev.3.10 errors=0 warnings=0 infos=0 hints=0
+<tmp>/bottle.glb: validator 2.0.0-dev.3.10 errors=0 warnings=0 infos=0 hints=0
+<tmp>/passes.glb: validator 2.0.0-dev.3.10 errors=0 warnings=0 infos=0 hints=0
+<tmp>/cam.glb: validator 2.0.0-dev.3.10 errors=0 warnings=0 infos=0 hints=0
+<tmp>/lit.glb: validator 2.0.0-dev.3.10 errors=0 warnings=0 infos=0 hints=0
