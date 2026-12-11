@@ -148,7 +148,7 @@ Import and export support are tracked separately below for core Sculta (`sculta`
 | Normal, metallic-roughness and occlusion maps | Dropped | Not exported | |
 | UV coordinates (`TEXCOORD_0`) | Yes | Yes | Imported UVs are kept; `\| unwrap(...)` replaces them with new LSCM UVs. |
 | Normals (`NORMAL`) & tangents (`TANGENT`) | Dropped | Recomputed on export | Normals are angle-weighted and smooth across edges under 35 degrees, so curved surfaces shade smooth and sharper edges stay hard; `\| smooth(angle)` or `\| flat()` changes one part, a bare `smooth(...)` or `flat()` every part. `TANGENT` is written after `\| unwrap(...)` or `\| tangents(...)`. |
-| Vertex colors (`COLOR_0`) | Yes | Yes, for parts that have them | `\| vcolor(...)` paints per-corner colors. Moves, rotations, scaling and `smooth()` keep them; booleans, `mirror()` and `decimate()` drop them. |
+| Vertex colors (`COLOR_0`) | Yes | Yes, for parts that have them | `\| vcolor(...)` paints per-corner colors. Moves, rotations, scaling, `smooth()` and `mirror(x, union=false)` keep them; `decimate()` drops them, and so does a boolean, the default `mirror(x)` included, when the bounding boxes of its two parts overlap. |
 | Skeletons, skin weights (`JOINTS_0`/`WEIGHTS_0`), morph targets, animations, cameras & lights | Dropped | Not exported | Handled downstream in Blender or dedicated companion tools. |
 
 Import safety budgets (`crates/sculta-core/src/import.rs`): 32 MB max file size, 200,000 faces per import, 4,096 mesh instances, and 16,384 node visits.
