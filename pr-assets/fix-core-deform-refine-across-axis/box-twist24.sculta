@@ -1,0 +1,2 @@
+units("mm")
+g = box(10,10,40) | deform("twist", axis=z, angle=90, subdivs=24)

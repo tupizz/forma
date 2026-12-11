@@ -1,0 +1,5 @@
+$ sculta eval --scene --out collision.glb collision.sculta
+ERR: line 3: inst(): operation failed: inst 'peg' would export a node 'peg_0', which is already a part; pick another name= or rename the part (usage: inst(proto, at=[(x,y,z),...], rot=[(rx,ry,rz),...], scale=, group=, name=))
+exit=1
+$ sculta eval reversed.sculta   # the instances first, then a part peg_1
+ERR: line 3: operation failed: part 'peg_1' has the name of a node of instance set 'peg'; pick another part name or another inst(..., name=)

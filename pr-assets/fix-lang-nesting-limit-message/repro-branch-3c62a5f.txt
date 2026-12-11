@@ -1,0 +1,16 @@
+$ sculta eval   # 63 levels of paren
+OK [t] parts=0
+$ sculta eval   # 64 levels of paren
+ERR: line 1: expression nesting exceeds limit (128 parser levels; a bracket or call takes two, so about 63 deep)
+$ sculta eval   # 63 levels of bracket
+OK [t] parts=0
+$ sculta eval   # 64 levels of bracket
+ERR: line 1: expression nesting exceeds limit (128 parser levels; a bracket or call takes two, so about 63 deep)
+$ sculta eval   # 63 levels of call
+OK [t] parts=0
+$ sculta eval   # 64 levels of call
+ERR: line 1: expression nesting exceeds limit (128 parser levels; a bracket or call takes two, so about 63 deep)
+$ sculta eval   # 126 unary minus signs
+OK [t] parts=0
+$ sculta eval   # 128 unary minus signs
+ERR: line 1: expression nesting exceeds limit (128 parser levels; a bracket or call takes two, so about 63 deep)

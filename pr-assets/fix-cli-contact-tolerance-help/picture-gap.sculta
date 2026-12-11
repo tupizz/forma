@@ -1,0 +1,7 @@
+# Picture only: the scene of gap-7mm.sculta seen from above at the trim's corner,
+# with two bars beside the gap. Green: the window lint uses, 3e-4 x the pair's
+# bounding-box diagonal (6.2 mm). Red: what --help says, 5e-4 x the scene diagonal (10.4 mm).
+wall = box(20, 1, 5) | mat("wall", color=(0.55, 0.60, 0.66))
+trim = box(1, 1, 1, at=(0, 1.007, 0)) | mat("trim", color=(0.90, 0.55, 0.20))
+lint_window = box(0.002, 0.0062, 0.01, at=(-0.506, 0.5031, 5.1)) | mat("green", color=(0.20, 0.70, 0.30))
+help_window = box(0.002, 0.0104, 0.01, at=(-0.512, 0.5052, 5.1)) | mat("red", color=(0.85, 0.15, 0.15))

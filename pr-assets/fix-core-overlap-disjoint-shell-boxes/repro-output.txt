@@ -1,0 +1,12 @@
+### m739
+n=10 strict: OK [141.30ms] parts=1 | OK [141.48ms] parts=1 || no-strict: OK [8.23ms] parts=1
+n=20 strict: OK [279.93ms] parts=1 | OK [302.64ms] parts=1 || no-strict: OK [17.93ms] parts=1
+n=30 strict: OK [2537.19ms] parts=1 | OK [2454.54ms] parts=1 || no-strict: OK [23.44ms] parts=1
+n=43 strict: OK [4136.58ms] parts=1 | OK [3760.23ms] parts=1 || no-strict: OK [50.26ms] parts=1
+overlapping row, strict: OK [64.32ms] parts=1
+### ovl739c
+n=10 strict: OK [85.66ms] parts=1 | OK [94.15ms] parts=1 || no-strict: OK [9.38ms] parts=1
+n=20 strict: OK [171.83ms] parts=1 | OK [168.51ms] parts=1 || no-strict: OK [16.27ms] parts=1
+n=30 strict: OK [1317.74ms] parts=1 | OK [1360.55ms] parts=1 || no-strict: OK [24.26ms] parts=1
+n=43 strict: OK [2013.87ms] parts=1 | OK [1999.19ms] parts=1 || no-strict: OK [40.29ms] parts=1
+overlapping row, strict: OK [65.38ms] parts=1

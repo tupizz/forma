@@ -1,0 +1,21 @@
+$ sculta --help | grep -A1 "^--contact-tolerance L"
+--contact-tolerance L Absolute NEAR_GAP window in model units (default: 5e-4 * scene diagonal)
+--report-disjoint     Also list DISJOINT pairs in the contact graph
+$ sculta lint --profile general gap.sculta   # gap 0.006 m
+contacts: trim<->wall=NEAR_GAP(0.0060)
+$ sculta lint --profile mechanical gap.sculta   # gap 0.006 m
+contacts: trim<->wall=NEAR_GAP(0.0060)
+$ sculta lint --profile general gap.sculta   # gap 0.007 m
+OK lint: 0 findings
+$ sculta lint --profile mechanical gap.sculta   # gap 0.007 m
+contacts: trim<->wall=NEAR_GAP(0.0070)
+$ sculta lint --profile general gap.sculta   # gap 0.010 m
+OK lint: 0 findings
+$ sculta lint --profile mechanical gap.sculta   # gap 0.010 m
+contacts: trim<->wall=NEAR_GAP(0.0100)
+$ sculta lint --profile general gap.sculta   # gap 0.011 m
+OK lint: 0 findings
+$ sculta lint --profile mechanical gap.sculta   # gap 0.011 m
+OK lint: 0 findings
+$ sculta lint far.sculta   # gap 0.006 m, a third part 40 m away more than doubles the scene diagonal
+trim<->wall=NEAR_GAP(0.0060)

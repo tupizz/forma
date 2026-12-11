@@ -1,0 +1,5 @@
+# Picture only: collision.sculta with colours. Orange: the part peg_0. Blue: the instance set peg,
+# whose first member is also exported as a node called peg_0.
+peg_0 = box(1, 1, 1, at=(5, 5, 5)) | mat("part", color=(0.90, 0.55, 0.20))
+_p = cyl(0.5, 2) | mat("inst", color=(0.25, 0.50, 0.85))
+inst(_p, at=[(0, 0, 1.5), (2, 0, 1.5)], name="peg")

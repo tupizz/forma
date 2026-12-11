@@ -1,0 +1,10 @@
+$ sculta eval --allow-import-dir . cup.sculta
+ERR: line 1: invariant violation on 'cup': non-manifold result (WT=false, CW=true, NM=0, NMV=0, B=4, NaN=0); at (0.500, 0.500, 1.000) [4 bad edges, coplanar at z=1.000; extend cutter/overlap past z=1.000 by +0.020] (auto-rolled back)
+exit=3
+$ sculta eval --no-strict --allow-import-dir . cup.sculta
+ERR [t] parts=1
+- cup: V=8 F=5 WT=BAD NM=0 B=4 g=0 vol=0.833 bbox=[0.00,0.00,0.00]..[1.00,1.00,1.00] size=[1.00,1.00,1.00]
+  tags: imported(5)
+diff: +cup (vol=0.833)
+WARN: part 'cup' invalid solid (WT=false CW=true NM=0 B=4 vol=8.333e-1); at (0.500, 0.500, 1.000) [4 bad edges, coplanar at z=1.000; extend cutter/overlap past z=1.000 by +0.020]
+exit=0

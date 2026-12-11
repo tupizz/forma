@@ -1,0 +1,3 @@
+# A 1 m trim 7 mm in front of a 20 m wall.
+wall = box(20, 1, 5)
+trim = box(1, 1, 1, at=(0, 1.007, 0))

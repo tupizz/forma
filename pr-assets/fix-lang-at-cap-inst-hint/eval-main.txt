@@ -1,0 +1,7 @@
+$ sculta eval tiles-at.sculta
+ERR: line 1: box(): at=[...] count 513 exceeds limit (512)
+exit=1
+$ sculta eval tiles-inst.sculta
+OK [0.21ms] parts=0 insts=513
+instances: 513 (1 proto: tile x513)
+exit=0
