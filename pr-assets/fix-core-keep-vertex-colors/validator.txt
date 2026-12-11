@@ -1,0 +1,7 @@
+1-painted.glb: validator 2.0.0-dev.3.10 errors=0 warnings=0 infos=0 hints=0
+2-mirror-apart.glb: validator 2.0.0-dev.3.10 errors=0 warnings=0 infos=0 hints=0
+3-mirror-overlap.glb: validator 2.0.0-dev.3.10 errors=0 warnings=0 infos=0 hints=0
+4-decimate.glb: validator 2.0.0-dev.3.10 errors=0 warnings=0 infos=0 hints=0
+5-add.glb: validator 2.0.0-dev.3.10 errors=0 warnings=0 infos=0 hints=0
+6-box-added.glb: validator 2.0.0-dev.3.10 errors=0 warnings=0 infos=0 hints=0
+7-box-cut.glb: validator 2.0.0-dev.3.10 errors=0 warnings=0 infos=0 hints=0

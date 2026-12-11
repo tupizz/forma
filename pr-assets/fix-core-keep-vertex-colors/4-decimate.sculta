@@ -1,0 +1,1 @@
+p = sphere(1, segs=32, at=(0.6, 0, 0)) | vcolor(low=(0.90, 0.20, 0.10), high=(0.10, 0.30, 0.90), axis=z) | decimate(0.5)
