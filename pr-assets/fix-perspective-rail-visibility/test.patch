@@ -1,0 +1,52 @@
+diff --git a/crates/sculta-core/src/render.rs b/crates/sculta-core/src/render.rs
+index 6a5097f7..d75f0b09 100644
+--- a/crates/sculta-core/src/render.rs
++++ b/crates/sculta-core/src/render.rs
+@@ -844,6 +844,47 @@ mod look_at_camera_tests {
+         });
+     }
+ 
++    #[test]
++    fn perspective_keeps_the_nearer_rail_in_front_of_a_wall() {
++        let mut mesh = PolyMesh::new();
++        for (size, center, color) in [
++            ([0.14, 10., 2.7], [1.24, 4., 1.47], [1., 0., 0., 1.]),
++            ([0.12, 7.5, 0.54], [1.1, 4.25, 1.5], [0., 1., 0., 1.]),
++        ] {
++            let mut part = make_box(size[0], size[1], size[2], 0);
++            for p in &mut part.verts {
++                *p += Vec3::new(center[0], center[1], center[2]);
++            }
++            let mat = part.add_material(crate::mesh::Material { color, ..Default::default() });
++            for face in &mut part.faces {
++                face.mat_id = mat;
++            }
++            mesh.append_mesh(&part);
++        }
++        for distance in [5., 1., 4., 6.] {
++            let c = Camera {
++                eye: [0., 2.5, 1.5],
++                target: [0., 2.5 + distance, 1.5],
++                width: 640,
++                height: 360,
++                ortho_height: None,
++                fov_y_degrees: Some(54.),
++                ..camera()
++            };
++            render_camera_png_bytes(&mesh, &c).unwrap();
++            // These rays hit the green face at x = 1.04 before the red wall at x = 1.17.
++            RENDER_POOL.with(|pool| {
++                let fb = pool.borrow();
++                for y in 165..195 {
++                    for x in 495..545 {
++                        let i = (y * fb.w + x) * 3;
++                        assert!(fb.rgb[i + 1] > fb.rgb[i], "wall at ({x}, {y}), target {distance}");
++                    }
++                }
++            });
++        }
++    }
++
+     #[test]
+     fn free_camera_clips_geometry_behind_the_eye() {
+         let mesh = make_box(2., 2., 2., 0);

@@ -1,0 +1,48 @@
+diff --git a/crates/sculta-core/src/render.rs b/crates/sculta-core/src/render.rs
+index f309c8ec..2ba8b5ac 100644
+--- a/crates/sculta-core/src/render.rs
++++ b/crates/sculta-core/src/render.rs
+@@ -925,6 +925,43 @@ mod look_at_camera_tests {
+         RENDER_POOL.with(|p| assert!(p.borrow().zbuf.iter().all(|&d| d == 2.)));
+     }
+ 
++    #[test]
++    fn perspective_paint_midpoint_stays_on_the_surface() {
++        // At x = 1, the ray 40 pixels right of centre hits y = 120 / 40 = 3,
++        // halfway between y = 1 and 5. Try both diagonals and both paint passes.
++        let c = Camera {
++            eye: [0.; 3], target: [0., 1., 0.], width: 361, height: 240,
++            ortho_height: None, fov_y_degrees: Some(90.), ..camera()
++        };
++        let mut mesh = PolyMesh::new();
++        mesh.verts = vec![
++            Vec3::new(1., 1., -1.), Vec3::new(1., 1., 1.),
++            Vec3::new(1., 5., 1.), Vec3::new(1., 5., -1.),
++        ];
++        for alpha in [1., 0.5] {
++            for diagonal in 0..2 {
++                mesh.faces.clear();
++                for mut indices in [[0, 1, 2], [0, 2, 3]] {
++                    indices = indices.map(|i| (i + diagonal) % 4);
++                    let fi = mesh.add_face(indices.to_vec(), 0, None);
++                    mesh.faces[fi].colors = indices.map(|i| {
++                        if i < 2 { [0., 0., 1., alpha] } else { [1., 0., 0., alpha] }
++                    }).to_vec();
++                }
++                render_camera_png_bytes(&mesh, &c).unwrap();
++                RENDER_POOL.with(|pool| {
++                    let fb = pool.borrow();
++                    for y in 105..135 {
++                        let sample = |x: usize, k: usize| fb.rgb[(y * fb.w + x) * 3 + k] as f32;
++                        let paint = |k| sample(220, k) - (1. - alpha) * sample(10, k);
++                        let (r, b) = (paint(0), paint(2));
++                        assert!(r + b > 30. && (r - b).abs() <= 2., "{alpha} {diagonal} {y}: {r} {b}");
++                    }
++                });
++            }
++        }
++    }
++
+     #[test]
+     fn vertex_colors_blend_across_a_face() {
+         // Blue corners at the bottom, red at the top: the front face is a gradient, not

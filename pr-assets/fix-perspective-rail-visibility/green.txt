@@ -1,0 +1,9 @@
+   Compiling sculta-core v0.4.6 ($BUILD/reddepth/crates/sculta-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 36.62s
+     Running unittests src/lib.rs (target/debug/build/sculta-core/2d256464126adeeb/out/sculta_core-2d256464126adeeb)
+
+running 1 test
+test render::look_at_camera_tests::perspective_keeps_the_nearer_rail_in_front_of_a_wall ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 56 filtered out; finished in 0.67s
+

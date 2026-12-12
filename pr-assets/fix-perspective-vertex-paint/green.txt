@@ -1,0 +1,9 @@
+   Compiling sculta-core v0.4.6 ($BUILD/redpaint/crates/sculta-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.87s
+     Running unittests src/lib.rs (target/debug/build/sculta-core/2d256464126adeeb/out/sculta_core-2d256464126adeeb)
+
+running 1 test
+test render::look_at_camera_tests::perspective_paint_midpoint_stays_on_the_surface ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 57 filtered out; finished in 0.08s
+

@@ -1,0 +1,39 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.229
+   Compiling serde v1.0.229
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.154
+   Compiling thiserror v2.0.21
+   Compiling memchr v2.8.3
+   Compiling syn v3.0.10
+   Compiling itoa v1.0.19
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.21
+   Compiling smallvec v1.16.6
+   Compiling sculta-core v0.4.6 ($BUILD/reddepth/crates/sculta-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.08s
+     Running unittests src/lib.rs (target/debug/build/sculta-core/2d256464126adeeb/out/sculta_core-2d256464126adeeb)
+
+running 1 test
+test render::look_at_camera_tests::perspective_keeps_the_nearer_rail_in_front_of_a_wall ... FAILED
+
+failures:
+
+---- render::look_at_camera_tests::perspective_keeps_the_nearer_rail_in_front_of_a_wall stdout ----
+
+thread 'render::look_at_camera_tests::perspective_keeps_the_nearer_rail_in_front_of_a_wall' (37702985) panicked at crates/sculta-core/src/render.rs:881:25:
+wall at (495, 165), target 5
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    render::look_at_camera_tests::perspective_keeps_the_nearer_rail_in_front_of_a_wall
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 56 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `-p sculta-core --lib`

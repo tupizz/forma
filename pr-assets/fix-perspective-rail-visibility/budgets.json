@@ -1,0 +1,92 @@
+{
+  "base": {
+    "ref": "b9ae41ef1a0a04f1d80069e1bada376188f28af6",
+    "tree": "bd55b2960b744f3ee3b14faf30674c3fdd5c3b9d",
+    "steps": [
+      "base-native 0",
+      "base-tokens 0",
+      "base-wasm 0",
+      "base-npm 0",
+      "base-sizes 0",
+      "base-optimize 0",
+      "base-compare 0"
+    ],
+    "cli": 3248576,
+    "mcp": 3247904,
+    "wasm": 1692934,
+    "o200k": 1127,
+    "sha256": {
+      "sculta": "5ce1e11258199e3fe8fb7268543c32fc5bfbab9c41a75fc5818cd2d17f8b1dcb",
+      "sculta-mcp": "d744a1d0d78dc1dc1ee3727e76107d2d9069342d6147cdd6c8f0521e61112969",
+      "sculta.wasm": "5be1aa96dcad92e7dba908aea6bb45c0d7c240c5f7ac2e3f706505c0e0ac5a8a"
+    }
+  },
+  "depth": {
+    "ref": "83dc13ba4dd19fe459a62d519d3144976afdb744",
+    "tree": "3099c71a2311335db7f1de884148683ce9296802",
+    "steps": [
+      "depth-guard 0",
+      "depth-clippy 0",
+      "depth-tests 0",
+      "depth-cli 0",
+      "depth-step 0",
+      "depth-native 0",
+      "depth-tokens 0",
+      "depth-wasm 0",
+      "depth-npm 0",
+      "depth-sizes 0",
+      "depth-optimize 0",
+      "depth-compare 0"
+    ],
+    "cli": 3248576,
+    "mcp": 3247904,
+    "wasm": 1694388,
+    "o200k": 1127,
+    "sha256": {
+      "sculta": "c51f291ebebc688b3efb87159ee2d072b961c79883ef64f7d6ca2843f2fdde4e",
+      "sculta-mcp": "397684705fcc18e4a28c63c02abacbc8a64db1c1c5c215974907a651377963e4",
+      "sculta.wasm": "f48cee5c785c8d9bcbe94646b0ac84a1de9c45ab66f49e258f8e7e798082fee1"
+    },
+    "release": [
+      649,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "paint": {
+    "ref": "0bbef1b8f3e423305d10175a263a47756d2d8684",
+    "tree": "490448eef830659099642bb56eed321956579f0e",
+    "steps": [
+      "paint-guard 0",
+      "paint-clippy 0",
+      "paint-tests 0",
+      "paint-cli 0",
+      "paint-step 0",
+      "paint-native 0",
+      "paint-tokens 0",
+      "paint-wasm 0",
+      "paint-npm 0",
+      "paint-sizes 0",
+      "paint-optimize 0",
+      "paint-compare 0"
+    ],
+    "cli": 3248576,
+    "mcp": 3231392,
+    "wasm": 1696251,
+    "o200k": 1127,
+    "sha256": {
+      "sculta": "2670985b3864e0e809ed45eddb36040559381d626d77852b1b657f9f6c173ebe",
+      "sculta-mcp": "c81040a62e48d81cd4159e542cfbcf667779564e7b89f55a769a6676aefd1746",
+      "sculta.wasm": "8c8d793b02ef6f8e57792a15b2e80475f968c82f127452dd7da852ec94b8121f"
+    },
+    "release": [
+      650,
+      0,
+      0,
+      0,
+      1
+    ]
+  }
+}

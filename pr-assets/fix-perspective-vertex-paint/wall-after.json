@@ -1,0 +1,58 @@
+[
+  {
+    "camera": "cam-0",
+    "columns": 55,
+    "mean_error": 0.0035279967956182655,
+    "crossing_m": 5.794430047687464,
+    "offset_m": -0.005569952312535875,
+    "pass_test": true
+  },
+  {
+    "camera": "cam-1",
+    "columns": 104,
+    "mean_error": 0.0034234772949905327,
+    "crossing_m": 5.783459285902771,
+    "offset_m": -0.01654071409722846,
+    "pass_test": true
+  },
+  {
+    "camera": "cam-2",
+    "columns": 276,
+    "mean_error": 0.0021260214002993836,
+    "crossing_m": 5.7897260496579435,
+    "offset_m": -0.01027395034205636,
+    "pass_test": true
+  },
+  {
+    "camera": "cam-3",
+    "columns": 372,
+    "mean_error": 0.0021578136181869896,
+    "crossing_m": 5.788959500599546,
+    "offset_m": -0.011040499400453818,
+    "pass_test": true
+  },
+  {
+    "camera": "cam-4",
+    "columns": 401,
+    "mean_error": 0.002039039911703047,
+    "crossing_m": 5.80705244241035,
+    "offset_m": 0.007052442410349968,
+    "pass_test": true
+  },
+  {
+    "camera": "cam-front",
+    "columns": 672,
+    "mean_error": 0.001627319632431481,
+    "crossing_m": 5.782449678961858,
+    "offset_m": -0.017550321038141803,
+    "pass_test": true
+  },
+  {
+    "camera": "cam-ortho",
+    "columns": 682,
+    "mean_error": 0.0021228824341559,
+    "crossing_m": 5.8,
+    "offset_m": 0.0,
+    "pass_test": true
+  }
+]
