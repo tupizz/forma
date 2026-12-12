@@ -1,0 +1,948 @@
++step:3> python3 replay.py main/target/release/sculta fixed/target/release/sculta
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=0,exact=false) | mat("paint0",color=(0.71, 0.25, 0.15))
+main eval --strict --scene --out main-0.glb finial.sculta exit 1
+stdout:
+
+stderr:
+ERR: line 2: loft(): loft exact=true requires all cross-section profiles to have the same vertex count
+
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=1,exact=false) | mat("paint0",color=(0.71, 0.25, 0.15))
+main eval --strict --scene --out main-1.glb main-1.sculta exit 0
+stdout:
+OK [0.14ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=1 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f main-1.glb
+main eval --strict --scene --out main-1-repeat.glb main-1.sculta exit 0
+stdout:
+OK [0.12ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=1 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f main-1-repeat.glb
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=2,exact=false) | mat("paint0",color=(0.71, 0.25, 0.15))
+main eval --strict --scene --out main-2.glb main-2.sculta exit 0
+stdout:
+OK [0.11ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=2 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f main-2.glb
+main eval --strict --scene --out main-2-repeat.glb main-2.sculta exit 0
+stdout:
+OK [0.18ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=2 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f main-2-repeat.glb
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=3,exact=false) | mat("paint0",color=(0.71, 0.25, 0.15))
+main eval --strict --scene --out main-3.glb main-3.sculta exit 0
+stdout:
+OK [0.11ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=3 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f main-3.glb
+main eval --strict --scene --out main-3-repeat.glb main-3.sculta exit 0
+stdout:
+OK [0.15ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=3 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f main-3-repeat.glb
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=4,exact=false) | mat("paint0",color=(0.71, 0.25, 0.15))
+main eval --strict --scene --out main-4.glb main-4.sculta exit 0
+stdout:
+OK [0.12ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=4 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f main-4.glb
+main eval --strict --scene --out main-4-repeat.glb main-4.sculta exit 0
+stdout:
+OK [0.12ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=4 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f main-4-repeat.glb
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=5,exact=false) | mat("paint0",color=(0.71, 0.25, 0.15))
+main eval --strict --scene --out main-5.glb main-5.sculta exit 0
+stdout:
+OK [0.16ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=5 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f main-5.glb
+main eval --strict --scene --out main-5-repeat.glb main-5.sculta exit 0
+stdout:
+OK [0.12ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=5 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f main-5-repeat.glb
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=6,exact=false) | mat("paint0",color=(0.71, 0.25, 0.15))
+main eval --strict --scene --out main-6.glb main-6.sculta exit 0
+stdout:
+OK [0.12ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=6 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f main-6.glb
+main eval --strict --scene --out main-6-repeat.glb main-6.sculta exit 0
+stdout:
+OK [0.11ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=6 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f main-6-repeat.glb
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=7,exact=false) | mat("paint0",color=(0.71, 0.25, 0.15))
+main eval --strict --scene --out main-7.glb main-7.sculta exit 0
+stdout:
+OK [0.11ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=7 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f main-7.glb
+main eval --strict --scene --out main-7-repeat.glb main-7.sculta exit 0
+stdout:
+OK [0.13ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=7 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f main-7-repeat.glb
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=8,exact=false) | mat("paint0",color=(0.71, 0.25, 0.15))
+main eval --strict --scene --out main-8.glb main-8.sculta exit 0
+stdout:
+OK [0.12ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f main-8.glb
+main eval --strict --scene --out main-8-repeat.glb main-8.sculta exit 0
+stdout:
+OK [0.11ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f main-8-repeat.glb
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=9,exact=false) | mat("paint0",color=(0.71, 0.25, 0.15))
+main eval --strict --scene --out main-9.glb main-9.sculta exit 0
+stdout:
+OK [0.16ms] parts=1 unit=mm
+- finial: V=18 F=11 WT=ok NM=0 B=0 g=0 vol=39405.333 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(9) top(1)
+diff: +finial (vol=39405.333)
+
+stderr:
+
+2fc80bffcc4ee68fcd25a2fa58b2da6ab4c4a04c538449a90d714626ace8d697 main-9.glb
+main eval --strict --scene --out main-9-repeat.glb main-9.sculta exit 0
+stdout:
+OK [0.12ms] parts=1 unit=mm
+- finial: V=18 F=11 WT=ok NM=0 B=0 g=0 vol=39405.333 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(9) top(1)
+diff: +finial (vol=39405.333)
+
+stderr:
+
+2fc80bffcc4ee68fcd25a2fa58b2da6ab4c4a04c538449a90d714626ace8d697 main-9-repeat.glb
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=127,exact=false) | mat("paint0",color=(0.71, 0.25, 0.15))
+main eval --strict --scene --out main-127.glb main-127.sculta exit 0
+stdout:
+OK [0.96ms] parts=1 unit=mm
+- finial: V=254 F=129 WT=ok NM=0 B=0 g=0 vol=41150.921 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(127) top(1)
+diff: +finial (vol=41150.921)
+
+stderr:
+
+c1ec0a3f3c411f8be239d36079875b1a8c3edeef617c1a438811b5848799238f main-127.glb
+main eval --strict --scene --out main-127-repeat.glb main-127.sculta exit 0
+stdout:
+OK [1.08ms] parts=1 unit=mm
+- finial: V=254 F=129 WT=ok NM=0 B=0 g=0 vol=41150.921 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(127) top(1)
+diff: +finial (vol=41150.921)
+
+stderr:
+
+c1ec0a3f3c411f8be239d36079875b1a8c3edeef617c1a438811b5848799238f main-127-repeat.glb
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=128,exact=false) | mat("paint0",color=(0.71, 0.25, 0.15))
+main eval --strict --scene --out main-128.glb main-128.sculta exit 0
+stdout:
+OK [0.98ms] parts=1 unit=mm
+- finial: V=256 F=130 WT=ok NM=0 B=0 g=0 vol=41149.500 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(128) top(1)
+diff: +finial (vol=41149.500)
+
+stderr:
+
+ca722dd0e4fa43caca1ea9ebc47fcbf1b0f62cebb56db9c8fedccf2dc8a78d21 main-128.glb
+main eval --strict --scene --out main-128-repeat.glb main-128.sculta exit 0
+stdout:
+OK [0.98ms] parts=1 unit=mm
+- finial: V=256 F=130 WT=ok NM=0 B=0 g=0 vol=41149.500 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(128) top(1)
+diff: +finial (vol=41149.500)
+
+stderr:
+
+ca722dd0e4fa43caca1ea9ebc47fcbf1b0f62cebb56db9c8fedccf2dc8a78d21 main-128-repeat.glb
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=129,exact=false) | mat("paint0",color=(0.71, 0.25, 0.15))
+main eval --strict --scene --out main-129.glb main-129.sculta exit 0
+stdout:
+OK [1.00ms] parts=1 unit=mm
+- finial: V=256 F=130 WT=ok NM=0 B=0 g=0 vol=41149.500 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(128) top(1)
+diff: +finial (vol=41149.500)
+WARN: loft: segs=129 clamped to 128 (supported range 8..=128)
+
+stderr:
+
+ca722dd0e4fa43caca1ea9ebc47fcbf1b0f62cebb56db9c8fedccf2dc8a78d21 main-129.glb
+main eval --strict --scene --out main-129-repeat.glb main-129.sculta exit 0
+stdout:
+OK [1.08ms] parts=1 unit=mm
+- finial: V=256 F=130 WT=ok NM=0 B=0 g=0 vol=41149.500 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(128) top(1)
+diff: +finial (vol=41149.500)
+WARN: loft: segs=129 clamped to 128 (supported range 8..=128)
+
+stderr:
+
+ca722dd0e4fa43caca1ea9ebc47fcbf1b0f62cebb56db9c8fedccf2dc8a78d21 main-129-repeat.glb
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],0) | mat("paint0",color=(0.71, 0.25, 0.15))
+main eval --strict --scene --out main-pos.glb main-pos.sculta exit 1
+stdout:
+
+stderr:
+ERR: line 2: loft(): loft exact=true requires all cross-section profiles to have the same vertex count
+
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segments=0) | mat("paint0",color=(0.71, 0.25, 0.15))
+main eval --strict --scene --out main-alias.glb main-alias.sculta exit 1
+stdout:
+
+stderr:
+ERR: line 2: loft(): loft exact=true requires all cross-section profiles to have the same vertex count
+
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=0) | mat("paint0",color=(0.71, 0.25, 0.15))
+main eval --strict --scene --out main-implicit.glb main-implicit.sculta exit 1
+stdout:
+
+stderr:
+ERR: line 2: loft(): loft exact=true requires all cross-section profiles to have the same vertex count
+
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],exact=true) | mat("paint0",color=(0.71, 0.25, 0.15))
+main eval --strict --scene --out main-exact.glb main-exact.sculta exit 1
+stdout:
+
+stderr:
+ERR: line 2: loft(): loft exact=true requires all cross-section profiles to have the same vertex count
+
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=0,exact=true) | mat("paint0",color=(0.71, 0.25, 0.15))
+main eval --strict --scene --out main-exact0.glb main-exact0.sculta exit 1
+stdout:
+
+stderr:
+ERR: line 2: loft(): loft exact=true requires all cross-section profiles to have the same vertex count
+
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=8,exact=true) | mat("paint0",color=(0.71, 0.25, 0.15))
+main eval --strict --scene --out main-exact8.glb main-exact8.sculta exit 1
+stdout:
+
+stderr:
+ERR: line 2: loft(): loft exact=true requires all cross-section profiles to have the same vertex count
+
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=-1) | mat("paint0",color=(0.71, 0.25, 0.15))
+main eval --strict --scene --out main-negative.glb main-negative.sculta exit 1
+stdout:
+
+stderr:
+ERR: line 2: loft(): count arguments (segs, levels, n, degree) must be whole numbers >= 0 (got -1)
+
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=1.5) | mat("paint0",color=(0.71, 0.25, 0.15))
+main eval --strict --scene --out main-fraction.glb main-fraction.sculta exit 1
+stdout:
+
+stderr:
+ERR: line 2: loft(): count arguments (segs, levels, n, degree) must be whole numbers >= 0 (got 1.5)
+
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-20,-20),(20,-20),(20,20),(-20,20)])],segs=0) | mat("paint0",color=(0.71, 0.25, 0.15))
+main eval --strict --scene --out main-equal0.glb main-equal0.sculta exit 0
+stdout:
+OK [0.11ms] parts=1 unit=mm
+- finial: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=67200.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(4) top(1)
+diff: +finial (vol=67200.000)
+
+stderr:
+
+4bf4960700f144b6855a9af4327fc8b43ba634cbd0611713fa49a3c4c3dbbf2e main-equal0.glb
+main eval --strict --scene --out main-equal0-repeat.glb main-equal0.sculta exit 0
+stdout:
+OK [0.13ms] parts=1 unit=mm
+- finial: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=67200.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(4) top(1)
+diff: +finial (vol=67200.000)
+
+stderr:
+
+4bf4960700f144b6855a9af4327fc8b43ba634cbd0611713fa49a3c4c3dbbf2e main-equal0-repeat.glb
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-20,-20),(20,-20),(20,20),(-20,20)])],segs=8) | mat("paint0",color=(0.71, 0.25, 0.15))
+main eval --strict --scene --out main-equal8.glb main-equal8.sculta exit 0
+stdout:
+OK [0.11ms] parts=1 unit=mm
+- finial: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=67200.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(4) top(1)
+diff: +finial (vol=67200.000)
+
+stderr:
+
+4bf4960700f144b6855a9af4327fc8b43ba634cbd0611713fa49a3c4c3dbbf2e main-equal8.glb
+main eval --strict --scene --out main-equal8-repeat.glb main-equal8.sculta exit 0
+stdout:
+OK [0.12ms] parts=1 unit=mm
+- finial: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=67200.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(4) top(1)
+diff: +finial (vol=67200.000)
+
+stderr:
+
+4bf4960700f144b6855a9af4327fc8b43ba634cbd0611713fa49a3c4c3dbbf2e main-equal8-repeat.glb
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-20,-20),(20,-20),(20,20),(-20,20)])],segs=128) | mat("paint0",color=(0.71, 0.25, 0.15))
+main eval --strict --scene --out main-equal128.glb main-equal128.sculta exit 0
+stdout:
+OK [0.13ms] parts=1 unit=mm
+- finial: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=67200.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(4) top(1)
+diff: +finial (vol=67200.000)
+
+stderr:
+
+4bf4960700f144b6855a9af4327fc8b43ba634cbd0611713fa49a3c4c3dbbf2e main-equal128.glb
+main eval --strict --scene --out main-equal128-repeat.glb main-equal128.sculta exit 0
+stdout:
+OK [0.09ms] parts=1 unit=mm
+- finial: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=67200.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(4) top(1)
+diff: +finial (vol=67200.000)
+
+stderr:
+
+4bf4960700f144b6855a9af4327fc8b43ba634cbd0611713fa49a3c4c3dbbf2e main-equal128-repeat.glb
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-20,-20),(20,-20),(20,20),(-20,20)])],exact=true) | mat("paint0",color=(0.71, 0.25, 0.15))
+main eval --strict --scene --out main-equalExact.glb main-equalExact.sculta exit 0
+stdout:
+OK [0.09ms] parts=1 unit=mm
+- finial: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=67200.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(4) top(1)
+diff: +finial (vol=67200.000)
+
+stderr:
+
+4bf4960700f144b6855a9af4327fc8b43ba634cbd0611713fa49a3c4c3dbbf2e main-equalExact.glb
+main eval --strict --scene --out main-equalExact-repeat.glb main-equalExact.sculta exit 0
+stdout:
+OK [0.10ms] parts=1 unit=mm
+- finial: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=67200.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(4) top(1)
+diff: +finial (vol=67200.000)
+
+stderr:
+
+4bf4960700f144b6855a9af4327fc8b43ba634cbd0611713fa49a3c4c3dbbf2e main-equalExact-repeat.glb
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=0,exact=false) | mat("paint0",color=(0.71, 0.25, 0.15))
+fixed eval --strict --scene --out fixed-0.glb finial.sculta exit 0
+stdout:
+OK [0.60ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=0 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f fixed-0.glb
+fixed eval --strict --scene --out fixed-0-repeat.glb finial.sculta exit 0
+stdout:
+OK [0.15ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=0 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f fixed-0-repeat.glb
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=1,exact=false) | mat("paint0",color=(0.71, 0.25, 0.15))
+fixed eval --strict --scene --out fixed-1.glb fixed-1.sculta exit 0
+stdout:
+OK [0.20ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=1 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f fixed-1.glb
+fixed eval --strict --scene --out fixed-1-repeat.glb fixed-1.sculta exit 0
+stdout:
+OK [0.16ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=1 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f fixed-1-repeat.glb
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=2,exact=false) | mat("paint0",color=(0.71, 0.25, 0.15))
+fixed eval --strict --scene --out fixed-2.glb fixed-2.sculta exit 0
+stdout:
+OK [0.15ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=2 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f fixed-2.glb
+fixed eval --strict --scene --out fixed-2-repeat.glb fixed-2.sculta exit 0
+stdout:
+OK [0.14ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=2 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f fixed-2-repeat.glb
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=3,exact=false) | mat("paint0",color=(0.71, 0.25, 0.15))
+fixed eval --strict --scene --out fixed-3.glb fixed-3.sculta exit 0
+stdout:
+OK [0.15ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=3 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f fixed-3.glb
+fixed eval --strict --scene --out fixed-3-repeat.glb fixed-3.sculta exit 0
+stdout:
+OK [0.12ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=3 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f fixed-3-repeat.glb
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=4,exact=false) | mat("paint0",color=(0.71, 0.25, 0.15))
+fixed eval --strict --scene --out fixed-4.glb fixed-4.sculta exit 0
+stdout:
+OK [0.12ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=4 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f fixed-4.glb
+fixed eval --strict --scene --out fixed-4-repeat.glb fixed-4.sculta exit 0
+stdout:
+OK [0.13ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=4 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f fixed-4-repeat.glb
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=5,exact=false) | mat("paint0",color=(0.71, 0.25, 0.15))
+fixed eval --strict --scene --out fixed-5.glb fixed-5.sculta exit 0
+stdout:
+OK [0.13ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=5 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f fixed-5.glb
+fixed eval --strict --scene --out fixed-5-repeat.glb fixed-5.sculta exit 0
+stdout:
+OK [0.17ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=5 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f fixed-5-repeat.glb
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=6,exact=false) | mat("paint0",color=(0.71, 0.25, 0.15))
+fixed eval --strict --scene --out fixed-6.glb fixed-6.sculta exit 0
+stdout:
+OK [0.16ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=6 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f fixed-6.glb
+fixed eval --strict --scene --out fixed-6-repeat.glb fixed-6.sculta exit 0
+stdout:
+OK [0.13ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=6 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f fixed-6-repeat.glb
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=7,exact=false) | mat("paint0",color=(0.71, 0.25, 0.15))
+fixed eval --strict --scene --out fixed-7.glb fixed-7.sculta exit 0
+stdout:
+OK [0.16ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=7 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f fixed-7.glb
+fixed eval --strict --scene --out fixed-7-repeat.glb fixed-7.sculta exit 0
+stdout:
+OK [0.23ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=7 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f fixed-7-repeat.glb
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=8,exact=false) | mat("paint0",color=(0.71, 0.25, 0.15))
+fixed eval --strict --scene --out fixed-8.glb fixed-8.sculta exit 0
+stdout:
+OK [0.13ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f fixed-8.glb
+fixed eval --strict --scene --out fixed-8-repeat.glb fixed-8.sculta exit 0
+stdout:
+OK [0.13ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f fixed-8-repeat.glb
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=9,exact=false) | mat("paint0",color=(0.71, 0.25, 0.15))
+fixed eval --strict --scene --out fixed-9.glb fixed-9.sculta exit 0
+stdout:
+OK [0.12ms] parts=1 unit=mm
+- finial: V=18 F=11 WT=ok NM=0 B=0 g=0 vol=39405.333 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(9) top(1)
+diff: +finial (vol=39405.333)
+
+stderr:
+
+2fc80bffcc4ee68fcd25a2fa58b2da6ab4c4a04c538449a90d714626ace8d697 fixed-9.glb
+fixed eval --strict --scene --out fixed-9-repeat.glb fixed-9.sculta exit 0
+stdout:
+OK [0.18ms] parts=1 unit=mm
+- finial: V=18 F=11 WT=ok NM=0 B=0 g=0 vol=39405.333 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(9) top(1)
+diff: +finial (vol=39405.333)
+
+stderr:
+
+2fc80bffcc4ee68fcd25a2fa58b2da6ab4c4a04c538449a90d714626ace8d697 fixed-9-repeat.glb
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=127,exact=false) | mat("paint0",color=(0.71, 0.25, 0.15))
+fixed eval --strict --scene --out fixed-127.glb fixed-127.sculta exit 0
+stdout:
+OK [1.07ms] parts=1 unit=mm
+- finial: V=254 F=129 WT=ok NM=0 B=0 g=0 vol=41150.921 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(127) top(1)
+diff: +finial (vol=41150.921)
+
+stderr:
+
+c1ec0a3f3c411f8be239d36079875b1a8c3edeef617c1a438811b5848799238f fixed-127.glb
+fixed eval --strict --scene --out fixed-127-repeat.glb fixed-127.sculta exit 0
+stdout:
+OK [1.17ms] parts=1 unit=mm
+- finial: V=254 F=129 WT=ok NM=0 B=0 g=0 vol=41150.921 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(127) top(1)
+diff: +finial (vol=41150.921)
+
+stderr:
+
+c1ec0a3f3c411f8be239d36079875b1a8c3edeef617c1a438811b5848799238f fixed-127-repeat.glb
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=128,exact=false) | mat("paint0",color=(0.71, 0.25, 0.15))
+fixed eval --strict --scene --out fixed-128.glb fixed-128.sculta exit 0
+stdout:
+OK [1.12ms] parts=1 unit=mm
+- finial: V=256 F=130 WT=ok NM=0 B=0 g=0 vol=41149.500 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(128) top(1)
+diff: +finial (vol=41149.500)
+
+stderr:
+
+ca722dd0e4fa43caca1ea9ebc47fcbf1b0f62cebb56db9c8fedccf2dc8a78d21 fixed-128.glb
+fixed eval --strict --scene --out fixed-128-repeat.glb fixed-128.sculta exit 0
+stdout:
+OK [0.95ms] parts=1 unit=mm
+- finial: V=256 F=130 WT=ok NM=0 B=0 g=0 vol=41149.500 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(128) top(1)
+diff: +finial (vol=41149.500)
+
+stderr:
+
+ca722dd0e4fa43caca1ea9ebc47fcbf1b0f62cebb56db9c8fedccf2dc8a78d21 fixed-128-repeat.glb
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=129,exact=false) | mat("paint0",color=(0.71, 0.25, 0.15))
+fixed eval --strict --scene --out fixed-129.glb fixed-129.sculta exit 0
+stdout:
+OK [1.05ms] parts=1 unit=mm
+- finial: V=256 F=130 WT=ok NM=0 B=0 g=0 vol=41149.500 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(128) top(1)
+diff: +finial (vol=41149.500)
+WARN: loft: segs=129 clamped to 128 (supported range 8..=128)
+
+stderr:
+
+ca722dd0e4fa43caca1ea9ebc47fcbf1b0f62cebb56db9c8fedccf2dc8a78d21 fixed-129.glb
+fixed eval --strict --scene --out fixed-129-repeat.glb fixed-129.sculta exit 0
+stdout:
+OK [0.96ms] parts=1 unit=mm
+- finial: V=256 F=130 WT=ok NM=0 B=0 g=0 vol=41149.500 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(128) top(1)
+diff: +finial (vol=41149.500)
+WARN: loft: segs=129 clamped to 128 (supported range 8..=128)
+
+stderr:
+
+ca722dd0e4fa43caca1ea9ebc47fcbf1b0f62cebb56db9c8fedccf2dc8a78d21 fixed-129-repeat.glb
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],0) | mat("paint0",color=(0.71, 0.25, 0.15))
+fixed eval --strict --scene --out fixed-pos.glb fixed-pos.sculta exit 0
+stdout:
+OK [0.12ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=0 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f fixed-pos.glb
+fixed eval --strict --scene --out fixed-pos-repeat.glb fixed-pos.sculta exit 0
+stdout:
+OK [0.17ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=0 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f fixed-pos-repeat.glb
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segments=0) | mat("paint0",color=(0.71, 0.25, 0.15))
+fixed eval --strict --scene --out fixed-alias.glb fixed-alias.sculta exit 0
+stdout:
+OK [0.17ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=0 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f fixed-alias.glb
+fixed eval --strict --scene --out fixed-alias-repeat.glb fixed-alias.sculta exit 0
+stdout:
+OK [0.15ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=0 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f fixed-alias-repeat.glb
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=0) | mat("paint0",color=(0.71, 0.25, 0.15))
+fixed eval --strict --scene --out fixed-implicit.glb fixed-implicit.sculta exit 0
+stdout:
+OK [0.12ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=0 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f fixed-implicit.glb
+fixed eval --strict --scene --out fixed-implicit-repeat.glb fixed-implicit.sculta exit 0
+stdout:
+OK [0.12ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=0 clamped to 8 (supported range 8..=128)
+
+stderr:
+
+3e31f4dee3423d04fcac0156d9332553c25b0645e577b821caf1b1ffb0a1300f fixed-implicit-repeat.glb
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],exact=true) | mat("paint0",color=(0.71, 0.25, 0.15))
+fixed eval --strict --scene --out fixed-exact.glb fixed-exact.sculta exit 1
+stdout:
+
+stderr:
+ERR: line 2: loft(): loft exact=true requires all cross-section profiles to have the same vertex count
+
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=0,exact=true) | mat("paint0",color=(0.71, 0.25, 0.15))
+fixed eval --strict --scene --out fixed-exact0.glb fixed-exact0.sculta exit 1
+stdout:
+
+stderr:
+ERR: line 2: loft(): loft exact=true requires all cross-section profiles to have the same vertex count
+
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=8,exact=true) | mat("paint0",color=(0.71, 0.25, 0.15))
+fixed eval --strict --scene --out fixed-exact8.glb fixed-exact8.sculta exit 1
+stdout:
+
+stderr:
+ERR: line 2: loft(): loft exact=true requires all cross-section profiles to have the same vertex count
+
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=-1) | mat("paint0",color=(0.71, 0.25, 0.15))
+fixed eval --strict --scene --out fixed-negative.glb fixed-negative.sculta exit 1
+stdout:
+
+stderr:
+ERR: line 2: loft(): count arguments (segs, levels, n, degree) must be whole numbers >= 0 (got -1)
+
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-9,-9),(0,-13),(9,-9),(13,0),(9,9),(0,13),(-9,9),(-13,0)])],segs=1.5) | mat("paint0",color=(0.71, 0.25, 0.15))
+fixed eval --strict --scene --out fixed-fraction.glb fixed-fraction.sculta exit 1
+stdout:
+
+stderr:
+ERR: line 2: loft(): count arguments (segs, levels, n, degree) must be whole numbers >= 0 (got 1.5)
+
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-20,-20),(20,-20),(20,20),(-20,20)])],segs=0) | mat("paint0",color=(0.71, 0.25, 0.15))
+fixed eval --strict --scene --out fixed-equal0.glb fixed-equal0.sculta exit 0
+stdout:
+OK [0.11ms] parts=1 unit=mm
+- finial: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=67200.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(4) top(1)
+diff: +finial (vol=67200.000)
+
+stderr:
+
+4bf4960700f144b6855a9af4327fc8b43ba634cbd0611713fa49a3c4c3dbbf2e fixed-equal0.glb
+fixed eval --strict --scene --out fixed-equal0-repeat.glb fixed-equal0.sculta exit 0
+stdout:
+OK [0.11ms] parts=1 unit=mm
+- finial: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=67200.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(4) top(1)
+diff: +finial (vol=67200.000)
+
+stderr:
+
+4bf4960700f144b6855a9af4327fc8b43ba634cbd0611713fa49a3c4c3dbbf2e fixed-equal0-repeat.glb
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-20,-20),(20,-20),(20,20),(-20,20)])],segs=8) | mat("paint0",color=(0.71, 0.25, 0.15))
+fixed eval --strict --scene --out fixed-equal8.glb fixed-equal8.sculta exit 0
+stdout:
+OK [0.09ms] parts=1 unit=mm
+- finial: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=67200.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(4) top(1)
+diff: +finial (vol=67200.000)
+
+stderr:
+
+4bf4960700f144b6855a9af4327fc8b43ba634cbd0611713fa49a3c4c3dbbf2e fixed-equal8.glb
+fixed eval --strict --scene --out fixed-equal8-repeat.glb fixed-equal8.sculta exit 0
+stdout:
+OK [0.09ms] parts=1 unit=mm
+- finial: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=67200.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(4) top(1)
+diff: +finial (vol=67200.000)
+
+stderr:
+
+4bf4960700f144b6855a9af4327fc8b43ba634cbd0611713fa49a3c4c3dbbf2e fixed-equal8-repeat.glb
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-20,-20),(20,-20),(20,20),(-20,20)])],segs=128) | mat("paint0",color=(0.71, 0.25, 0.15))
+fixed eval --strict --scene --out fixed-equal128.glb fixed-equal128.sculta exit 0
+stdout:
+OK [0.11ms] parts=1 unit=mm
+- finial: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=67200.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(4) top(1)
+diff: +finial (vol=67200.000)
+
+stderr:
+
+4bf4960700f144b6855a9af4327fc8b43ba634cbd0611713fa49a3c4c3dbbf2e fixed-equal128.glb
+fixed eval --strict --scene --out fixed-equal128-repeat.glb fixed-equal128.sculta exit 0
+stdout:
+OK [0.09ms] parts=1 unit=mm
+- finial: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=67200.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(4) top(1)
+diff: +finial (vol=67200.000)
+
+stderr:
+
+4bf4960700f144b6855a9af4327fc8b43ba634cbd0611713fa49a3c4c3dbbf2e fixed-equal128-repeat.glb
+units("mm")
+finial = loft([(0,[(-20,-20),(20,-20),(20,20),(-20,20)]),(42,[(-20,-20),(20,-20),(20,20),(-20,20)])],exact=true) | mat("paint0",color=(0.71, 0.25, 0.15))
+fixed eval --strict --scene --out fixed-equalExact.glb fixed-equalExact.sculta exit 0
+stdout:
+OK [0.10ms] parts=1 unit=mm
+- finial: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=67200.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(4) top(1)
+diff: +finial (vol=67200.000)
+
+stderr:
+
+4bf4960700f144b6855a9af4327fc8b43ba634cbd0611713fa49a3c4c3dbbf2e fixed-equalExact.glb
+fixed eval --strict --scene --out fixed-equalExact-repeat.glb fixed-equalExact.sculta exit 0
+stdout:
+OK [0.11ms] parts=1 unit=mm
+- finial: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=67200.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(4) top(1)
+diff: +finial (vol=67200.000)
+
+stderr:
+
+4bf4960700f144b6855a9af4327fc8b43ba634cbd0611713fa49a3c4c3dbbf2e fixed-equalExact-repeat.glb
+25 cases per CLI, 36 successful exports repeated and checked
+  0.17s user 0.29s system 56% cpu 0.813 total
+exit=0

@@ -1,0 +1,43 @@
+diff --git a/crates/sculta-lang/src/pipeline.rs b/crates/sculta-lang/src/pipeline.rs
+index 7777a30..3e7f420 100644
+--- a/crates/sculta-lang/src/pipeline.rs
++++ b/crates/sculta-lang/src/pipeline.rs
+@@ -2872,7 +2872,8 @@ impl<'a> Parser<'a> {
+                     if !all_same_k {
+                         warn_if_clamped(self.scene, "loft", "segs", s, 8, 128);
+                     }
+-                    s
++                    // Zero is reserved for explicit exact mode in the kernel.
++                    s.clamp(8, 128)
+                 };
+                 let thickness = get_num_any(2, &["thickness", "t", "wall"], Some(0.0))?;
+                 let align = kw
+diff --git a/crates/sculta-lang/tests/validation.rs b/crates/sculta-lang/tests/validation.rs
+index c373b26..b8b3987 100644
+--- a/crates/sculta-lang/tests/validation.rs
++++ b/crates/sculta-lang/tests/validation.rs
+@@ -493,6 +493,24 @@ fn valid_primitive_axes_orient_the_part() {
+     }
+ }
+ 
++#[test]
++fn pipe_clamps_zero_loft_segments_without_enabling_exact_mode() {
++    let rings = "[(0,[(0,0),(4,0),(4,4),(0,4)]),(5,[(0,0),(4,0),(2,4)])]";
++    let mut scene = Scene::new();
++    scene.strict_manifold = true;
++    let obs = eval_script(
++        &mut scene,
++        Dialect::Pipe,
++        &format!("p = loft({rings}, segs=0)"),
++    )
++    .expect("mixed rings should resample at the minimum count");
++    assert!(obs.warnings.iter().any(|w| w.contains("segs=0 clamped to 8")));
++    assert_eq!(scene.get_part("p").expect("loft").verts.len(), 16);
++
++    let err = pipe_err(&format!("p = loft({rings}, exact=true)"));
++    assert!(err.contains("same vertex count"), "{err}");
++}
++
+ #[test]
+ fn pipe_rejects_duplicate_loft_elevations() {
+     let e = pipe_err(

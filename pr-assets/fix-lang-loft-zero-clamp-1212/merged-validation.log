@@ -1,0 +1,43 @@
++step:3> cargo test --locked --release -p sculta-lang --test validation
+   Compiling sculta-core v0.4.6 (merge/crates/sculta-core)
+   Compiling sculta-lang v0.4.6 (merge/crates/sculta-lang)
+    Finished `release` profile [optimized] target(s) in 34.48s
+     Running tests/validation.rs (merge/target/release/build/sculta-lang/126efe3356d0e0e7/out/validation-126efe3356d0e0e7)
+
+running 31 tests
+test pipe_deform_rejects_an_axis_that_is_not_a_letter ... ok
+test box_errors_state_the_exclusive_dimension_minimum ... ok
+test pipe_count_arguments_must_be_whole_and_non_negative ... ok
+test pipe_open_imported_surface_points_to_solidify ... ok
+test pipe_clamps_zero_loft_segments_without_enabling_exact_mode ... ok
+test finite_numbers_still_parse_in_every_notation ... ok
+test pipe_radial_rejects_an_axis_that_is_not_a_letter ... ok
+test pipe_rejects_duplicate_keyword_arguments ... ok
+test compact_rejects_non_finite_numbers_and_shorthand_operands ... ok
+test pipe_mirror_and_align_reject_an_empty_axis ... ok
+test pipe_deform_rejects_an_unknown_axis_letter ... ok
+test compact_rejects_an_axis_other_than_x_y_z ... ok
+test both_dialects_accept_a_single_leading_bom ... ok
+test pipe_rejects_an_axis_other_than_x_y_z ... ok
+test pipe_rejects_a_second_expression_on_the_same_line ... ok
+test pipe_rejects_duplicate_loft_elevations ... ok
+test pipe_rejects_non_finite_numbers_where_they_are_written ... ok
+test pipe_deform_rejects_a_positional_argument_it_would_drop ... ok
+test pipe_rejects_extra_positional_arguments ... ok
+test pipe_unknown_names_get_a_suggestion_and_the_accepted_list ... ok
+test pipe_surfaces_kernel_refusals_by_operation_name ... ok
+test compact_rejects_trailing_tokens_and_bad_enums ... ok
+test valid_mirror_and_align_axes_act_on_that_axis ... ok
+test pipe_vcolor_and_bake_color_export_glb_color0 ... ok
+test valid_primitive_axes_orient_the_part ... ok
+test pipe_spec_kwargs_extrude2d_z0_and_readable_syntax_errors ... ok
+test valid_radial_and_deform_axes_still_orient_the_part ... ok
+test pipe_warns_when_mat_with_only_a_name_does_not_reuse_the_material ... ok
+test pipe_valid_deform_argument_forms_still_shape_the_part ... ok
+test pipe_valid_forms_from_the_spec_evaluate ... ok
+test pipe_deform_refines_only_faces_that_cross_the_axis ... ok
+
+test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+  41.45s user 1.65s system 124% cpu 34.756 total
+exit=0

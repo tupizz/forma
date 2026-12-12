@@ -1,0 +1,40 @@
++step:3> cargo test --locked --release -p sculta-lang --test validation pipe_clamps_zero_loft_segments_without_enabling_exact_mode
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling serde_core v1.0.229
+   Compiling syn v3.0.10
+   Compiling zmij v1.0.23
+   Compiling serde v1.0.229
+   Compiling serde_derive v1.0.229
+   Compiling serde_json v1.0.154
+   Compiling thiserror v2.0.21
+   Compiling thiserror-impl v2.0.21
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.19
+   Compiling smallvec v1.16.6
+   Compiling sculta-core v0.4.6 (fixed/crates/sculta-core)
+   Compiling sculta-lang v0.4.6 (fixed/crates/sculta-lang)
+    Finished `release` profile [optimized] target(s) in 1m 47s
+     Running tests/validation.rs (fixed/target/release/build/sculta-lang/126efe3356d0e0e7/out/validation-126efe3356d0e0e7)
+
+running 1 test
+test pipe_clamps_zero_loft_segments_without_enabling_exact_mode ... FAILED
+
+failures:
+
+---- pipe_clamps_zero_loft_segments_without_enabling_exact_mode stdout ----
+
+thread 'pipe_clamps_zero_loft_segments_without_enabling_exact_mode' (33975284) panicked at crates/sculta-lang/tests/validation.rs:506:6:
+mixed rings should resample at the minimum count: "line 1: loft(): loft exact=true requires all cross-section profiles to have the same vertex count"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    pipe_clamps_zero_loft_segments_without_enabling_exact_mode
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 29 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p sculta-lang --test validation`
+  73.33s user 7.16s system 74% cpu 1:47.81 total
+exit=101

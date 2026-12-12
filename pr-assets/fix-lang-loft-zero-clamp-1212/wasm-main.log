@@ -1,0 +1,4 @@
++step:3> node main/bin/sculta.mjs eval --strict --scene --out wasm-main.glb finial.sculta
+ERR: line 2: loft(): loft exact=true requires all cross-section profiles to have the same vertex count
+  0.17s user 0.06s system 73% cpu 0.314 total
+exit=1

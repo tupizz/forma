@@ -1,0 +1,8 @@
++step:3> node fixed/bin/sculta.mjs eval --strict --scene --out wasm-fixed.glb finial.sculta
+OK [11.43ms] parts=1 unit=mm
+- finial: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=39032.000 bbox=[-20.00,-20.00,0.00]..[20.00,20.00,42.00] size=[40.00,40.00,42.00]
+  tags: bottom(1) loft(8) top(1)
+diff: +finial (vol=39032.000)
+WARN: loft: segs=0 clamped to 8 (supported range 8..=128)
+  0.16s user 0.06s system 74% cpu 0.298 total
+exit=0

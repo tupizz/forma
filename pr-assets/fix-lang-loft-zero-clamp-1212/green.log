@@ -1,0 +1,12 @@
++step:3> cargo test --locked --release -p sculta-lang --test validation pipe_clamps_zero_loft_segments_without_enabling_exact_mode
+   Compiling sculta-lang v0.4.6 (fixed/crates/sculta-lang)
+    Finished `release` profile [optimized] target(s) in 27.00s
+     Running tests/validation.rs (fixed/target/release/build/sculta-lang/126efe3356d0e0e7/out/validation-126efe3356d0e0e7)
+
+running 1 test
+test pipe_clamps_zero_loft_segments_without_enabling_exact_mode ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 29 filtered out; finished in 0.00s
+
+  31.06s user 1.61s system 119% cpu 27.243 total
+exit=0

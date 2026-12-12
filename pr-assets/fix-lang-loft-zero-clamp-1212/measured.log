@@ -1,0 +1,21 @@
++step:3> /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -t 2 --python-exit-code 1 --python render.py
+{'size_m': [0.03999999910593033, 0.03999999910593033, 0.041999999433755875], 'raw_vertices': 16, 'positions': 16, 'edges': 24, 'faces': 10, 'components': 1, 'chi': 2, 'max_target_error_m': 0.0, 'volume_mm3': 41271.99795321626, 'boundary': 0, 'bad_edges': 0, 'bad_vertices': 0, 'winding': 0, 'degenerate': 0, 'render_volume_mm3': 41271.99751261893, 'side_triangles': [[0, 1, 9], [0, 7, 8], [0, 8, 9], [1, 2, 10], [1, 9, 10], [2, 3, 11], [2, 10, 11], [3, 4, 12], [3, 11, 12], [4, 5, 13], [4, 12, 13], [5, 6, 14], [5, 13, 14], [6, 7, 15], [6, 14, 15], [7, 8, 15]]}
+00:03.135  render           | Saved: 'target.png'
+00:05.749  render           | Saved: 'target-plan.png'
+13:15:05 | INFO: Data are loaded, start creating Blender stuff
+13:15:05 | INFO: Blender create Mesh node finial
+13:15:05 | INFO: glTF import finished in 0.00s
+{'size_m': [0.03999999910593033, 0.03999999910593033, 0.041999999433755875], 'raw_vertices': 40, 'positions': 16, 'edges': 42, 'faces': 28, 'components': 1, 'chi': 2, 'max_target_error_m': 0.0, 'volume_mm3': 39031.99766631924, 'boundary': 0, 'bad_edges': 0, 'bad_vertices': 0, 'winding': 0, 'degenerate': 0, 'render_volume_mm3': 39031.997099906825, 'side_triangles': [[0, 1, 8], [0, 7, 8], [1, 2, 10], [1, 8, 9], [1, 9, 10], [2, 3, 10], [3, 4, 12], [3, 10, 11], [3, 11, 12], [4, 5, 12], [5, 6, 14], [5, 12, 13], [5, 13, 14], [6, 7, 14], [7, 8, 15], [7, 14, 15]]}
+00:08.409  render           | Saved: 'fixed-0.png'
+00:11.675  render           | Saved: 'fixed-0-plan.png'
+13:15:11 | INFO: Data are loaded, start creating Blender stuff
+13:15:11 | INFO: Blender create Mesh node finial
+13:15:11 | INFO: glTF import finished in 0.00s
+{'size_m': [0.03999999910593033, 0.03999999910593033, 0.041999999433755875], 'raw_vertices': 40, 'positions': 16, 'edges': 42, 'faces': 28, 'components': 1, 'chi': 2, 'max_target_error_m': 0.0, 'volume_mm3': 39031.99766631924, 'boundary': 0, 'bad_edges': 0, 'bad_vertices': 0, 'winding': 0, 'degenerate': 0, 'render_volume_mm3': 39031.997099906825, 'side_triangles': [[0, 1, 8], [0, 7, 8], [1, 2, 10], [1, 8, 9], [1, 9, 10], [2, 3, 10], [3, 4, 12], [3, 10, 11], [3, 11, 12], [4, 5, 12], [5, 6, 14], [5, 12, 13], [5, 13, 14], [6, 7, 14], [7, 8, 15], [7, 14, 15]]}
+00:14.772  render           | Saved: 'main-8.png'
+00:17.911  render           | Saved: 'main-8-plan.png'
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 01:35:57)
+
+Blender quit
+  28.10s user 0.84s system 155% cpu 18.580 total
+exit=0
