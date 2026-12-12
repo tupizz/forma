@@ -1,0 +1,357 @@
+Local macOS arm64 • Rust 1.100.1 • 2 jobs
+2e93b4429b7528057ef5319ae871569ea9100738 -> c8203708be1231fc14dd305d8bd7ee2ce4455d41
+Selected command and output lines. Paths shortened. Red run uses only the new integration test on upstream.
+
+[red-final]
+$ cargo test --locked --release -p sculta-lang --test group_pivot
+    Finished `release` profile [optimized] target(s) in 27.55s
+     Running tests/group_pivot.rs (target/release/build/sculta-lang/473f45596b5fe1ce/out/group_pivot-473f45596b5fe1ce)
+test nested_pivots_include_later_descendants_and_keep_part_origins ... FAILED
+test group_center_preserves_shared_mesh_placements ... FAILED
+test transformed_instances_rotate_about_the_group_in_both_profiles ... FAILED
+test origin_is_compatible_and_invalid_edits_roll_back ... FAILED
+valid group script: "line 3: | group(): unknown keyword argument 'pivot' (valid: path, name) (usage: group(\"parent/child\") or group(\"parent/child\", [\"a\", \"b\"]))"
+valid group script: "line 2: | group(): unknown keyword argument 'pivot' (valid: path, name) (usage: group(\"parent/child\") or group(\"parent/child\", [\"a\", \"b\"]))"
+valid group script: "line 4: group(): unknown keyword argument 'pivot' (valid: path, name, parts, children) (usage: group(\"parent/child\") or group(\"parent/child\", [\"a\", \"b\"]))"
+called `Result::unwrap()` on an `Err` value: "line 1: group(): unknown keyword argument 'pivot' (valid: path, name, parts, children) (usage: group(\"parent/child\") or group(\"parent/child\", [\"a\", \"b\"]))"
+test result: FAILED. 0 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+EXIT=101
+
+[green]
+$ cargo test --locked --release -p sculta-lang --test group_pivot
+    Finished `release` profile [optimized] target(s) in 15.32s
+     Running tests/group_pivot.rs (target/release/build/sculta-lang/473f45596b5fe1ce/out/group_pivot-473f45596b5fe1ce)
+test group_center_preserves_shared_mesh_placements ... ok
+test nested_pivots_include_later_descendants_and_keep_part_origins ... ok
+test origin_is_compatible_and_invalid_edits_roll_back ... ok
+test transformed_instances_rotate_about_the_group_in_both_profiles ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+EXIT=0
+
+[rejects]
+$ base/target/release/sculta eval --strict --scene --out bad.glb base.sculta
+ERR: line 1: | group(): unknown keyword argument 'pivot' (valid: path, name) (usage: group("parent/child") or group("parent/child", ["a", "b"]))
+EXIT=1
+
+[base-build]
+$ cargo build --locked --release -p sculta-cli -p sculta-mcp
+    Finished `release` profile [optimized] target(s) in 1m 42s
+EXIT=0
+
+[head-build]
+$ cargo build --locked --release -p sculta-cli -p sculta-mcp
+    Finished `release` profile [optimized] target(s) in 37.37s
+EXIT=0
+
+[base-node22]
+$ bash -c 'node -v && npm run build:wasm && cmp wasm/sculta.wasm ../base.wasm && wc -c target/release/sculta target/release/sculta-mcp wasm/sculta.wasm'
+v22.14.0
+    Finished `wasm-release` profile [optimized] target(s) in 0.08s
+ 3148320 target/release/sculta
+ 3147696 target/release/sculta-mcp
+ 1641225 wasm/sculta.wasm
+EXIT=0
+
+[wasm-npm]
+$ bash -c 'npm run build:wasm && npm test'
+    Finished `wasm-release` profile [optimized] target(s) in 18.89s
+PASS: WASM Boolean policy, rollback and byte exports
+PASS 1/5: JS/WASM ESM API (GLB/STEP/3MF/STL/OBJ/PNG/SVG + stateful tx)
+PASS 2/5: Edge / Cloudflare Workers / Browser API (WebAssembly.Module, Response, trap recovery, zero node:*)
+PASS 3/5: CLI bin/sculta.mjs (eval --strict, --unit mm, --scene, --view, exit codes, .glb/.png/.svg)
+PASS 4/5: SKILL.md (5/5 recipes verified on WASM CLI)
+PASS 5/5: MCP stdio server bin/sculta-mcp.mjs (fused eval+out, auto-lint, DAG provenance, inline hints, batch paths[], view, inspect(part+features), delta-first, staleness, --log, native parity, #144/#168/#171)
+PASS 6/6: MCP --root confinement (writes, symlinks, dangling symlinks, '..' after a symlink, .blend, load())
+EXIT=0
+
+[base-opt]
+$ wasm-opt -Oz --enable-simd --enable-bulk-memory --enable-sign-ext --enable-mutable-globals --enable-nontrapping-float-to-int target/wasm32-unknown-unknown/wasm-release/sculta_wasm.wasm -o base.wasm
+EXIT=0
+
+[base-match]
+$ cmp wasm/sculta.wasm base.wasm
+EXIT=0
+
+[head-opt]
+$ wasm-opt -Oz --enable-simd --enable-bulk-memory --enable-sign-ext --enable-mutable-globals --enable-nontrapping-float-to-int target/wasm32-unknown-unknown/wasm-release/sculta_wasm.wasm -o head.wasm
+EXIT=0
+
+[head-match]
+$ cmp wasm/sculta.wasm head.wasm
+EXIT=0
+
+[base-size]
+$ wc -c target/release/sculta target/release/sculta-mcp wasm/sculta.wasm
+ 3148320 target/release/sculta
+ 3147696 target/release/sculta-mcp
+ 1641225 wasm/sculta.wasm
+EXIT=0
+
+[head-size]
+$ wc -c target/release/sculta target/release/sculta-mcp wasm/sculta.wasm
+ 3182144 target/release/sculta
+ 3181520 target/release/sculta-mcp
+ 1662186 wasm/sculta.wasm
+EXIT=0
+
+[base-tools]
+$ uv run --python 3.12 --with tiktoken python mcp_tools.py base/target/release/sculta-mcp base
+tools array, compact json.dumps (repo method): o200k_tokens=1069 bytes=3290 chars=3290 chars/4=822
+raw tools/list response line as sent by server: o200k_tokens=1085 bytes=3334 chars=3334 chars/4=834
+EXIT=0
+
+[head-tools]
+$ uv run --python 3.12 --with tiktoken python mcp_tools.py target/release/sculta-mcp head
+tools array, compact json.dumps (repo method): o200k_tokens=1069 bytes=3290 chars=3290 chars/4=822
+raw tools/list response line as sent by server: o200k_tokens=1085 bytes=3334 chars=3334 chars/4=834
+EXIT=0
+
+[paths]
+$ python3 scripts/check_local_paths.py
+OK: no hardcoded local paths found across 393 tracked files.
+EXIT=0
+
+[clippy]
+$ cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.16s
+EXIT=0
+
+[cli]
+$ cargo build --locked --release -p sculta-cli
+    Finished `release` profile [optimized] target(s) in 0.05s
+EXIT=0
+
+[step]
+$ uv run --python 3.12 --with cadquery-ocp python bench/verify_occt_step.py --suite
+=== flange_4_bore.step === PASS (OCCT BRepCheck=VALID)
+=== pipe_hollow.step === PASS (OCCT BRepCheck=VALID)
+=== beveled_enclosure.step === PASS (OCCT BRepCheck=VALID)
+=== cone_pointed.step === PASS (OCCT BRepCheck=VALID)
+=== frustum_bored.step === PASS (OCCT BRepCheck=VALID)
+=== sphere_solid.step === PASS (OCCT BRepCheck=VALID)
+=== torus_solid.step === PASS (OCCT BRepCheck=VALID)
+=== cross_pipe_tee.step === PASS (OCCT BRepCheck=VALID)
+=== equal_radius_tee.step === PASS (OCCT BRepCheck=VALID)
+=== oblique_miter.step === PASS (OCCT BRepCheck=VALID)
+=== chamfered_cyl.step === PASS (OCCT BRepCheck=VALID)
+=== hex_nut.step === PASS (OCCT BRepCheck=VALID)
+=== mixed_subsurf_bore.step === PASS (OCCT BRepCheck=VALID)
+=== tube_elbow.step === PASS (OCCT BRepCheck=VALID)
+=== arc_tube_handle.step === PASS (OCCT BRepCheck=VALID)
+=== bevel_all_block.step === PASS (OCCT BRepCheck=VALID)
+=== coaxial_dome_pipe.step === PASS (OCCT BRepCheck=VALID)
+=== imperial_flange.step === PASS (OCCT BRepCheck=VALID)
+=== OpenCASCADE XCAF Colored Multi-Part Assembly Verification ===
+=== Downstream OpenCASCADE Live B-Rep Edit Verification ===
+SUMMARY: ALL PASSED
+EXIT=0
+
+[replay]
+$ bash -x replay.sh
+kit24.glb { numErrors: 0, numWarnings: 0, numInfos: 28, numHints: 0 }
+out/corridor-bay.glb { numErrors: 0, numWarnings: 0, numInfos: 23, numHints: 0 }
+out/corridor-default.glb { numErrors: 0, numWarnings: 0, numInfos: 23, numHints: 0 }
+out/corridor-main.glb { numErrors: 0, numWarnings: 0, numInfos: 23, numHints: 0 }
+out/hinge.glb { numErrors: 0, numWarnings: 0, numInfos: 0, numHints: 0 }
+out/monitor-base.glb { numErrors: 0, numWarnings: 0, numInfos: 0, numHints: 0 }
+out/monitor-default.glb { numErrors: 0, numWarnings: 0, numInfos: 0, numHints: 0 }
+out/monitor-main.glb { numErrors: 0, numWarnings: 0, numInfos: 0, numHints: 0 }
+PASS monitor, corridor, hinge 1e-05
+EXIT=0
+
+[axes]
+$ blender -b --factory-startup -t 2 --python-exit-code 1 -P axes.py
+  "distance_m": 0.1589427280217302
+EXIT=0
+
+[gpu-first]
+$ bash -x gpu.sh
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 17.78s
+named 129 world translations matched, meshes 1 GPU batches []
+gpu 129 world translations matched, meshes 1 GPU batches [('bank', 32), ('bank', 32), ('B', 32), ('B', 32)]
+separate 129 world translations matched, meshes 3 GPU batches [('bank', 32), ('bank', 32), ('B', 32), ('B', 32)]
+named.glb { numErrors: 0, numWarnings: 0, numInfos: 0, numHints: 0 }
+gpu.glb { numErrors: 0, numWarnings: 0, numInfos: 13, numHints: 0 }
+separate.glb { numErrors: 0, numWarnings: 0, numInfos: 13, numHints: 0 }
+EXIT=0
+
+[parity-final]
+$ node parity.mjs
+base node JSON identical, byte equality true
+monitor node JSON identical, byte equality true
+hinge node JSON identical, byte equality true
+corridor node JSON identical, byte equality true
+bay node JSON identical, byte equality true
+PASS dynamic bounds, override, clear and transaction restore
+EXIT=0
+
+[tests]
+$ cargo test --locked --release -p sculta-core -p sculta-lang -p sculta-cli -p sculta-mcp -p sculta-server -p sculta-print -p sculta-cad -- --skip test_10000_fuzzed_modeling_operations_zero_crashes_zero_nans
+    Finished `release` profile [optimized] target(s) in 11m 44s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/cad_pipeline.rs (target/release/build/sculta-cad/f62b46ada3e59cd2/out/cad_pipeline-f62b46ada3e59cd2)
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/cli_boolean_approximate.rs (target/release/build/sculta-cli/dd4d760804816ebe/out/cli_boolean_approximate-dd4d760804816ebe)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/cli_exit_codes.rs (target/release/build/sculta-cli/290533da06b6872f/out/cli_exit_codes-290533da06b6872f)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+     Running tests/cli_export_flags.rs (target/release/build/sculta-cli/e7d4e78d4842bb6a/out/cli_export_flags-e7d4e78d4842bb6a)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/cli_fs_guard.rs (target/release/build/sculta-cli/ed01f11f63ee212f/out/cli_fs_guard-ed01f11f63ee212f)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/inspect_glb_parts.rs (target/release/build/sculta-cli/f401ed1fb3a87ab3/out/inspect_glb_parts-f401ed1fb3a87ab3)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running tests/inspect_units.rs (target/release/build/sculta-cli/dbbfacab99ef191d/out/inspect_units-dbbfacab99ef191d)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+     Running tests/scene_materials_cli.rs (target/release/build/sculta-cli/3da934a911c1c0d2/out/scene_materials_cli-3da934a911c1c0d2)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 54 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+     Running tests/adversarial_soundness.rs (target/release/build/sculta-core/7da382fe2f02a00b/out/adversarial_soundness-7da382fe2f02a00b)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+     Running tests/boolean_nudge_branches.rs (target/release/build/sculta-core/a9f2d8e01ff661ab/out/boolean_nudge_branches-a9f2d8e01ff661ab)
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+     Running tests/boolean_nudge_policy.rs (target/release/build/sculta-core/1b038234a6b75ec2/out/boolean_nudge_policy-1b038234a6b75ec2)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/boolean_seams.rs (target/release/build/sculta-core/a67e8c8d66d7e109/out/boolean_seams-a67e8c8d66d7e109)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+     Running tests/box_boolean_fuzz.rs (target/release/build/sculta-core/cf00e9134e8f4957/out/box_boolean_fuzz-cf00e9134e8f4957)
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+     Running tests/clearance_fit.rs (target/release/build/sculta-core/66518ff9485bee5e/out/clearance_fit-66518ff9485bee5e)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/csg_localized.rs (target/release/build/sculta-core/c3eef5baa2a7d115/out/csg_localized-c3eef5baa2a7d115)
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+     Running tests/decimate_intersections.rs (target/release/build/sculta-core/71a4bd862b8a6b5f/out/decimate_intersections-71a4bd862b8a6b5f)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+     Running tests/feature_extraction.rs (target/release/build/sculta-core/840eeee4a1389d27/out/feature_extraction-840eeee4a1389d27)
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/fuzz_features.rs (target/release/build/sculta-core/567c31505532b94e/out/fuzz_features-567c31505532b94e)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+     Running tests/fuzz_invariants.rs (target/release/build/sculta-core/f4caf6c20623300c/out/fuzz_invariants-f4caf6c20623300c)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 2.08s
+     Running tests/issue_regressions.rs (target/release/build/sculta-core/87b30469736d5f68/out/issue_regressions-87b30469736d5f68)
+test result: ok. 41 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+     Running tests/kernel_tests.rs (target/release/build/sculta-core/221a056c775a68c0/out/kernel_tests-221a056c775a68c0)
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s
+     Running tests/mcp_ergonomics.rs (target/release/build/sculta-core/129c41313c29b7b5/out/mcp_ergonomics-129c41313c29b7b5)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/near_contact.rs (target/release/build/sculta-core/c44fbefac6e0c606/out/near_contact-c44fbefac6e0c606)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/obj_comments.rs (target/release/build/sculta-core/55d29e3c87ec327d/out/obj_comments-55d29e3c87ec327d)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/regression_fixes.rs (target/release/build/sculta-core/d9e805e1443d43ea/out/regression_fixes-d9e805e1443d43ea)
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+     Running tests/step_analytic_brep.rs (target/release/build/sculta-core/af0523dc12ebb446/out/step_analytic_brep-af0523dc12ebb446)
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running tests/stl_facets.rs (target/release/build/sculta-core/fa94e7ce399bf032/out/stl_facets-fa94e7ce399bf032)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/units_export.rs (target/release/build/sculta-core/71a5b52356b13bfb/out/units_export-71a5b52356b13bfb)
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/vertex_colors.rs (target/release/build/sculta-core/05e0912d2c987671/out/vertex_colors-05e0912d2c987671)
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/audit_regressions.rs (target/release/build/sculta-lang/03f8704623e2af38/out/audit_regressions-03f8704623e2af38)
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s
+     Running tests/bare_mesh_expr.rs (target/release/build/sculta-lang/bf22e34420c55c41/out/bare_mesh_expr-bf22e34420c55c41)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/bevel_materials.rs (target/release/build/sculta-lang/0b71b35b92ddeefc/out/bevel_materials-0b71b35b92ddeefc)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/bevel_open_surface.rs (target/release/build/sculta-lang/f8da72fe30f0f7f4/out/bevel_open_surface-f8da72fe30f0f7f4)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+     Running tests/bevel_self_intersection.rs (target/release/build/sculta-lang/d627b858627e1f30/out/bevel_self_intersection-d627b858627e1f30)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/boolean_contacts.rs (target/release/build/sculta-lang/f2917543686392bc/out/boolean_contacts-f2917543686392bc)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/empty_result_warning.rs (target/release/build/sculta-lang/7125e6c8262fef91/out/empty_result_warning-7125e6c8262fef91)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/ergonomics_scent.rs (target/release/build/sculta-lang/cf37e7c124f8bae7/out/ergonomics_scent-cf37e7c124f8bae7)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/eval_history.rs (target/release/build/sculta-lang/ebdc2156a6cf2cbb/out/eval_history-ebdc2156a6cf2cbb)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/export_pivot_smooth.rs (target/release/build/sculta-lang/c9b666a7231cddea/out/export_pivot_smooth-c9b666a7231cddea)
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/expression_maths.rs (target/release/build/sculta-lang/a946808b1560e7f4/out/expression_maths-a946808b1560e7f4)
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/fuzz_expressiveness.rs (target/release/build/sculta-lang/23d6ee92c9d9529e/out/fuzz_expressiveness-23d6ee92c9d9529e)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.31s
+     Running tests/group_pivot.rs (target/release/build/sculta-lang/473f45596b5fe1ce/out/group_pivot-473f45596b5fe1ce)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/lang_expressiveness.rs (target/release/build/sculta-lang/2dcd3380b2cd5d63/out/lang_expressiveness-2dcd3380b2cd5d63)
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running tests/lint_critique.rs (target/release/build/sculta-lang/60155fb6f9488f23/out/lint_critique-60155fb6f9488f23)
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/operation_arguments.rs (target/release/build/sculta-lang/866ab59931459dff/out/operation_arguments-866ab59931459dff)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/phase1_quality_pipeline.rs (target/release/build/sculta-lang/114d32a3789be72e/out/phase1_quality_pipeline-114d32a3789be72e)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/point_tuple_element.rs (target/release/build/sculta-lang/af403a0df9e706c9/out/point_tuple_element-af403a0df9e706c9)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/revolve_ring_profile.rs (target/release/build/sculta-lang/aa04dcf28e317abe/out/revolve_ring_profile-aa04dcf28e317abe)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/shell_inside_out.rs (target/release/build/sculta-lang/30202f71ab9d991d/out/shell_inside_out-30202f71ab9d991d)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/thread_resolution.rs (target/release/build/sculta-lang/c216a836bc6d2060/out/thread_resolution-c216a836bc6d2060)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+     Running tests/tool_nudge_warning.rs (target/release/build/sculta-lang/8f19165a2168b1e5/out/tool_nudge_warning-8f19165a2168b1e5)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/validation.rs (target/release/build/sculta-lang/126efe3356d0e0e7/out/validation-126efe3356d0e0e7)
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+     Running tests/root_args.rs (target/release/build/sculta-mcp/44820105e4cca2a0/out/root_args-44820105e4cca2a0)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+test result: ok. 73 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/cli_and_mcp.rs (target/release/build/sculta-print/01e559ad0297eae5/out/cli_and_mcp-01e559ad0297eae5)
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+     Running tests/library_pipeline.rs (target/release/build/sculta-print/74ca7e41c39d3089/out/library_pipeline-74ca7e41c39d3089)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+EXIT=0
+
+[refresh-smoke]
+$ cargo test --locked -p sculta-lang --test group_pivot --test validation (383f7bf combined tree)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 12.55s
+     Running tests/group_pivot.rs (target/debug/build/sculta-lang/d68e817f00bcb78b/out/group_pivot-d68e817f00bcb78b)
+test group_center_preserves_shared_mesh_placements ... ok
+test nested_pivots_include_later_descendants_and_keep_part_origins ... ok
+test origin_is_compatible_and_invalid_edits_roll_back ... ok
+test transformed_instances_rotate_about_the_group_in_both_profiles ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/validation.rs (target/debug/build/sculta-lang/0e70356914e1fe27/out/validation-0e70356914e1fe27)
+test box_errors_state_the_exclusive_dimension_minimum ... ok
+test pipe_rejects_duplicate_loft_elevations ... ok
+test pipe_rejects_non_finite_numbers_where_they_are_written ... ok
+test pipe_deform_rejects_an_unknown_axis_letter ... ok
+test pipe_count_arguments_must_be_whole_and_non_negative ... ok
+test pipe_rejects_extra_positional_arguments ... ok
+test pipe_deform_rejects_an_axis_that_is_not_a_letter ... ok
+test pipe_mirror_and_align_reject_an_empty_axis ... ok
+test pipe_rejects_duplicate_keyword_arguments ... ok
+test pipe_radial_rejects_an_axis_that_is_not_a_letter ... ok
+test compact_rejects_an_axis_other_than_x_y_z ... ok
+test finite_numbers_still_parse_in_every_notation ... ok
+test pipe_open_imported_surface_points_to_solidify ... ok
+test pipe_deform_rejects_a_positional_argument_it_would_drop ... ok
+test compact_rejects_non_finite_numbers_and_shorthand_operands ... ok
+test both_dialects_accept_a_single_leading_bom ... ok
+test pipe_rejects_an_axis_other_than_x_y_z ... ok
+test pipe_surfaces_kernel_refusals_by_operation_name ... ok
+test pipe_unknown_names_get_a_suggestion_and_the_accepted_list ... ok
+test pipe_rejects_a_second_expression_on_the_same_line ... ok
+test compact_rejects_trailing_tokens_and_bad_enums ... ok
+test valid_mirror_and_align_axes_act_on_that_axis ... ok
+test pipe_vcolor_and_bake_color_export_glb_color0 ... ok
+test pipe_warns_when_mat_with_only_a_name_does_not_reuse_the_material ... ok
+test valid_radial_and_deform_axes_still_orient_the_part ... ok
+test valid_primitive_axes_orient_the_part ... ok
+test pipe_spec_kwargs_extrude2d_z0_and_readable_syntax_errors ... ok
+test pipe_valid_deform_argument_forms_still_shape_the_part ... ok
+test pipe_valid_forms_from_the_spec_evaluate ... ok
+test pipe_deform_refines_only_faces_that_cross_the_axis ... ok
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+EXIT=0

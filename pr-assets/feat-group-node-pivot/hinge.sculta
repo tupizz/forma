@@ -1,0 +1,5 @@
+units("mm")
+leaf = box(900,50,2000,at=(1450,500,1000)) | pivot("base")
+handle = box(50,100,80,at=(1800,425,1000)) | pivot("center")
+group("frame/door", ["leaf","handle"], pivot=(1000,500,0))
+post = box(100,100,2100,at=(950,500,1050)) | group("frame",pivot=(950,500,0))

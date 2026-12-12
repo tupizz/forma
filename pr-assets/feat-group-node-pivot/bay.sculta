@@ -1,0 +1,2 @@
+load_scene("kit24.glb")
+group("Transit/Bay1", ["Panel1"], pivot=(0.0045582205,2.09682441,0))
