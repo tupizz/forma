@@ -1,0 +1,110 @@
+{
+  "corridor-bay": {
+    "bytes": 44040,
+    "sha256": "b8405ca451cea6fd9ab3f29c1ff6b794dabb3659028bac2ee341566927f37cd4",
+    "ms": [
+      12.308,
+      9.855
+    ],
+    "median_ms": 11.0815
+  },
+  "corridor-bay-check": {
+    "bytes": 44040,
+    "sha256": "b8405ca451cea6fd9ab3f29c1ff6b794dabb3659028bac2ee341566927f37cd4",
+    "ms": [
+      10.017,
+      11.592
+    ],
+    "median_ms": 10.8045
+  },
+  "point": {
+    "bytes": 13904,
+    "sha256": "40baa62a709328eacc4f4aa341b1a133ea6da1e7cadb63c8e9abcb22fb99555b",
+    "ms": [
+      9.727,
+      10.243
+    ],
+    "median_ms": 9.985
+  },
+  "point-check": {
+    "bytes": 13904,
+    "sha256": "40baa62a709328eacc4f4aa341b1a133ea6da1e7cadb63c8e9abcb22fb99555b",
+    "ms": [
+      8.811,
+      10.48
+    ],
+    "median_ms": 9.6455
+  },
+  "mixed": {
+    "bytes": 15000,
+    "sha256": "03efb9538eaf9def38da5eedba157010928600cfd7df3759fe27474da99ace66",
+    "ms": [
+      9.162,
+      9.95
+    ],
+    "median_ms": 9.556000000000001
+  },
+  "mixed-second": {
+    "bytes": 15024,
+    "sha256": "413396065c51d7b8119b5039722f860bc04990089bef6a8fc2e704a305e9497a",
+    "ms": [
+      9.369,
+      9.019
+    ],
+    "median_ms": 9.193999999999999
+  },
+  "mixed-mm": {
+    "bytes": 14988,
+    "sha256": "9d63d7abcccea744c2d40d017b4885d5539f681650ea5ef9dcc5c4a28d2dfb52",
+    "ms": [
+      9.263,
+      9.735
+    ],
+    "median_ms": 9.498999999999999
+  },
+  "reset": {
+    "bytes": 15004,
+    "sha256": "f4b1ff55ca9cbad032bb13dae887bac5f8ee0054f09c0e6ac3c1b11ce850f08d",
+    "ms": [
+      8.795,
+      19.75
+    ],
+    "median_ms": 14.2725
+  },
+  "default-again": {
+    "bytes": 13292,
+    "sha256": "a0285fcb121a186ec9b85fd1d7df20a520b6d961cd95442560a1739a465b3eb3",
+    "ms": [
+      10.632,
+      10.248
+    ],
+    "median_ms": 10.44
+  },
+  "empty": {
+    "bytes": 15000,
+    "sha256": "03efb9538eaf9def38da5eedba157010928600cfd7df3759fe27474da99ace66",
+    "ms": [
+      8.861,
+      9.055
+    ],
+    "median_ms": 8.958
+  },
+  "shared": {
+    "bytes": 16988,
+    "sha256": "582c2515f7bdc180da68a28574884da6b9bec339d1ea2f4080d513cdae68f642",
+    "ms": [
+      10.146,
+      15.235
+    ],
+    "median_ms": 12.6905
+  },
+  "world": {
+    "bytes": 14848,
+    "sha256": "047048bfb99cf173e059659cf01e960ca5fa6a29253d3e7c588b0bee450123c6",
+    "ms": [
+      10.438,
+      9.171
+    ],
+    "median_ms": 9.8045
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "upstream": "837361a985f43249777c91a2c88776344735c15d",
+  "head": "a6a89558b6ea2890269debf1de8f95bd78e1cdde",
+  "before_tree": "bf3488dc16ff498f3c0f3e3621f1a818bc40d101",
+  "after_tree": "7692c379fde40054e837ae607277cee018611e6b",
+  "sizes_before": {
+    "cli": 3182176,
+    "mcp": 3181584,
+    "wasm": 1664634,
+    "tokens": 1069
+  },
+  "sizes_after": {
+    "cli": 3215392,
+    "mcp": 3214832,
+    "wasm": 1679428,
+    "tokens": 1069
+  },
+  "validator": {
+    "files": 39,
+    "numErrors": 0,
+    "numWarnings": 0,
+    "numInfos": 929,
+    "numHints": 3
+  },
+  "depends_on_567": "c8203708be1231fc14dd305d8bd7ee2ce4455d41",
+  "release": {
+    "passed": 617,
+    "failed": 0,
+    "ignored": 0,
+    "filtered": 1
+  }
+}

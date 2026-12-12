@@ -1,0 +1,144 @@
+{'jsonrpc': '2.0', 'id': 1, 'method': 'initialize', 'params': {'protocolVersion': '2024-11-05', 'capabilities': {}, 'clientInfo': {'name': 'check', 'version': '1'}}}
+{'id': 1, 'jsonrpc': '2.0', 'result': {'capabilities': {'tools': {}}, 'protocolVersion': '2024-11-05', 'serverInfo': {'name': 'sculta-mcp', 'version': '0.4.6'}}}
+{'jsonrpc': '2.0', 'id': 2, 'method': 'tools/call', 'params': {'name': 'eval', 'arguments': {'code': 'load_scene("shop.glb")\nLeaf = Leaf | move(0,0,0.07)\n', 'strict': True}}}
+{'id': 2, 'jsonrpc': '2.0', 'result': {'content': [{'text': 'OK [2.46ms] parts=25\n- Book00: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00551 bbox=[-1.77,0.05,0.61]..[-1.59,0.14,0.95] size=[0.18,0.09,0.34]\n  tags: imported(12)\n- Book01: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00697 bbox=[-1.54,0.05,0.61]..[-1.36,0.14,1.04] size=[0.
+{'jsonrpc': '2.0', 'id': 3, 'method': 'tools/call', 'params': {'name': 'export', 'arguments': {'scene': True, 'paths': ['tx-initial.glb']}}}
+{'id': 3, 'jsonrpc': '2.0', 'result': {'content': [{'text': "OK exported multi-node scene 'tx-initial.glb' (30032 bytes, parts=25)", 'type': 'text'}], 'isError': False}}
+{'jsonrpc': '2.0', 'id': 4, 'method': 'tools/call', 'params': {'name': 'tx', 'arguments': {'action': 'checkpoint', 'tag': 'placed'}}}
+{'id': 4, 'jsonrpc': '2.0', 'result': {'content': [{'text': "OK checkpoint 'placed' saved (parts=25, rev=r1)", 'type': 'text'}], 'isError': False}}
+{'jsonrpc': '2.0', 'id': 5, 'method': 'tools/call', 'params': {'name': 'eval', 'arguments': {'code': 'Leaf = Leaf | move(1,0,0)\nbroken = load("absent.glb")', 'strict': True}}}
+{'id': 5, 'jsonrpc': '2.0', 'result': {'content': [{'text': 'ERR: line 2: load(): read absent.glb: No such file or directory (os error 2) (usage: load("path.glb|obj|stl", yup=))', 'type': 'text'}], 'isError': True}}
+{'jsonrpc': '2.0', 'id': 6, 'method': 'tools/call', 'params': {'name': 'export', 'arguments': {'scene': True, 'paths': ['tx-failed.glb']}}}
+{'id': 6, 'jsonrpc': '2.0', 'result': {'content': [{'text': "OK exported multi-node scene 'tx-failed.glb' (30032 bytes, parts=25)", 'type': 'text'}], 'isError': False}}
+{'jsonrpc': '2.0', 'id': 7, 'method': 'tools/call', 'params': {'name': 'eval', 'arguments': {'code': 'Leaf = Leaf | move(1,0,0)', 'strict': True}}}
+{'id': 7, 'jsonrpc': '2.0', 'result': {'content': [{'text': 'OK [0.05ms] parts=25\n- Leaf: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.021 bbox=[0.41,-0.11,0.33]..[1.59,-0.09,1.81] size=[1.18,0.01,1.48]\n  tags: imported(12)\nunchanged(24): Book00, Book01, Book02, Book03, Book10, Book11, Book12, Book13, Book20, Book21, Book22, B
+{'jsonrpc': '2.0', 'id': 8, 'method': 'tools/call', 'params': {'name': 'export', 'arguments': {'scene': True, 'paths': ['tx-moved.glb']}}}
+{'id': 8, 'jsonrpc': '2.0', 'result': {'content': [{'text': "OK exported multi-node scene 'tx-moved.glb' (30032 bytes, parts=25)", 'type': 'text'}], 'isError': False}}
+{'jsonrpc': '2.0', 'id': 9, 'method': 'tools/call', 'params': {'name': 'tx', 'arguments': {'action': 'rollback', 'tag': 'placed'}}}
+{'id': 9, 'jsonrpc': '2.0', 'result': {'content': [{'text': "OK rolled back to 'placed'\nOK [0.00ms] parts=25\n- Book00: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00551 bbox=[-1.77,0.05,0.61]..[-1.59,0.14,0.95] size=[0.18,0.09,0.34]\n  tags: imported(12)\n- Book01: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00697 bbox=[-1.54,0.05,0.61]
+{'jsonrpc': '2.0', 'id': 10, 'method': 'tools/call', 'params': {'name': 'export', 'arguments': {'scene': True, 'paths': ['tx-rollback.glb']}}}
+{'id': 10, 'jsonrpc': '2.0', 'result': {'content': [{'text': "OK exported multi-node scene 'tx-rollback.glb' (30032 bytes, parts=25)", 'type': 'text'}], 'isError': False}}
+
+fix shop OK [24.69ms] parts=25
+- Book00: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00551 bbox=[-1
+native bytes equal false
+OK checkpoint 'placed' saved (parts=25, rev=r1)
+OK [0.59ms] parts=25
+- Leaf: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.021 bbo
+OK rolled back to 'placed'
+OK [0.00ms] parts=25
+- Book00: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00551 bbox=[-1.77,0.05,0.61]..[-1.59,0.14,0.95] size=[0.18,0.09,0.34]
+  tags: imported(12)
+- Book01: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00697 bbox=[-1.54,0.05,0.61]..[-1.36,0.14,1.04] size=[0.18,0.09,0.43]
+  tags: imported(12)
+- Book02: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00842 bbox=[-1.31,0.05,0.61]..[-1.13,0.14,1.13] size=[0.18,0.09,0.52]
+  tags: imported(12)
+- Book03: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00988 bbox=[-1.08,0.05,0.61]..[-0.90,0.14,1.22] size=[0.18,0.09,0.61]
+  tags: imported(12)
+- Book10: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00551 bbox=[-0.47,0.05,0.61]..[-0.29,0.14,0.95] size=[0.18,0.09,0.34]
+  tags: imported(12)
+- Book11: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00697 bbox=[-0.24,0.05,0.61]..[-0.06,0.14,1.04] size=[0.18,0.09,0.43]
+  tags: imported(12)
+- Book12: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00842 bbox=[-0.01,0.05,0.61]..[0.17,0.14,1.13] size=[0.18,0.09,0.52]
+  tags: imported(12)
+- Book13: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00988 bbox=[0.22,0.05,0.61]..[0.40,0.14,1.22] size=[0.18,0.09,0.61]
+  tags: imported(12)
+- Book20: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00551 bbox=[0.83,0.05,0.61]..[1.01,0.14,0.95] size=[0.18,0.09,0.34]
+  tags: imported(12)
+- Book21: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00697 bbox=[1.06,0.05,0.61]..[1.24,0.14,1.04] size=[0.18,0.09,0.43]
+  tags: imported(12)
+- Book22: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00842 bbox=[1.29,0.05,0.61]..[1.47,0.14,1.13] size=[0.18,0.09,0.52]
+  tags: imported(12)
+- Book23: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00988 bbox=[1.52,0.05,0.61]..[1.70,0.14,1.22] size=[0.18,0.09,0.61]
+  tags: imported(12)
+- Frame0: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.029 bbox=[-2.00,-0.08,-0.06]..[-1.91,0.08,2.06] size=[0.09,0.15,2.12]
+  tags: imported(12)
+- Frame1: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.029 bbox=[-0.69,-0.08,-0.06]..[-0.60,0.08,2.06] size=[0.09,0.15,2.12]
+  tags: imported(12)
+- Frame2: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.029 bbox=[0.60,-0.08,-0.06]..[0.69,0.08,2.06] size=[0.09,0.15,2.12]
+  tags: imported(12)
+- Frame3: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.029 bbox=[1.91,-0.08,-0.06]..[2.00,0.08,2.06] size=[0.09,0.15,2.12]
+  tags: imported(12)
+- Glass: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.021 bbox=[-1.89,-0.11,0.26]..[-0.71,-0.09,1.74] size=[1.18,0.01,1.48]
+  tags: imported(12)
+- Leaf: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.021 bbox=[-0.59,-0.11,0.33]..[0.59,-0.09,1.81] size=[1.18,0.01,1.48]
+  tags: imported(12)
+- Rail0: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.156 bbox=[-2.05,-0.14,-0.02]..[2.05,0.06,0.17] size=[4.10,0.20,0.19]
+  tags: imported(12)
+- Rail1: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.156 bbox=[-2.05,-0.14,1.82]..[2.05,0.06,2.01] size=[4.10,0.20,0.19]
+  tags: imported(12)
+- Shelf0: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00900 bbox=[-1.90,0.04,0.53]..[-0.70,0.14,0.61] size=[1.20,0.10,0.08]
+  tags: imported(12)
+- Shelf1: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00900 bbox=[-0.60,0.04,0.53]..[0.60,0.14,0.61] size=[1.20,0.10,0.08]
+  tags: imported(12)
+- Shelf2: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00900 bbox=[0.70,0.04,0.53]..[1.90,0.14,0.61] size=[1.20,0.10,0.08]
+  tags: imported(12)
+- Sign: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.021 bbox=[0.71,-0.11,0.26]..[1.89,-0.09,1.74] size=[1.18,0.01,1.48]
+  tags: imported(12)
+- Wall: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.882 bbox=[-2.10,0.17,-0.05]..[2.10,0.27,2.05] size=[4.20,0.10,2.10]
+  tags: imported(12)
+sync: rev=r3 render=none export=r2(stale)
+repeat, failure rollback and explicit rollback match
+fix shared OK [3.13ms] parts=2
+- Second: V=56 F=84 WT=ok NM=0 B=0 g=0 vol=0.140 bbox=[-0.50
+native bytes equal true
+OK checkpoint 'placed' saved (parts=2, rev=r1)
+OK [0.59ms] parts=2
+- Second: V=56 F=84 WT=ok NM=0 B=0 g=0 vol=0.140 b
+OK rolled back to 'placed'
+OK [0.00ms] parts=2
+- Second: V=56 F=84 WT=ok NM=0 B=0 g=0 vol=0.140 bbox=[-0.50,-0.01,0.70]..[7.70,0.01,1.70] size=[8.20,0.02,1.00]
+  tags: imported(84)
+- Tile: V=56 F=84 WT=ok NM=0 B=0 g=0 vol=0.140 bbox=[-0.50,-0.01,-0.50]..[7.70,0.01,0.50] size=[8.20,0.02,1.00]
+  tags: imported(84)
+sync: rev=r3 render=none export=r2(stale)
+repeat, failure rollback and explicit rollback match
+fix reverse OK [1.48ms] parts=2
+- Second: V=56 F=84 WT=ok NM=0 B=0 g=0 vol=0.140 bbox=[-0.50
+native bytes equal true
+OK checkpoint 'placed' saved (parts=2, rev=r1)
+OK [0.56ms] parts=2
+- Second: V=56 F=84 WT=ok NM=0 B=0 g=0 vol=0.140 b
+OK rolled back to 'placed'
+OK [0.00ms] parts=2
+- Second: V=56 F=84 WT=ok NM=0 B=0 g=0 vol=0.140 bbox=[-0.50,-0.01,0.70]..[7.70,0.01,1.70] size=[8.20,0.02,1.00]
+  tags: imported(84)
+- Tile: V=56 F=84 WT=ok NM=0 B=0 g=0 vol=0.140 bbox=[-0.50,-0.01,-0.50]..[7.70,0.01,0.50] size=[8.20,0.02,1.00]
+  tags: imported(84)
+sync: rev=r3 render=none export=r2(stale)
+repeat, failure rollback and explicit rollback match
+fix cartonmove OK [2.14ms] parts=9
+- Bar0: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=1.32e-8 bbox=[0.04,-
+native bytes equal true
+OK checkpoint 'placed' saved (parts=9, rev=r1)
+OK [0.77ms] parts=9
+- Decal: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=1.27e-6 b
+OK rolled back to 'placed'
+OK [0.00ms] parts=9
+- Bar0: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=1.32e-8 bbox=[0.04,-0.01,0.01]..[0.04,-0.01,0.04] size=[0.00,0.00,0.02]
+  tags: imported(12)
+- Bar1: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=1.32e-8 bbox=[0.04,-0.01,0.01]..[0.04,-0.01,0.04] size=[0.00,0.00,0.02]
+  tags: imported(12)
+- Bar2: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=1.32e-8 bbox=[0.04,-0.00,0.01]..[0.04,-0.00,0.04] size=[0.00,0.00,0.02]
+  tags: imported(12)
+- Bar3: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=1.32e-8 bbox=[0.04,0.00,0.01]..[0.04,0.00,0.04] size=[0.00,0.00,0.02]
+  tags: imported(12)
+- Bar4: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=1.32e-8 bbox=[0.04,0.01,0.01]..[0.04,0.01,0.04] size=[0.00,0.00,0.02]
+  tags: imported(12)
+- Decal: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=1.27e-6 bbox=[-0.03,-0.02,0.01]..[0.03,-0.02,0.11] size=[0.07,0.00,0.10]
+  tags: imported(12)
+- Foot: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=1.46e-5 bbox=[-0.04,-0.02,0.00]..[0.04,0.02,0.01] size=[0.07,0.04,0.00]
+  tags: imported(12)
+- Seal: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=1.75e-5 bbox=[-0.04,-0.02,0.11]..[0.04,0.02,0.12] size=[0.07,0.04,0.01]
+  tags: imported(12)
+- Tea: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=3.36e-4 bbox=[-0.04,-0.02,-0.00]..[0.04,0.02,0.12] size=[0.07,0.04,0.12]
+  tags: imported(12)
+sync: rev=r3 render=none export=r2(stale)
+repeat, failure rollback and explicit rollback match
+
+wasm-cartonmove-fix.glb 15232 15232 0
+wasm-reverse-fix.glb 13492 13492 0
+wasm-shared-fix.glb 13492 13492 0
+wasm-shop-fix.glb 15972 15972 0
+/materials/0/pbrMetallicRoughness/baseColorFactor/0 0.1199999824166298 0.12000000476837158
+/materials/0/pbrMetallicRoughness/baseColorFactor/2 0.02499999664723873 0.02500000596046448

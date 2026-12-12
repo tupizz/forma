@@ -1,0 +1,126 @@
+{
+  "atlas": {
+    "objects": 480,
+    "meshes": 5,
+    "inputs": [
+      {
+        "name": "Print",
+        "linked": false,
+        "constant": 1.0,
+        "cuts": []
+      },
+      {
+        "name": "Print.001",
+        "linked": true,
+        "constant": 1.0,
+        "cuts": [
+          0.5
+        ]
+      },
+      {
+        "name": "Print.002",
+        "linked": true,
+        "constant": 1.0,
+        "cuts": [
+          0.5001000165939331
+        ]
+      },
+      {
+        "name": "Print.003",
+        "linked": true,
+        "constant": 1.0,
+        "cuts": [
+          1.0
+        ]
+      },
+      {
+        "name": "Print.004",
+        "linked": false,
+        "constant": 0.0,
+        "cuts": []
+      }
+    ]
+  },
+  "base-atlas": {
+    "objects": 480,
+    "meshes": 1,
+    "inputs": [
+      {
+        "name": "Print",
+        "linked": false,
+        "constant": 1.0,
+        "cuts": []
+      },
+      {
+        "name": "Print",
+        "linked": false,
+        "constant": 1.0,
+        "cuts": []
+      },
+      {
+        "name": "Print",
+        "linked": false,
+        "constant": 1.0,
+        "cuts": []
+      },
+      {
+        "name": "Print",
+        "linked": false,
+        "constant": 1.0,
+        "cuts": []
+      },
+      {
+        "name": "Print",
+        "linked": false,
+        "constant": 1.0,
+        "cuts": []
+      }
+    ]
+  },
+  "fix-atlas": {
+    "objects": 480,
+    "meshes": 5,
+    "inputs": [
+      {
+        "name": "Print",
+        "linked": false,
+        "constant": 1.0,
+        "cuts": []
+      },
+      {
+        "name": "Print.001",
+        "linked": true,
+        "constant": 1.0,
+        "cuts": [
+          0.5
+        ]
+      },
+      {
+        "name": "Print.002",
+        "linked": true,
+        "constant": 1.0,
+        "cuts": [
+          0.5001000165939331
+        ]
+      },
+      {
+        "name": "Print.003",
+        "linked": true,
+        "constant": 1.0,
+        "cuts": [
+          1.0
+        ]
+      },
+      {
+        "name": "Print.004",
+        "linked": false,
+        "constant": 0.0,
+        "cuts": []
+      }
+    ]
+  },
+  "fix-library": {
+    "objects": 633,
+    "meshes": 577
+  }
+}

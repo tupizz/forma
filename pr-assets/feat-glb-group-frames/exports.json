@@ -1,0 +1,197 @@
+{
+  "cabinet-main": {
+    "bytes": 13292,
+    "sha256": "a0285fcb121a186ec9b85fd1d7df20a520b6d961cd95442560a1739a465b3eb3",
+    "ms": [
+      231.579,
+      8.133
+    ],
+    "median_ms": 119.85600000000001
+  },
+  "cabinet-default": {
+    "bytes": 13292,
+    "sha256": "a0285fcb121a186ec9b85fd1d7df20a520b6d961cd95442560a1739a465b3eb3",
+    "ms": [
+      8.689,
+      8.914
+    ],
+    "median_ms": 8.8015
+  },
+  "cabinet-frames": {
+    "bytes": 15000,
+    "sha256": "ed9c508c4ce13a9985e290807a377f398a88289ae379499b4fb66285c50731db",
+    "ms": [
+      9.485,
+      10.109
+    ],
+    "median_ms": 9.797
+  },
+  "cabinet-second": {
+    "bytes": 15020,
+    "sha256": "f6db4f161e064042849d76d1e8cadca3d2cd2cbaa89836ee53e181fab7ea1bef",
+    "ms": [
+      9.201,
+      9.688
+    ],
+    "median_ms": 9.444500000000001
+  },
+  "cabinet-edit-main": {
+    "bytes": 13296,
+    "sha256": "3dc404b2b755f9a36862ed4be73105ef470cc9cfa794e2d7c115134a63c6152c",
+    "ms": [
+      8.897,
+      25.472
+    ],
+    "median_ms": 17.1845
+  },
+  "cabinet-edit": {
+    "bytes": 15004,
+    "sha256": "f4b1ff55ca9cbad032bb13dae887bac5f8ee0054f09c0e6ac3c1b11ce850f08d",
+    "ms": [
+      8.763,
+      9.096
+    ],
+    "median_ms": 8.9295
+  },
+  "cabinet-mm": {
+    "bytes": 14984,
+    "sha256": "ff4e51c56f7495147ceea03556815c2503d50853609a1ac56e27c31e01397dd5",
+    "ms": [
+      8.824,
+      9.604
+    ],
+    "median_ms": 9.213999999999999
+  },
+  "regroup": {
+    "bytes": 16656,
+    "sha256": "f8e1f89552722808bddf9f9ab8fc086f48739c035648114b56c299d7d4207c85",
+    "ms": [
+      9.402,
+      9.393
+    ],
+    "median_ms": 9.3975
+  },
+  "corridor-main": {
+    "bytes": 43912,
+    "sha256": "2eeddebc47f676714fbf46912cbdbf3bd70e4dde4b0567c657937907c93a15ad",
+    "ms": [
+      10.645,
+      9.996,
+      10.385,
+      10.433,
+      12.593,
+      20.391,
+      13.09,
+      11.499,
+      10.888
+    ],
+    "median_ms": 10.888
+  },
+  "corridor-default": {
+    "bytes": 43912,
+    "sha256": "2eeddebc47f676714fbf46912cbdbf3bd70e4dde4b0567c657937907c93a15ad",
+    "ms": [
+      10.347,
+      11.231,
+      9.958,
+      10.806,
+      10.864,
+      10.021,
+      11.358,
+      28.986,
+      10.673
+    ],
+    "median_ms": 10.806
+  },
+  "corridor-frames": {
+    "bytes": 46972,
+    "sha256": "c41e6ba362f6dc51c5ff7e43590a3c1be9f29a5d7e325f98c557a2901623e4d6",
+    "ms": [
+      11.393,
+      11.871,
+      11.777,
+      10.292,
+      9.515,
+      10.304,
+      10.016,
+      10.039,
+      9.642
+    ],
+    "median_ms": 10.292
+  },
+  "corridor-second": {
+    "bytes": 46968,
+    "sha256": "ad0da24d9bb239a41940455ed56493b27dd684117072c356a9177c41fd951888",
+    "ms": [
+      10.308,
+      18.217
+    ],
+    "median_ms": 14.2625
+  },
+  "corridor-edit-main": {
+    "bytes": 43916,
+    "sha256": "a6ac92032b3d5f74290596f76f43461a11a2e7b186e770eb9a2fdcd3f978dfe5",
+    "ms": [
+      11.502,
+      11.0
+    ],
+    "median_ms": 11.251000000000001
+  },
+  "corridor-edit": {
+    "bytes": 46976,
+    "sha256": "881ec30594d26ec395c63d46ce79efd3ce621884a4896c8ad15a106c375bdfb5",
+    "ms": [
+      9.282,
+      11.632
+    ],
+    "median_ms": 10.457
+  },
+  "hall-main": {
+    "bytes": 209432,
+    "sha256": "145eb8ca9da21cfa3d074d5fdc76e17e523c0cd67cf13a28b3e612c1fe87868d",
+    "ms": [
+      27.21,
+      25.149,
+      27.519,
+      26.098,
+      28.433,
+      26.67,
+      31.157,
+      27.122,
+      30.249
+    ],
+    "median_ms": 27.21
+  },
+  "hall-default": {
+    "bytes": 209432,
+    "sha256": "145eb8ca9da21cfa3d074d5fdc76e17e523c0cd67cf13a28b3e612c1fe87868d",
+    "ms": [
+      30.281,
+      30.145,
+      29.941,
+      27.094,
+      29.829,
+      29.219,
+      29.101,
+      29.855,
+      30.48
+    ],
+    "median_ms": 29.855
+  },
+  "hall-frames": {
+    "bytes": 293724,
+    "sha256": "a4da593789f21dfbd609045966f7931cbf0cdd1354bd6e00b409494c177facc4",
+    "ms": [
+      33.509,
+      30.031,
+      28.58,
+      30.183,
+      27.965,
+      32.133,
+      34.114,
+      30.431,
+      35.9
+    ],
+    "median_ms": 30.431
+  }
+}

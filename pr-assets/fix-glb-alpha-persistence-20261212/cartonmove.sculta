@@ -1,0 +1,2 @@
+load_scene("carton.glb")
+Decal = Decal | move(0.002,0,0)

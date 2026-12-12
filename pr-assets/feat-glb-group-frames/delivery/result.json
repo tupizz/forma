@@ -1,0 +1,194 @@
+{
+  "python": "3.12.3",
+  "zlib": "1.2.12",
+  "curl": "curl 8.7.1 (x86_64-apple-darwin26.0) libcurl/8.7.1 (SecureTransport) LibreSSL/3.3.6 zlib/1.2.12 nghttp2/1.69.0",
+  "responses": 24,
+  "routes": {
+    "hall-default.glb": {
+      "sha256": "145eb8ca9da21cfa3d074d5fdc76e17e523c0cd67cf13a28b3e612c1fe87868d",
+      "body_bytes": {
+        "identity": 209432,
+        "gzip1": 61776,
+        "gzip6": 55848,
+        "gzip9": 55239
+      }
+    },
+    "hall-frames.glb": {
+      "sha256": "a4da593789f21dfbd609045966f7931cbf0cdd1354bd6e00b409494c177facc4",
+      "body_bytes": {
+        "identity": 293724,
+        "gzip1": 63534,
+        "gzip6": 49423,
+        "gzip9": 48282
+      }
+    },
+    "cabinet-default.glb": {
+      "sha256": "a0285fcb121a186ec9b85fd1d7df20a520b6d961cd95442560a1739a465b3eb3",
+      "body_bytes": {
+        "identity": 13292,
+        "gzip1": 3599,
+        "gzip6": 3097,
+        "gzip9": 3077
+      }
+    },
+    "cabinet-frames.glb": {
+      "sha256": "ed9c508c4ce13a9985e290807a377f398a88289ae379499b4fb66285c50731db",
+      "body_bytes": {
+        "identity": 15000,
+        "gzip1": 3948,
+        "gzip6": 3415,
+        "gzip9": 3389
+      }
+    },
+    "corridor-default.glb": {
+      "sha256": "2eeddebc47f676714fbf46912cbdbf3bd70e4dde4b0567c657937907c93a15ad",
+      "body_bytes": {
+        "identity": 43912,
+        "gzip1": 14093,
+        "gzip6": 13060,
+        "gzip9": 12933
+      }
+    },
+    "corridor-frames.glb": {
+      "sha256": "c41e6ba362f6dc51c5ff7e43590a3c1be9f29a5d7e325f98c557a2901623e4d6",
+      "body_bytes": {
+        "identity": 46972,
+        "gzip1": 14062,
+        "gzip6": 13040,
+        "gzip9": 12900
+      }
+    }
+  },
+  "blender": {
+    "version": "5.2.1 LTS",
+    "cabinet": {
+      "nodes": 13,
+      "parts": 9,
+      "parent": "Frame",
+      "child": "Left",
+      "tolerance_m": 1e-05,
+      "default": {
+        "rest": {
+          "worst": "HandleRight",
+          "max_m": 2.682209014892578e-07
+        },
+        "tilt": {
+          "worst": "Top",
+          "max_m": 0.20992693305015564
+        },
+        "nested": {
+          "worst": "DoorLeft",
+          "max_m": 0.36705145239830017
+        },
+        "reset": {
+          "worst": "HandleRight",
+          "max_m": 2.731428025981586e-07
+        }
+      },
+      "frames": {
+        "rest": {
+          "worst": "DoorRight",
+          "max_m": 2.4211522031691857e-07
+        },
+        "tilt": {
+          "worst": "SideRight",
+          "max_m": 3.674277024856565e-07
+        },
+        "nested": {
+          "worst": "SideRight",
+          "max_m": 3.674277024856565e-07
+        },
+        "reset": {
+          "worst": "HandleRight",
+          "max_m": 1.9082797564351495e-07
+        }
+      }
+    },
+    "corridor": {
+      "nodes": 37,
+      "parts": 33,
+      "parent": "Transit",
+      "child": "Bay1",
+      "tolerance_m": 1e-05,
+      "default": {
+        "rest": {
+          "worst": "Guard2L",
+          "max_m": 4.915124804938387e-07
+        },
+        "tilt": {
+          "worst": "Arch0",
+          "max_m": 0.052079763263463974
+        },
+        "nested": {
+          "worst": "Arch1",
+          "max_m": 1.346166968345642
+        },
+        "reset": {
+          "worst": "Guard2L",
+          "max_m": 4.915124804938387e-07
+        }
+      },
+      "frames": {
+        "rest": {
+          "worst": "Guard2L",
+          "max_m": 4.915124804938387e-07
+        },
+        "tilt": {
+          "worst": "Arch2",
+          "max_m": 5.840038852511498e-07
+        },
+        "nested": {
+          "worst": "Arch2",
+          "max_m": 5.840038852511498e-07
+        },
+        "reset": {
+          "worst": "Guard2R",
+          "max_m": 4.915124804938387e-07
+        }
+      }
+    },
+    "hall": {
+      "nodes": 1001,
+      "parts": 480,
+      "parent": "Row21",
+      "child": "Cell21_7",
+      "tolerance_m": 5e-05,
+      "default": {
+        "rest": {
+          "worst": "Tile39_5",
+          "max_m": 2.4145105271600187e-05
+        },
+        "tilt": {
+          "worst": "Tile21_11",
+          "max_m": 8.205041885375977
+        },
+        "nested": {
+          "worst": "Tile21_7",
+          "max_m": 45.88911056518555
+        },
+        "reset": {
+          "worst": "Tile39_5",
+          "max_m": 2.4145105271600187e-05
+        }
+      },
+      "frames": {
+        "rest": {
+          "worst": "Tile30_4",
+          "max_m": 1.5728399375802837e-05
+        },
+        "tilt": {
+          "worst": "Tile30_4",
+          "max_m": 1.5728399375802837e-05
+        },
+        "nested": {
+          "worst": "Tile30_4",
+          "max_m": 1.5728399375802837e-05
+        },
+        "reset": {
+          "worst": "Tile30_4",
+          "max_m": 1.5728399375802837e-05
+        }
+      }
+    }
+  }
+}

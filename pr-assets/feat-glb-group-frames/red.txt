@@ -1,0 +1,27 @@
+cargo test --locked -p sculta-lang --test audit_regressions load_scene_frames
+Exit 101
+
+running 2 tests
+test load_scene_frames_preserves_local_axes_after_world_edit ... FAILED
+test load_scene_frames_combine_a_world_pivot_with_imported_axes ... FAILED
+
+failures:
+
+---- load_scene_frames_preserves_local_axes_after_world_edit stdout ----
+
+thread 'load_scene_frames_preserves_local_axes_after_world_edit' (35328747) panicked at crates/sculta-lang/tests/audit_regressions.rs:1056:30:
+called `Result::unwrap()` on an `Err` value: "line 1: load_scene(): unknown keyword argument 'frames' (valid: path, yup) (usage: load_scene(\"path.glb\", yup=))"
+
+---- load_scene_frames_combine_a_world_pivot_with_imported_axes stdout ----
+
+thread 'load_scene_frames_combine_a_world_pivot_with_imported_axes' (35328746) panicked at crates/sculta-lang/tests/audit_regressions.rs:1080:81:
+called `Result::unwrap()` on an `Err` value: "line 1: load_scene(): unknown keyword argument 'frames' (valid: path, yup) (usage: load_scene(\"path.glb\", yup=))"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    load_scene_frames_combine_a_world_pivot_with_imported_axes
+    load_scene_frames_preserves_local_axes_after_world_edit
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s
+

@@ -1,0 +1,31 @@
+cargo test --locked -p sculta-core --test regression_fixes glb_alpha
+Exit 101
+
+running 2 tests
+test glb_alpha_survives_material_json ... FAILED
+test glb_alpha_distinguishes_otherwise_identical_labels ... FAILED
+
+failures:
+
+---- glb_alpha_survives_material_json stdout ----
+
+thread 'glb_alpha_survives_material_json' (35328545) panicked at crates/sculta-core/tests/regression_fixes.rs:988:9:
+assertion `left == right` failed
+  left: "OPAQUE"
+ right: "BLEND"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- glb_alpha_distinguishes_otherwise_identical_labels stdout ----
+
+thread 'glb_alpha_distinguishes_otherwise_identical_labels' (35328544) panicked at crates/sculta-core/tests/regression_fixes.rs:1031:13:
+assertion `left == right` failed
+  left: "OPAQUE"
+ right: "BLEND"
+
+
+failures:
+    glb_alpha_distinguishes_otherwise_identical_labels
+    glb_alpha_survives_material_json
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.01s
+

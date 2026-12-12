@@ -1,0 +1,12 @@
+reflection exit 1 output False
+ERR: line 1: load_scene(): operation failed: frames=true requires a rigid transform on 'Cabinet' (usage: load_scene("path.glb", yup=, frames=))
+singular exit 1 output False
+ERR: line 1: load_scene(): operation failed: frames=true requires a rigid transform on 'Cabinet' (usage: load_scene("path.glb", yup=, frames=))
+shear exit 1 output False
+ERR: line 1: load_scene(): operation failed: frames=true requires a rigid transform on 'Cabinet' (usage: load_scene("path.glb", yup=, frames=))
+path_separator exit 1 output False
+ERR: line 1: load_scene(): operation failed: frames=true needs named parents without '/' (usage: load_scene("path.glb", yup=, frames=))
+parent_mesh exit 1 output False
+ERR: line 1: load_scene(): operation failed: frames=true needs mesh-free parents (usage: load_scene("path.glb", yup=, frames=))
+rigid_matrix exit 0 output True
+{"children": [1], "name": "Cabinet", "rotation": [0.0, 0.0, 0.7071067690849304, 0.7071067690849304], "translation": [1.0, 2.0, 3.0]}

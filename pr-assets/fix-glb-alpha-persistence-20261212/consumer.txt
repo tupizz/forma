@@ -1,0 +1,51 @@
+base-literal 0
+base-pattern 0
+base-migrated 1
+error[E0560]: struct `Material` has no field named `glb_alpha_mode`
+For more information about this error, try `rustc --explain E0560`.
+base-consumer 0
+base-bench 0
+Material bytes 208 align 8 default color [0.78, 0.8, 0.84, 1.0]
+legacy 1.0 -> OPAQUE
+legacy 0.4 -> BLEND
+legacy 0.99999 -> OPAQUE
+Badge000 {"name":"Print","color":[1.0,1.0,1.0,1.0],"metallic":0.0,"roughness":0.5,"emissive":[0.0,0.0,0.0],"emissive_strength":1.0,"transmission":0.0,"ior":1.5,"double_sided":true}
+Badge001 {"name":"Print","color":[1.0,1.0,1.0,1.0],"metallic":0.0,"roughness":0.5,"emissive":[0.0,0.0,0.0],"emissive_strength":1.0,"transmission":0.0,"ior":1.5,"double_sided":true}
+Badge002 {"name":"Print","color":[1.0,1.0,1.0,1.0],"metallic":0.0,"roughness":0.5,"emissive":[0.0,0.0,0.0],"emissive_strength":1.0,"transmission":0.0,"ior":1.5,"double_sided":true}
+Badge003 {"name":"Print","color":[1.0,1.0,1.0,1.0],"metallic":0.0,"roughness":0.5,"emissive":[0.0,0.0,0.0],"emissive_strength":1.0,"transmission":0.0,"ior":1.5,"double_sided":true}
+Badge004 {"name":"Print","color":[1.0,1.0,1.0,1.0],"metallic":0.0,"roughness":0.5,"emissive":[0.0,0.0,0.0],"emissive_strength":1.0,"transmission":0.0,"ior":1.5,"double_sided":true}
+slots 1
+ready 29960 208
+ready 972352 208
+ready 107648 208
+ready 116488 208
+ready 107648 208
+ready 1796 208
+ready 1796 208
+fix-literal 1
+error[E0063]: missing field `glb_alpha_mode` in initializer of `Material`
+For more information about this error, try `rustc --explain E0063`.
+fix-pattern 1
+error[E0027]: pattern does not mention field `glb_alpha_mode`
+For more information about this error, try `rustc --explain E0027`.
+fix-migrated 0
+fix-consumer 0
+fix-bench 0
+Material bytes 216 align 8 default color [0.78, 0.8, 0.84, 1.0]
+legacy 1.0 -> OPAQUE
+legacy 0.4 -> BLEND
+legacy 0.99999 -> OPAQUE
+Badge000 {"name":"Print","color":[1.0,1.0,1.0,1.0],"glb_alpha_mode":{"Mask":{"cutoff":0.0}},"metallic":0.0,"roughness":0.5,"emissive":[0.0,0.0,0.0],"emissive_strength":1.0,"transmission":0.0,"ior":1.5,"double_sided":true}
+Badge001 {"name":"Print","color":[1.0,1.0,1.0,1.0],"glb_alpha_mode":{"Mask":{"cutoff":0.5}},"metallic":0.0,"roughness":0.5,"emissive":[0.0,0.0,0.0],"emissive_strength":1.0,"transmission":0.0,"ior":1.5,"double_sided":true}
+Badge002 {"name":"Print","color":[1.0,1.0,1.0,1.0],"glb_alpha_mode":{"Mask":{"cutoff":0.5001}},"metallic":0.0,"roughness":0.5,"emissive":[0.0,0.0,0.0],"emissive_strength":1.0,"transmission":0.0,"ior":1.5,"double_sided":true}
+Badge003 {"name":"Print","color":[1.0,1.0,1.0,1.0],"glb_alpha_mode":{"Mask":{"cutoff":1.0}},"metallic":0.0,"roughness":0.5,"emissive":[0.0,0.0,0.0],"emissive_strength":1.0,"transmission":0.0,"ior":1.5,"double_sided":true}
+Badge004 {"name":"Print","color":[1.0,1.0,1.0,1.0],"glb_alpha_mode":{"Mask":{"cutoff":1.25}},"metallic":0.0,"roughness":0.5,"emissive":[0.0,0.0,0.0],"emissive_strength":1.0,"transmission":0.0,"ior":1.5,"double_sided":true}
+slots 5
+ready 30032 216
+ready 972352 216
+ready 116684 216
+ready 116688 216
+ready 107648 216
+ready 1796 216
+ready 1796 216
+14 outputs match original consumer trial

@@ -1,0 +1,575 @@
+OK [2.16ms] parts=25
+- Book00: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00551 bbox=[-1.77,0.05,0.61]..[-1.59,0.14,0.95] size=[0.18,0.09,0.34]
+  tags: imported(12)
+- Book01: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00697 bbox=[-1.54,0.05,0.61]..[-1.36,0.14,1.04] size=[0.18,0.09,0.43]
+  tags: imported(12)
+- Book02: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00842 bbox=[-1.31,0.05,0.61]..[-1.13,0.14,1.13] size=[0.18,0.09,0.52]
+  tags: imported(12)
+- Book03: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00988 bbox=[-1.08,0.05,0.61]..[-0.90,0.14,1.22] size=[0.18,0.09,0.61]
+  tags: imported(12)
+- Book10: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00551 bbox=[-0.47,0.05,0.61]..[-0.29,0.14,0.95] size=[0.18,0.09,0.34]
+  tags: imported(12)
+- Book11: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00697 bbox=[-0.24,0.05,0.61]..[-0.06,0.14,1.04] size=[0.18,0.09,0.43]
+  tags: imported(12)
+- Book12: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00842 bbox=[-0.01,0.05,0.61]..[0.17,0.14,1.13] size=[0.18,0.09,0.52]
+  tags: imported(12)
+- Book13: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00988 bbox=[0.22,0.05,0.61]..[0.40,0.14,1.22] size=[0.18,0.09,0.61]
+  tags: imported(12)
+- Book20: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00551 bbox=[0.83,0.05,0.61]..[1.01,0.14,0.95] size=[0.18,0.09,0.34]
+  tags: imported(12)
+- Book21: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00697 bbox=[1.06,0.05,0.61]..[1.24,0.14,1.04] size=[0.18,0.09,0.43]
+  tags: imported(12)
+- Book22: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00842 bbox=[1.29,0.05,0.61]..[1.47,0.14,1.13] size=[0.18,0.09,0.52]
+  tags: imported(12)
+- Book23: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00988 bbox=[1.52,0.05,0.61]..[1.70,0.14,1.22] size=[0.18,0.09,0.61]
+  tags: imported(12)
+- Frame0: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.029 bbox=[-2.00,-0.08,-0.06]..[-1.91,0.08,2.06] size=[0.09,0.15,2.12]
+  tags: imported(12)
+- Frame1: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.029 bbox=[-0.69,-0.08,-0.06]..[-0.60,0.08,2.06] size=[0.09,0.15,2.12]
+  tags: imported(12)
+- Frame2: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.029 bbox=[0.60,-0.08,-0.06]..[0.69,0.08,2.06] size=[0.09,0.15,2.12]
+  tags: imported(12)
+- Frame3: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.029 bbox=[1.91,-0.08,-0.06]..[2.00,0.08,2.06] size=[0.09,0.15,2.12]
+  tags: imported(12)
+- Glass: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.021 bbox=[-1.89,-0.11,0.26]..[-0.71,-0.09,1.74] size=[1.18,0.01,1.48]
+  tags: imported(12)
+- Leaf: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.021 bbox=[-0.59,-0.11,0.33]..[0.59,-0.09,1.81] size=[1.18,0.01,1.48]
+  tags: imported(12)
+- Rail0: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.156 bbox=[-2.05,-0.14,-0.02]..[2.05,0.06,0.17] size=[4.10,0.20,0.19]
+  tags: imported(12)
+- Rail1: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.156 bbox=[-2.05,-0.14,1.82]..[2.05,0.06,2.01] size=[4.10,0.20,0.19]
+  tags: imported(12)
+- Shelf0: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00900 bbox=[-1.90,0.04,0.53]..[-0.70,0.14,0.61] size=[1.20,0.10,0.08]
+  tags: imported(12)
+- Shelf1: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00900 bbox=[-0.60,0.04,0.53]..[0.60,0.14,0.61] size=[1.20,0.10,0.08]
+  tags: imported(12)
+- Shelf2: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00900 bbox=[0.70,0.04,0.53]..[1.90,0.14,0.61] size=[1.20,0.10,0.08]
+  tags: imported(12)
+- Sign: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.021 bbox=[0.71,-0.11,0.26]..[1.89,-0.09,1.74] size=[1.18,0.01,1.48]
+  tags: imported(12)
+- Wall: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.882 bbox=[-2.10,0.17,-0.05]..[2.10,0.27,2.05] size=[4.20,0.10,2.10]
+  tags: imported(12)
+diff: +Book00 (vol=0.00551); +Book01 (vol=0.00697); +Book02 (vol=0.00842); +Book03 (vol=0.00988); +Book10 (vol=0.00551); +Book11 (vol=0.00697); +Book12 (vol=0.00842); +Book13 (vol=0.00988); +Book20 (vol=0.00551); +Book21 (vol=0.00697); +Book22 (vol=0.00842); +Book23 (vol=0.00988); +Frame0 (vol=0.029); +Frame1 (vol=0.029); +Frame2 (vol=0.029); +Frame3 (vol=0.029); +Glass (vol=0.021); +Leaf (vol=0.021); +Rail0 (vol=0.156); +Rail1 (vol=0.156); +Shelf0 (vol=0.00900); +Shelf1 (vol=0.00900); +Shelf2 (vol=0.00900); +Sign (vol=0.021); +Wall (vol=0.882)
+OK [0.83ms] parts=2
+- Second: V=56 F=84 WT=ok NM=0 B=0 g=0 vol=0.140 bbox=[-0.50,-0.01,0.70]..[7.70,0.01,1.70] size=[8.20,0.02,1.00]
+  tags: imported(84)
+- Tile: V=56 F=84 WT=ok NM=0 B=0 g=0 vol=0.140 bbox=[-0.50,-0.01,-0.50]..[7.70,0.01,0.50] size=[8.20,0.02,1.00]
+  tags: imported(84)
+diff: +Second (vol=0.140); +Tile (vol=0.140)
+OK [1.19ms] parts=2
+- Second: V=56 F=84 WT=ok NM=0 B=0 g=0 vol=0.140 bbox=[-0.50,-0.01,0.70]..[7.70,0.01,1.70] size=[8.20,0.02,1.00]
+  tags: imported(84)
+- Tile: V=56 F=84 WT=ok NM=0 B=0 g=0 vol=0.140 bbox=[-0.50,-0.01,-0.50]..[7.70,0.01,0.50] size=[8.20,0.02,1.00]
+  tags: imported(84)
+diff: +Second (vol=0.140); +Tile (vol=0.140)
+OK [0.94ms] parts=9
+- Bar0: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=1.32e-8 bbox=[0.04,-0.01,0.01]..[0.04,-0.01,0.04] size=[0.00,0.00,0.02]
+  tags: imported(12)
+- Bar1: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=1.32e-8 bbox=[0.04,-0.01,0.01]..[0.04,-0.01,0.04] size=[0.00,0.00,0.02]
+  tags: imported(12)
+- Bar2: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=1.32e-8 bbox=[0.04,-0.00,0.01]..[0.04,-0.00,0.04] size=[0.00,0.00,0.02]
+  tags: imported(12)
+- Bar3: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=1.32e-8 bbox=[0.04,0.00,0.01]..[0.04,0.00,0.04] size=[0.00,0.00,0.02]
+  tags: imported(12)
+- Bar4: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=1.32e-8 bbox=[0.04,0.01,0.01]..[0.04,0.01,0.04] size=[0.00,0.00,0.02]
+  tags: imported(12)
+- Decal: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=1.27e-6 bbox=[-0.03,-0.02,0.01]..[0.03,-0.02,0.11] size=[0.07,0.00,0.10]
+  tags: imported(12)
+- Foot: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=1.46e-5 bbox=[-0.04,-0.02,0.00]..[0.04,0.02,0.01] size=[0.07,0.04,0.00]
+  tags: imported(12)
+- Seal: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=1.75e-5 bbox=[-0.04,-0.02,0.11]..[0.04,0.02,0.12] size=[0.07,0.04,0.01]
+  tags: imported(12)
+- Tea: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=3.36e-4 bbox=[-0.04,-0.02,-0.00]..[0.04,0.02,0.12] size=[0.07,0.04,0.12]
+  tags: imported(12)
+diff: +Bar0 (vol=1.32e-8); +Bar1 (vol=1.32e-8); +Bar2 (vol=1.32e-8); +Bar3 (vol=1.32e-8); +Bar4 (vol=1.32e-8); +Decal (vol=1.27e-6); +Foot (vol=1.46e-5); +Seal (vol=1.75e-5); +Tea (vol=3.36e-4)
+OK [1.11ms] parts=25
+- Book00: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00551 bbox=[-1.77,0.05,0.61]..[-1.59,0.14,0.95] size=[0.18,0.09,0.34]
+  tags: imported(12)
+- Book01: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00697 bbox=[-1.54,0.05,0.61]..[-1.36,0.14,1.04] size=[0.18,0.09,0.43]
+  tags: imported(12)
+- Book02: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00842 bbox=[-1.31,0.05,0.61]..[-1.13,0.14,1.13] size=[0.18,0.09,0.52]
+  tags: imported(12)
+- Book03: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00988 bbox=[-1.08,0.05,0.61]..[-0.90,0.14,1.22] size=[0.18,0.09,0.61]
+  tags: imported(12)
+- Book10: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00551 bbox=[-0.47,0.05,0.61]..[-0.29,0.14,0.95] size=[0.18,0.09,0.34]
+  tags: imported(12)
+- Book11: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00697 bbox=[-0.24,0.05,0.61]..[-0.06,0.14,1.04] size=[0.18,0.09,0.43]
+  tags: imported(12)
+- Book12: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00842 bbox=[-0.01,0.05,0.61]..[0.17,0.14,1.13] size=[0.18,0.09,0.52]
+  tags: imported(12)
+- Book13: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00988 bbox=[0.22,0.05,0.61]..[0.40,0.14,1.22] size=[0.18,0.09,0.61]
+  tags: imported(12)
+- Book20: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00551 bbox=[0.83,0.05,0.61]..[1.01,0.14,0.95] size=[0.18,0.09,0.34]
+  tags: imported(12)
+- Book21: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00697 bbox=[1.06,0.05,0.61]..[1.24,0.14,1.04] size=[0.18,0.09,0.43]
+  tags: imported(12)
+- Book22: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00842 bbox=[1.29,0.05,0.61]..[1.47,0.14,1.13] size=[0.18,0.09,0.52]
+  tags: imported(12)
+- Book23: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00988 bbox=[1.52,0.05,0.61]..[1.70,0.14,1.22] size=[0.18,0.09,0.61]
+  tags: imported(12)
+- Frame0: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.029 bbox=[-2.00,-0.08,-0.06]..[-1.91,0.08,2.06] size=[0.09,0.15,2.12]
+  tags: imported(12)
+- Frame1: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.029 bbox=[-0.69,-0.08,-0.06]..[-0.60,0.08,2.06] size=[0.09,0.15,2.12]
+  tags: imported(12)
+- Frame2: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.029 bbox=[0.60,-0.08,-0.06]..[0.69,0.08,2.06] size=[0.09,0.15,2.12]
+  tags: imported(12)
+- Frame3: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.029 bbox=[1.91,-0.08,-0.06]..[2.00,0.08,2.06] size=[0.09,0.15,2.12]
+  tags: imported(12)
+- Glass: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.021 bbox=[-1.89,-0.11,0.26]..[-0.71,-0.09,1.74] size=[1.18,0.01,1.48]
+  tags: imported(12)
+- Leaf: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.021 bbox=[-0.59,-0.11,0.33]..[0.59,-0.09,1.81] size=[1.18,0.01,1.48]
+  tags: imported(12)
+- Rail0: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.156 bbox=[-2.05,-0.14,-0.02]..[2.05,0.06,0.17] size=[4.10,0.20,0.19]
+  tags: imported(12)
+- Rail1: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.156 bbox=[-2.05,-0.14,1.82]..[2.05,0.06,2.01] size=[4.10,0.20,0.19]
+  tags: imported(12)
+- Shelf0: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00900 bbox=[-1.90,0.04,0.53]..[-0.70,0.14,0.61] size=[1.20,0.10,0.08]
+  tags: imported(12)
+- Shelf1: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00900 bbox=[-0.60,0.04,0.53]..[0.60,0.14,0.61] size=[1.20,0.10,0.08]
+  tags: imported(12)
+- Shelf2: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00900 bbox=[0.70,0.04,0.53]..[1.90,0.14,0.61] size=[1.20,0.10,0.08]
+  tags: imported(12)
+- Sign: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.021 bbox=[0.71,-0.11,0.26]..[1.89,-0.09,1.74] size=[1.18,0.01,1.48]
+  tags: imported(12)
+- Wall: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.882 bbox=[-2.10,0.17,-0.05]..[2.10,0.27,2.05] size=[4.20,0.10,2.10]
+  tags: imported(12)
+diff: +Book00 (vol=0.00551); +Book01 (vol=0.00697); +Book02 (vol=0.00842); +Book03 (vol=0.00988); +Book10 (vol=0.00551); +Book11 (vol=0.00697); +Book12 (vol=0.00842); +Book13 (vol=0.00988); +Book20 (vol=0.00551); +Book21 (vol=0.00697); +Book22 (vol=0.00842); +Book23 (vol=0.00988); +Frame0 (vol=0.029); +Frame1 (vol=0.029); +Frame2 (vol=0.029); +Frame3 (vol=0.029); +Glass (vol=0.021); +Leaf (vol=0.021); +Rail0 (vol=0.156); +Rail1 (vol=0.156); +Shelf0 (vol=0.00900); +Shelf1 (vol=0.00900); +Shelf2 (vol=0.00900); +Sign (vol=0.021); +Wall (vol=0.882)
+OK [0.94ms] parts=1
+- p: V=112 F=168 WT=ok NM=0 B=0 g=0 vol=0.280 bbox=[-0.30,-0.01,-0.50]..[7.90,0.01,1.70] size=[8.20,0.02,2.20]
+  tags: imported(168)
+diff: +p (vol=0.280)
+OK [1.25ms] parts=1
+- p: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=1.000 bbox=[-0.50,-0.50,-0.50]..[0.50,0.50,0.50] size=[1.00,1.00,1.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+diff: +p (vol=1.000)
+OK [0.65ms] parts=1
+- p: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.020 bbox=[-0.30,-0.01,-0.50]..[0.70,0.01,0.50] size=[1.00,0.02,1.00]
+  tags: imported(12)
+diff: +p (vol=0.020)
+OK [0.48ms] parts=1
+- p: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.020 bbox=[-0.30,-0.01,-0.50]..[0.70,0.01,0.50] size=[1.00,0.02,1.00]
+  tags: imported(12)
+diff: +p (vol=0.020)
+OK [0.42ms] parts=1
+- p: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.020 bbox=[-0.30,-0.01,-0.50]..[0.70,0.01,0.50] size=[1.00,0.02,1.00]
+  tags: imported(12)
+diff: +p (vol=0.020)
+OK [0.43ms] parts=1
+- p: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.020 bbox=[-0.30,-0.01,-0.50]..[0.70,0.01,0.50] size=[1.00,0.02,1.00]
+  tags: imported(12)
+diff: +p (vol=0.020)
+OK [0.68ms] parts=25
+- Book00: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00551 bbox=[-1.77,0.05,0.61]..[-1.59,0.14,0.95] size=[0.18,0.09,0.34]
+  tags: imported(12)
+- Book01: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00697 bbox=[-1.54,0.05,0.61]..[-1.36,0.14,1.04] size=[0.18,0.09,0.43]
+  tags: imported(12)
+- Book02: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00842 bbox=[-1.31,0.05,0.61]..[-1.13,0.14,1.13] size=[0.18,0.09,0.52]
+  tags: imported(12)
+- Book03: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00988 bbox=[-1.08,0.05,0.61]..[-0.90,0.14,1.22] size=[0.18,0.09,0.61]
+  tags: imported(12)
+- Book10: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00551 bbox=[-0.47,0.05,0.61]..[-0.29,0.14,0.95] size=[0.18,0.09,0.34]
+  tags: imported(12)
+- Book11: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00697 bbox=[-0.24,0.05,0.61]..[-0.06,0.14,1.04] size=[0.18,0.09,0.43]
+  tags: imported(12)
+- Book12: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00842 bbox=[-0.01,0.05,0.61]..[0.17,0.14,1.13] size=[0.18,0.09,0.52]
+  tags: imported(12)
+- Book13: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00988 bbox=[0.22,0.05,0.61]..[0.40,0.14,1.22] size=[0.18,0.09,0.61]
+  tags: imported(12)
+- Book20: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00551 bbox=[0.83,0.05,0.61]..[1.01,0.14,0.95] size=[0.18,0.09,0.34]
+  tags: imported(12)
+- Book21: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00697 bbox=[1.06,0.05,0.61]..[1.24,0.14,1.04] size=[0.18,0.09,0.43]
+  tags: imported(12)
+- Book22: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00842 bbox=[1.29,0.05,0.61]..[1.47,0.14,1.13] size=[0.18,0.09,0.52]
+  tags: imported(12)
+- Book23: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00988 bbox=[1.52,0.05,0.61]..[1.70,0.14,1.22] size=[0.18,0.09,0.61]
+  tags: imported(12)
+- Frame0: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.029 bbox=[-2.00,-0.08,-0.06]..[-1.91,0.08,2.06] size=[0.09,0.15,2.12]
+  tags: imported(12)
+- Frame1: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.029 bbox=[-0.69,-0.08,-0.06]..[-0.60,0.08,2.06] size=[0.09,0.15,2.12]
+  tags: imported(12)
+- Frame2: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.029 bbox=[0.60,-0.08,-0.06]..[0.69,0.08,2.06] size=[0.09,0.15,2.12]
+  tags: imported(12)
+- Frame3: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.029 bbox=[1.91,-0.08,-0.06]..[2.00,0.08,2.06] size=[0.09,0.15,2.12]
+  tags: imported(12)
+- Glass: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.021 bbox=[-1.89,-0.11,0.26]..[-0.71,-0.09,1.74] size=[1.18,0.01,1.48]
+  tags: imported(12)
+- Leaf: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.021 bbox=[-0.59,-0.11,0.33]..[0.59,-0.09,1.81] size=[1.18,0.01,1.48]
+  tags: imported(12)
+- Rail0: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.156 bbox=[-2.05,-0.14,-0.02]..[2.05,0.06,0.17] size=[4.10,0.20,0.19]
+  tags: imported(12)
+- Rail1: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.156 bbox=[-2.05,-0.14,1.82]..[2.05,0.06,2.01] size=[4.10,0.20,0.19]
+  tags: imported(12)
+- Shelf0: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00900 bbox=[-1.90,0.04,0.53]..[-0.70,0.14,0.61] size=[1.20,0.10,0.08]
+  tags: imported(12)
+- Shelf1: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00900 bbox=[-0.60,0.04,0.53]..[0.60,0.14,0.61] size=[1.20,0.10,0.08]
+  tags: imported(12)
+- Shelf2: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00900 bbox=[0.70,0.04,0.53]..[1.90,0.14,0.61] size=[1.20,0.10,0.08]
+  tags: imported(12)
+- Sign: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.021 bbox=[0.71,-0.11,0.26]..[1.89,-0.09,1.74] size=[1.18,0.01,1.48]
+  tags: imported(12)
+- Wall: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.882 bbox=[-2.10,0.17,-0.05]..[2.10,0.27,2.05] size=[4.20,0.10,2.10]
+  tags: imported(12)
+diff: +Book00 (vol=0.00551); +Book01 (vol=0.00697); +Book02 (vol=0.00842); +Book03 (vol=0.00988); +Book10 (vol=0.00551); +Book11 (vol=0.00697); +Book12 (vol=0.00842); +Book13 (vol=0.00988); +Book20 (vol=0.00551); +Book21 (vol=0.00697); +Book22 (vol=0.00842); +Book23 (vol=0.00988); +Frame0 (vol=0.029); +Frame1 (vol=0.029); +Frame2 (vol=0.029); +Frame3 (vol=0.029); +Glass (vol=0.021); +Leaf (vol=0.021); +Rail0 (vol=0.156); +Rail1 (vol=0.156); +Shelf0 (vol=0.00900); +Shelf1 (vol=0.00900); +Shelf2 (vol=0.00900); +Sign (vol=0.021); +Wall (vol=0.882)
+OK [0.78ms] parts=25
+- Book00: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00551 bbox=[-1.77,0.05,0.61]..[-1.59,0.14,0.95] size=[0.18,0.09,0.34]
+  tags: imported(12)
+- Book01: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00697 bbox=[-1.54,0.05,0.61]..[-1.36,0.14,1.04] size=[0.18,0.09,0.43]
+  tags: imported(12)
+- Book02: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00842 bbox=[-1.31,0.05,0.61]..[-1.13,0.14,1.13] size=[0.18,0.09,0.52]
+  tags: imported(12)
+- Book03: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00988 bbox=[-1.08,0.05,0.61]..[-0.90,0.14,1.22] size=[0.18,0.09,0.61]
+  tags: imported(12)
+- Book10: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00551 bbox=[-0.47,0.05,0.61]..[-0.29,0.14,0.95] size=[0.18,0.09,0.34]
+  tags: imported(12)
+- Book11: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00697 bbox=[-0.24,0.05,0.61]..[-0.06,0.14,1.04] size=[0.18,0.09,0.43]
+  tags: imported(12)
+- Book12: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00842 bbox=[-0.01,0.05,0.61]..[0.17,0.14,1.13] size=[0.18,0.09,0.52]
+  tags: imported(12)
+- Book13: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00988 bbox=[0.22,0.05,0.61]..[0.40,0.14,1.22] size=[0.18,0.09,0.61]
+  tags: imported(12)
+- Book20: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00551 bbox=[0.83,0.05,0.61]..[1.01,0.14,0.95] size=[0.18,0.09,0.34]
+  tags: imported(12)
+- Book21: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00697 bbox=[1.06,0.05,0.61]..[1.24,0.14,1.04] size=[0.18,0.09,0.43]
+  tags: imported(12)
+- Book22: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00842 bbox=[1.29,0.05,0.61]..[1.47,0.14,1.13] size=[0.18,0.09,0.52]
+  tags: imported(12)
+- Book23: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00988 bbox=[1.52,0.05,0.61]..[1.70,0.14,1.22] size=[0.18,0.09,0.61]
+  tags: imported(12)
+- Frame0: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.029 bbox=[-2.00,-0.08,-0.06]..[-1.91,0.08,2.06] size=[0.09,0.15,2.12]
+  tags: imported(12)
+- Frame1: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.029 bbox=[-0.69,-0.08,-0.06]..[-0.60,0.08,2.06] size=[0.09,0.15,2.12]
+  tags: imported(12)
+- Frame2: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.029 bbox=[0.60,-0.08,-0.06]..[0.69,0.08,2.06] size=[0.09,0.15,2.12]
+  tags: imported(12)
+- Frame3: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.029 bbox=[1.91,-0.08,-0.06]..[2.00,0.08,2.06] size=[0.09,0.15,2.12]
+  tags: imported(12)
+- Glass: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.021 bbox=[-1.89,-0.11,0.26]..[-0.71,-0.09,1.74] size=[1.18,0.01,1.48]
+  tags: imported(12)
+- Leaf: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.021 bbox=[-0.59,-0.11,0.33]..[0.59,-0.09,1.81] size=[1.18,0.01,1.48]
+  tags: imported(12)
+- Rail0: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.156 bbox=[-2.05,-0.14,-0.02]..[2.05,0.06,0.17] size=[4.10,0.20,0.19]
+  tags: imported(12)
+- Rail1: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.156 bbox=[-2.05,-0.14,1.82]..[2.05,0.06,2.01] size=[4.10,0.20,0.19]
+  tags: imported(12)
+- Shelf0: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00900 bbox=[-1.90,0.04,0.53]..[-0.70,0.14,0.61] size=[1.20,0.10,0.08]
+  tags: imported(12)
+- Shelf1: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00900 bbox=[-0.60,0.04,0.53]..[0.60,0.14,0.61] size=[1.20,0.10,0.08]
+  tags: imported(12)
+- Shelf2: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00900 bbox=[0.70,0.04,0.53]..[1.90,0.14,0.61] size=[1.20,0.10,0.08]
+  tags: imported(12)
+- Sign: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.021 bbox=[0.71,-0.11,0.26]..[1.89,-0.09,1.74] size=[1.18,0.01,1.48]
+  tags: imported(12)
+- Wall: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.882 bbox=[-2.10,0.17,-0.05]..[2.10,0.27,2.05] size=[4.20,0.10,2.10]
+  tags: imported(12)
+diff: +Book00 (vol=0.00551); +Book01 (vol=0.00697); +Book02 (vol=0.00842); +Book03 (vol=0.00988); +Book10 (vol=0.00551); +Book11 (vol=0.00697); +Book12 (vol=0.00842); +Book13 (vol=0.00988); +Book20 (vol=0.00551); +Book21 (vol=0.00697); +Book22 (vol=0.00842); +Book23 (vol=0.00988); +Frame0 (vol=0.029); +Frame1 (vol=0.029); +Frame2 (vol=0.029); +Frame3 (vol=0.029); +Glass (vol=0.021); +Leaf (vol=0.021); +Rail0 (vol=0.156); +Rail1 (vol=0.156); +Shelf0 (vol=0.00900); +Shelf1 (vol=0.00900); +Shelf2 (vol=0.00900); +Sign (vol=0.021); +Wall (vol=0.882)
+OK [0.65ms] parts=2
+- Second: V=56 F=84 WT=ok NM=0 B=0 g=0 vol=0.140 bbox=[-0.50,-0.01,0.70]..[7.70,0.01,1.70] size=[8.20,0.02,1.00]
+  tags: imported(84)
+- Tile: V=56 F=84 WT=ok NM=0 B=0 g=0 vol=0.140 bbox=[-0.50,-0.01,-0.50]..[7.70,0.01,0.50] size=[8.20,0.02,1.00]
+  tags: imported(84)
+diff: +Second (vol=0.140); +Tile (vol=0.140)
+OK [1.00ms] parts=2
+- Second: V=56 F=84 WT=ok NM=0 B=0 g=0 vol=0.140 bbox=[-0.50,-0.01,0.70]..[7.70,0.01,1.70] size=[8.20,0.02,1.00]
+  tags: imported(84)
+- Tile: V=56 F=84 WT=ok NM=0 B=0 g=0 vol=0.140 bbox=[-0.50,-0.01,-0.50]..[7.70,0.01,0.50] size=[8.20,0.02,1.00]
+  tags: imported(84)
+diff: +Second (vol=0.140); +Tile (vol=0.140)
+OK [0.45ms] parts=9
+- Bar0: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=1.32e-8 bbox=[0.04,-0.01,0.01]..[0.04,-0.01,0.04] size=[0.00,0.00,0.02]
+  tags: imported(12)
+- Bar1: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=1.32e-8 bbox=[0.04,-0.01,0.01]..[0.04,-0.01,0.04] size=[0.00,0.00,0.02]
+  tags: imported(12)
+- Bar2: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=1.32e-8 bbox=[0.04,-0.00,0.01]..[0.04,-0.00,0.04] size=[0.00,0.00,0.02]
+  tags: imported(12)
+- Bar3: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=1.32e-8 bbox=[0.04,0.00,0.01]..[0.04,0.00,0.04] size=[0.00,0.00,0.02]
+  tags: imported(12)
+- Bar4: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=1.32e-8 bbox=[0.04,0.01,0.01]..[0.04,0.01,0.04] size=[0.00,0.00,0.02]
+  tags: imported(12)
+- Decal: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=1.27e-6 bbox=[-0.03,-0.02,0.01]..[0.03,-0.02,0.11] size=[0.07,0.00,0.10]
+  tags: imported(12)
+- Foot: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=1.46e-5 bbox=[-0.04,-0.02,0.00]..[0.04,0.02,0.01] size=[0.07,0.04,0.00]
+  tags: imported(12)
+- Seal: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=1.75e-5 bbox=[-0.04,-0.02,0.11]..[0.04,0.02,0.12] size=[0.07,0.04,0.01]
+  tags: imported(12)
+- Tea: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=3.36e-4 bbox=[-0.04,-0.02,-0.00]..[0.04,0.02,0.12] size=[0.07,0.04,0.12]
+  tags: imported(12)
+diff: +Bar0 (vol=1.32e-8); +Bar1 (vol=1.32e-8); +Bar2 (vol=1.32e-8); +Bar3 (vol=1.32e-8); +Bar4 (vol=1.32e-8); +Decal (vol=1.27e-6); +Foot (vol=1.46e-5); +Seal (vol=1.75e-5); +Tea (vol=3.36e-4)
+OK [1.00ms] parts=25
+- Book00: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00551 bbox=[-1.77,0.05,0.61]..[-1.59,0.14,0.95] size=[0.18,0.09,0.34]
+  tags: imported(12)
+- Book01: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00697 bbox=[-1.54,0.05,0.61]..[-1.36,0.14,1.04] size=[0.18,0.09,0.43]
+  tags: imported(12)
+- Book02: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00842 bbox=[-1.31,0.05,0.61]..[-1.13,0.14,1.13] size=[0.18,0.09,0.52]
+  tags: imported(12)
+- Book03: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00988 bbox=[-1.08,0.05,0.61]..[-0.90,0.14,1.22] size=[0.18,0.09,0.61]
+  tags: imported(12)
+- Book10: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00551 bbox=[-0.47,0.05,0.61]..[-0.29,0.14,0.95] size=[0.18,0.09,0.34]
+  tags: imported(12)
+- Book11: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00697 bbox=[-0.24,0.05,0.61]..[-0.06,0.14,1.04] size=[0.18,0.09,0.43]
+  tags: imported(12)
+- Book12: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00842 bbox=[-0.01,0.05,0.61]..[0.17,0.14,1.13] size=[0.18,0.09,0.52]
+  tags: imported(12)
+- Book13: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00988 bbox=[0.22,0.05,0.61]..[0.40,0.14,1.22] size=[0.18,0.09,0.61]
+  tags: imported(12)
+- Book20: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00551 bbox=[0.83,0.05,0.61]..[1.01,0.14,0.95] size=[0.18,0.09,0.34]
+  tags: imported(12)
+- Book21: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00697 bbox=[1.06,0.05,0.61]..[1.24,0.14,1.04] size=[0.18,0.09,0.43]
+  tags: imported(12)
+- Book22: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00842 bbox=[1.29,0.05,0.61]..[1.47,0.14,1.13] size=[0.18,0.09,0.52]
+  tags: imported(12)
+- Book23: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00988 bbox=[1.52,0.05,0.61]..[1.70,0.14,1.22] size=[0.18,0.09,0.61]
+  tags: imported(12)
+- Frame0: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.029 bbox=[-2.00,-0.08,-0.06]..[-1.91,0.08,2.06] size=[0.09,0.15,2.12]
+  tags: imported(12)
+- Frame1: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.029 bbox=[-0.69,-0.08,-0.06]..[-0.60,0.08,2.06] size=[0.09,0.15,2.12]
+  tags: imported(12)
+- Frame2: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.029 bbox=[0.60,-0.08,-0.06]..[0.69,0.08,2.06] size=[0.09,0.15,2.12]
+  tags: imported(12)
+- Frame3: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.029 bbox=[1.91,-0.08,-0.06]..[2.00,0.08,2.06] size=[0.09,0.15,2.12]
+  tags: imported(12)
+- Glass: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.021 bbox=[-1.89,-0.11,0.26]..[-0.71,-0.09,1.74] size=[1.18,0.01,1.48]
+  tags: imported(12)
+- Leaf: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.021 bbox=[-0.59,-0.11,0.33]..[0.59,-0.09,1.81] size=[1.18,0.01,1.48]
+  tags: imported(12)
+- Rail0: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.156 bbox=[-2.05,-0.14,-0.02]..[2.05,0.06,0.17] size=[4.10,0.20,0.19]
+  tags: imported(12)
+- Rail1: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.156 bbox=[-2.05,-0.14,1.82]..[2.05,0.06,2.01] size=[4.10,0.20,0.19]
+  tags: imported(12)
+- Shelf0: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00900 bbox=[-1.90,0.04,0.53]..[-0.70,0.14,0.61] size=[1.20,0.10,0.08]
+  tags: imported(12)
+- Shelf1: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00900 bbox=[-0.60,0.04,0.53]..[0.60,0.14,0.61] size=[1.20,0.10,0.08]
+  tags: imported(12)
+- Shelf2: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00900 bbox=[0.70,0.04,0.53]..[1.90,0.14,0.61] size=[1.20,0.10,0.08]
+  tags: imported(12)
+- Sign: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.021 bbox=[0.71,-0.11,0.26]..[1.89,-0.09,1.74] size=[1.18,0.01,1.48]
+  tags: imported(12)
+- Wall: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.882 bbox=[-2.10,0.17,-0.05]..[2.10,0.27,2.05] size=[4.20,0.10,2.10]
+  tags: imported(12)
+diff: +Book00 (vol=0.00551); +Book01 (vol=0.00697); +Book02 (vol=0.00842); +Book03 (vol=0.00988); +Book10 (vol=0.00551); +Book11 (vol=0.00697); +Book12 (vol=0.00842); +Book13 (vol=0.00988); +Book20 (vol=0.00551); +Book21 (vol=0.00697); +Book22 (vol=0.00842); +Book23 (vol=0.00988); +Frame0 (vol=0.029); +Frame1 (vol=0.029); +Frame2 (vol=0.029); +Frame3 (vol=0.029); +Glass (vol=0.021); +Leaf (vol=0.021); +Rail0 (vol=0.156); +Rail1 (vol=0.156); +Shelf0 (vol=0.00900); +Shelf1 (vol=0.00900); +Shelf2 (vol=0.00900); +Sign (vol=0.021); +Wall (vol=0.882)
+OK [1.27ms] parts=1
+- p: V=112 F=168 WT=ok NM=0 B=0 g=0 vol=0.280 bbox=[-0.30,-0.01,-0.50]..[7.90,0.01,1.70] size=[8.20,0.02,2.20]
+  tags: imported(168)
+diff: +p (vol=0.280)
+OK [0.12ms] parts=1
+- p: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=1.000 bbox=[-0.50,-0.50,-0.50]..[0.50,0.50,0.50] size=[1.00,1.00,1.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+diff: +p (vol=1.000)
+OK [0.23ms] parts=1
+- p: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.020 bbox=[-0.30,-0.01,-0.50]..[0.70,0.01,0.50] size=[1.00,0.02,1.00]
+  tags: imported(12)
+diff: +p (vol=0.020)
+OK [0.30ms] parts=1
+- p: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.020 bbox=[-0.30,-0.01,-0.50]..[0.70,0.01,0.50] size=[1.00,0.02,1.00]
+  tags: imported(12)
+diff: +p (vol=0.020)
+OK [0.22ms] parts=1
+- p: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.020 bbox=[-0.30,-0.01,-0.50]..[0.70,0.01,0.50] size=[1.00,0.02,1.00]
+  tags: imported(12)
+diff: +p (vol=0.020)
+OK [0.23ms] parts=1
+- p: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.020 bbox=[-0.30,-0.01,-0.50]..[0.70,0.01,0.50] size=[1.00,0.02,1.00]
+  tags: imported(12)
+diff: +p (vol=0.020)
+OK [1.40ms] parts=25
+- Book00: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00551 bbox=[-1.77,0.05,0.61]..[-1.59,0.14,0.95] size=[0.18,0.09,0.34]
+  tags: imported(12)
+- Book01: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00697 bbox=[-1.54,0.05,0.61]..[-1.36,0.14,1.04] size=[0.18,0.09,0.43]
+  tags: imported(12)
+- Book02: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00842 bbox=[-1.31,0.05,0.61]..[-1.13,0.14,1.13] size=[0.18,0.09,0.52]
+  tags: imported(12)
+- Book03: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00988 bbox=[-1.08,0.05,0.61]..[-0.90,0.14,1.22] size=[0.18,0.09,0.61]
+  tags: imported(12)
+- Book10: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00551 bbox=[-0.47,0.05,0.61]..[-0.29,0.14,0.95] size=[0.18,0.09,0.34]
+  tags: imported(12)
+- Book11: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00697 bbox=[-0.24,0.05,0.61]..[-0.06,0.14,1.04] size=[0.18,0.09,0.43]
+  tags: imported(12)
+- Book12: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00842 bbox=[-0.01,0.05,0.61]..[0.17,0.14,1.13] size=[0.18,0.09,0.52]
+  tags: imported(12)
+- Book13: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00988 bbox=[0.22,0.05,0.61]..[0.40,0.14,1.22] size=[0.18,0.09,0.61]
+  tags: imported(12)
+- Book20: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00551 bbox=[0.83,0.05,0.61]..[1.01,0.14,0.95] size=[0.18,0.09,0.34]
+  tags: imported(12)
+- Book21: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00697 bbox=[1.06,0.05,0.61]..[1.24,0.14,1.04] size=[0.18,0.09,0.43]
+  tags: imported(12)
+- Book22: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00842 bbox=[1.29,0.05,0.61]..[1.47,0.14,1.13] size=[0.18,0.09,0.52]
+  tags: imported(12)
+- Book23: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00988 bbox=[1.52,0.05,0.61]..[1.70,0.14,1.22] size=[0.18,0.09,0.61]
+  tags: imported(12)
+- Frame0: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.029 bbox=[-2.00,-0.08,-0.06]..[-1.91,0.08,2.06] size=[0.09,0.15,2.12]
+  tags: imported(12)
+- Frame1: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.029 bbox=[-0.69,-0.08,-0.06]..[-0.60,0.08,2.06] size=[0.09,0.15,2.12]
+  tags: imported(12)
+- Frame2: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.029 bbox=[0.60,-0.08,-0.06]..[0.69,0.08,2.06] size=[0.09,0.15,2.12]
+  tags: imported(12)
+- Frame3: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.029 bbox=[1.91,-0.08,-0.06]..[2.00,0.08,2.06] size=[0.09,0.15,2.12]
+  tags: imported(12)
+- Glass: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.021 bbox=[-1.89,-0.11,0.26]..[-0.71,-0.09,1.74] size=[1.18,0.01,1.48]
+  tags: imported(12)
+- Leaf: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.021 bbox=[-0.59,-0.11,0.33]..[0.59,-0.09,1.81] size=[1.18,0.01,1.48]
+  tags: imported(12)
+- Rail0: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.156 bbox=[-2.05,-0.14,-0.02]..[2.05,0.06,0.17] size=[4.10,0.20,0.19]
+  tags: imported(12)
+- Rail1: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.156 bbox=[-2.05,-0.14,1.82]..[2.05,0.06,2.01] size=[4.10,0.20,0.19]
+  tags: imported(12)
+- Shelf0: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00900 bbox=[-1.90,0.04,0.53]..[-0.70,0.14,0.61] size=[1.20,0.10,0.08]
+  tags: imported(12)
+- Shelf1: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00900 bbox=[-0.60,0.04,0.53]..[0.60,0.14,0.61] size=[1.20,0.10,0.08]
+  tags: imported(12)
+- Shelf2: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.00900 bbox=[0.70,0.04,0.53]..[1.90,0.14,0.61] size=[1.20,0.10,0.08]
+  tags: imported(12)
+- Sign: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.021 bbox=[0.71,-0.11,0.26]..[1.89,-0.09,1.74] size=[1.18,0.01,1.48]
+  tags: imported(12)
+- Wall: V=8 F=12 WT=ok NM=0 B=0 g=0 vol=0.882 bbox=[-2.10,0.17,-0.05]..[2.10,0.27,2.05] size=[4.20,0.10,2.10]
+  tags: imported(12)
+diff: +Book00 (vol=0.00551); +Book01 (vol=0.00697); +Book02 (vol=0.00842); +Book03 (vol=0.00988); +Book10 (vol=0.00551); +Book11 (vol=0.00697); +Book12 (vol=0.00842); +Book13 (vol=0.00988); +Book20 (vol=0.00551); +Book21 (vol=0.00697); +Book22 (vol=0.00842); +Book23 (vol=0.00988); +Frame0 (vol=0.029); +Frame1 (vol=0.029); +Frame2 (vol=0.029); +Frame3 (vol=0.029); +Glass (vol=0.021); +Leaf (vol=0.021); +Rail0 (vol=0.156); +Rail1 (vol=0.156); +Shelf0 (vol=0.00900); +Shelf1 (vol=0.00900); +Shelf2 (vol=0.00900); +Sign (vol=0.021); +Wall (vol=0.882)
+shop [('Walnut', 'OPAQUE', None), ('Slate', 'OPAQUE', None), ('GlassArt', 'BLEND', None), ('LeafArt', 'MASK', 0.6200000047683716), ('SignArt', 'OPAQUE', None), ('Linen', 'OPAQUE', None)]
+cartonmove [('Ice', 'OPAQUE', None), ('Print', 'BLEND', None), ('Ink', 'OPAQUE', None), ('Ochre', 'OPAQUE', None), ('Marine', 'OPAQUE', None)]
+shared [('Print', 'BLEND', None), ('Print', 'MASK', 0.25), ('Print', 'MASK', 0.75), ('Print', 'OPAQUE', None), ('Print', 'MASK', 0.5), ('Print', 'BLEND', None), ('Print', 'MASK', 0.5001000165939331)]
+reverse [('Print', 'MASK', 0.5001000165939331), ('Print', 'BLEND', None), ('Print', 'MASK', 0.5), ('Print', 'OPAQUE', None), ('Print', 'MASK', 0.75), ('Print', 'MASK', 0.25), ('Print', 'BLEND', None)]
+vertex [('Print', 'BLEND', None)]
+mask [('Print', 'MASK', 0.5)]
+solid [('Print', 'OPAQUE', None)]
+fallback [('Print', 'OPAQUE', None)]
+single [('Print', 'BLEND', None), ('Print', 'MASK', 0.25), ('Print', 'MASK', 0.75), ('Print', 'OPAQUE', None), ('Print', 'MASK', 0.5), ('Print', 'BLEND', None), ('Print', 'MASK', 0.5001000165939331)]
+authored [('film', 'BLEND', None)]
+Checked edited shop, panel sharing, thresholds and fallback modes.
+15:34:30 | INFO: Data are loaded, start creating Blender stuff
+15:34:30 | INFO: Blender create Mesh node Cube.008
+15:34:30 | INFO: Blender create Mesh node Cube.009
+15:34:30 | INFO: Blender create Mesh node Cube.010
+15:34:30 | INFO: Blender create Mesh node Cube.011
+15:34:30 | INFO: Blender create Mesh node Cube.014
+15:34:30 | INFO: Blender create Mesh node Cube.015
+15:34:30 | INFO: Blender create Mesh node Cube.016
+15:34:30 | INFO: Blender create Mesh node Cube.017
+15:34:30 | INFO: Blender create Mesh node Cube.020
+15:34:30 | INFO: Blender create Mesh node Cube.021
+15:34:30 | INFO: Blender create Mesh node Cube.022
+15:34:30 | INFO: Blender create Mesh node Cube.023
+15:34:30 | INFO: Blender create Mesh node Cube.001
+15:34:30 | INFO: Blender create Mesh node Cube.002
+15:34:30 | INFO: Blender create Mesh node Cube.003
+15:34:30 | INFO: Blender create Mesh node Cube.004
+15:34:30 | INFO: Blender create Mesh node Cube.012
+15:34:30 | INFO: Blender create Mesh node Cube.018
+15:34:30 | INFO: Blender create Mesh node Cube.005
+15:34:30 | INFO: Blender create Mesh node Cube.006
+15:34:30 | INFO: Blender create Mesh node Cube.007
+15:34:30 | INFO: Blender create Mesh node Cube.013
+15:34:30 | INFO: Blender create Mesh node Cube.019
+15:34:30 | INFO: Blender create Mesh node Cube.024
+15:34:30 | INFO: Blender create Mesh node Cube
+15:34:30 | INFO: glTF import finished in 0.02s
+00:07.745  render           | Saved: '$BUILD/smoke-alpha/shop-ref.png'
+15:34:37 | INFO: Data are loaded, start creating Blender stuff
+15:34:37 | INFO: Blender create Mesh node Book00
+15:34:37 | INFO: Blender create Mesh node Book01
+15:34:37 | INFO: Blender create Mesh node Glass
+15:34:37 | INFO: Blender create Mesh node Leaf
+15:34:37 | INFO: Blender create Mesh node Sign
+15:34:37 | INFO: Blender create Mesh node Wall
+15:34:37 | INFO: glTF import finished in 0.01s
+00:12.375  render           | Saved: '$BUILD/smoke-alpha/shop-base.png'
+15:34:41 | INFO: Data are loaded, start creating Blender stuff
+15:34:41 | INFO: Blender create Mesh node Book00
+15:34:41 | INFO: Blender create Mesh node Book01
+15:34:41 | INFO: Blender create Mesh node Glass
+15:34:41 | INFO: Blender create Mesh node Leaf
+15:34:41 | INFO: Blender create Mesh node Sign
+15:34:41 | INFO: Blender create Mesh node Wall
+15:34:41 | INFO: glTF import finished in 0.01s
+00:21.172  render           | Saved: '$BUILD/smoke-alpha/shop-fix.png'
+15:34:50 | INFO: Data are loaded, start creating Blender stuff
+15:34:50 | INFO: Blender create Mesh node Cube.004
+15:34:50 | INFO: Blender create Mesh node Cube.005
+15:34:50 | INFO: Blender create Mesh node Cube.006
+15:34:50 | INFO: Blender create Mesh node Cube.007
+15:34:50 | INFO: Blender create Mesh node Cube.008
+15:34:50 | INFO: Blender create Mesh node Cube.002
+15:34:50 | INFO: Blender create Mesh node Cube.003
+15:34:50 | INFO: Blender create Mesh node Cube.001
+15:34:50 | INFO: Blender create Mesh node Cube
+15:34:50 | INFO: glTF import finished in 0.01s
+00:24.714  render           | Saved: '$BUILD/smoke-alpha/cartonmove-ref.png'
+15:34:54 | INFO: Data are loaded, start creating Blender stuff
+15:34:54 | INFO: Blender create Mesh node Bar0
+15:34:54 | INFO: Blender create Mesh node Decal
+15:34:54 | INFO: Blender create Mesh node Foot
+15:34:54 | INFO: Blender create Mesh node Seal
+15:34:54 | INFO: Blender create Mesh node Tea
+15:34:54 | INFO: glTF import finished in 0.01s
+00:27.503  render           | Saved: '$BUILD/smoke-alpha/cartonmove-base.png'
+15:34:57 | INFO: Data are loaded, start creating Blender stuff
+15:34:57 | INFO: Blender create Mesh node Bar0
+15:34:57 | INFO: Blender create Mesh node Decal
+15:34:57 | INFO: Blender create Mesh node Foot
+15:34:57 | INFO: Blender create Mesh node Seal
+15:34:57 | INFO: Blender create Mesh node Tea
+15:34:57 | INFO: glTF import finished in 0.01s
+00:32.980  render           | Saved: '$BUILD/smoke-alpha/cartonmove-fix.png'
+15:35:02 | INFO: Data are loaded, start creating Blender stuff
+15:35:02 | INFO: Blender create Mesh node Cube
+15:35:02 | INFO: glTF import finished in 0.01s
+00:40.057  render           | Saved: '$BUILD/smoke-alpha/shared-ref.png'
+15:35:09 | INFO: Data are loaded, start creating Blender stuff
+15:35:09 | INFO: Blender create Mesh node Second
+15:35:09 | INFO: glTF import finished in 0.00s
+00:46.771  render           | Saved: '$BUILD/smoke-alpha/shared-base.png'
+15:35:16 | INFO: Data are loaded, start creating Blender stuff
+15:35:16 | INFO: Blender create Mesh node Second
+15:35:16 | INFO: glTF import finished in 0.01s
+00:52.180  render           | Saved: '$BUILD/smoke-alpha/shared-fix.png'
+15:35:21 | INFO: Data are loaded, start creating Blender stuff
+15:35:21 | INFO: Blender create Mesh node Cube
+15:35:21 | INFO: glTF import finished in 0.01s
+00:56.258  render           | Saved: '$BUILD/smoke-alpha/reverse-ref.png'
+15:35:25 | INFO: Data are loaded, start creating Blender stuff
+15:35:25 | INFO: Blender create Mesh node Second
+15:35:25 | INFO: glTF import finished in 0.01s
+01:00.047  render           | Saved: '$BUILD/smoke-alpha/reverse-base.png'
+15:35:29 | INFO: Data are loaded, start creating Blender stuff
+15:35:29 | INFO: Blender create Mesh node Second
+15:35:29 | INFO: glTF import finished in 0.01s
+01:04.776  render           | Saved: '$BUILD/smoke-alpha/reverse-fix.png'
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 01:35:57)
+
+Blender quit
+shop {'base': 18.237388484848484, 'fix': 0.002459393939393939}
+cartonmove {'base': 11.073343098958333, 'fix': 0.00029622395833333334}
+shared {'base': 15.450310090702947, 'fix': 0.02009297052154195}
+reverse {'base': 15.450310090702947, 'fix': 0.02009297052154195}
+ERR: line 4: load(): read absent.glb: No such file or directory (os error 2) (usage: load("path.glb|obj|stl", yup=))
+ERR: line 4: load(): read absent.glb: No such file or directory (os error 2) (usage: load("path.glb|obj|stl", yup=))
+again-base.glb { numErrors: 0, numWarnings: 0, numInfos: 9, numHints: 0 }
+again-fix.glb { numErrors: 0, numWarnings: 0, numInfos: 9, numHints: 0 }
+authored-base.glb { numErrors: 0, numWarnings: 0, numInfos: 0, numHints: 0 }
+authored-fix.glb { numErrors: 0, numWarnings: 0, numInfos: 0, numHints: 0 }
+carton.glb { numErrors: 0, numWarnings: 0, numInfos: 9, numHints: 0 }
+cartonmove-base.glb { numErrors: 0, numWarnings: 0, numInfos: 10, numHints: 0 }
+cartonmove-fix.glb { numErrors: 0, numWarnings: 0, numInfos: 10, numHints: 0 }
+fallback-base.glb { numErrors: 0, numWarnings: 0, numInfos: 1, numHints: 0 }
+fallback-fix.glb { numErrors: 0, numWarnings: 0, numInfos: 1, numHints: 0 }
+fallback.glb { numErrors: 0, numWarnings: 0, numInfos: 0, numHints: 0 }
+mask-base.glb { numErrors: 0, numWarnings: 0, numInfos: 1, numHints: 0 }
+mask-fix.glb { numErrors: 0, numWarnings: 0, numInfos: 1, numHints: 0 }
+mask.glb { numErrors: 0, numWarnings: 0, numInfos: 0, numHints: 0 }
+reverse-base.glb { numErrors: 0, numWarnings: 0, numInfos: 7, numHints: 0 }
+reverse-fix.glb { numErrors: 0, numWarnings: 0, numInfos: 7, numHints: 0 }
+reverse.glb { numErrors: 0, numWarnings: 0, numInfos: 0, numHints: 0 }
+rolled-base.glb { numErrors: 0, numWarnings: 0, numInfos: 9, numHints: 0 }
+rolled-fix.glb { numErrors: 0, numWarnings: 0, numInfos: 9, numHints: 0 }
+shared-base.glb { numErrors: 0, numWarnings: 0, numInfos: 7, numHints: 0 }
+shared-fix.glb { numErrors: 0, numWarnings: 0, numInfos: 7, numHints: 0 }
+shared.glb { numErrors: 0, numWarnings: 0, numInfos: 0, numHints: 0 }
+shop-base.glb { numErrors: 0, numWarnings: 0, numInfos: 9, numHints: 0 }
+shop-fix.glb { numErrors: 0, numWarnings: 0, numInfos: 9, numHints: 0 }
+shop.glb { numErrors: 0, numWarnings: 0, numInfos: 22, numHints: 0 }
+single-base.glb { numErrors: 0, numWarnings: 0, numInfos: 7, numHints: 0 }
+single-fix.glb { numErrors: 0, numWarnings: 0, numInfos: 7, numHints: 0 }
+solid-base.glb { numErrors: 0, numWarnings: 0, numInfos: 1, numHints: 0 }
+solid-fix.glb { numErrors: 0, numWarnings: 0, numInfos: 1, numHints: 0 }
+solid.glb { numErrors: 0, numWarnings: 0, numInfos: 0, numHints: 0 }
+tile.glb { numErrors: 0, numWarnings: 0, numInfos: 0, numHints: 0 }
+vertex-base.glb { numErrors: 0, numWarnings: 0, numInfos: 2, numHints: 0 }
+vertex-fix.glb { numErrors: 0, numWarnings: 0, numInfos: 2, numHints: 0 }
+vertex.glb { numErrors: 0, numWarnings: 0, numInfos: 2, numHints: 0 }

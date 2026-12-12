@@ -1,0 +1,4 @@
+load_scene("cabinet.glb")
+HandleLeft = HandleLeft | move(0.06,-0.02,0.03)
+group("Cabinet/Frame","Back",pivot=(0.2,0.1,1.1))
+group("Cabinet/Frame/Left","HandleLeft",pivot=(-0.52,-0.38,1.05))

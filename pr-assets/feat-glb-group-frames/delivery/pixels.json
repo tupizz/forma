@@ -1,0 +1,50 @@
+{
+  "default": {
+    "mae_rgb_255": 7.70047633744856,
+    "pixels_above_10_in_any_channel": 97240,
+    "region": [
+      220,
+      370,
+      550,
+      570
+    ],
+    "region_mae_rgb_255": 17.73160606060606,
+    "region_pixels_above_10": 24213
+  },
+  "frames": {
+    "mae_rgb_255": 0.13057973251028807,
+    "pixels_above_10_in_any_channel": 2593,
+    "region": [
+      220,
+      370,
+      550,
+      570
+    ],
+    "region_mae_rgb_255": 0.9309141414141414,
+    "region_pixels_above_10": 2086
+  },
+  "frames_raised_2mm": {
+    "mae_rgb_255": 0.12955606995884772,
+    "pixels_above_10_in_any_channel": 2580,
+    "region": [
+      220,
+      370,
+      550,
+      570
+    ],
+    "region_mae_rgb_255": 0.9275656565656566,
+    "region_pixels_above_10": 2081
+  },
+  "bay_raised_2mm": {
+    "mae_rgb_255": 0.0022103909465020577,
+    "pixels_above_10_in_any_channel": 0,
+    "region": [
+      220,
+      370,
+      550,
+      570
+    ],
+    "region_mae_rgb_255": 0.006702020202020202,
+    "region_pixels_above_10": 0
+  }
+}

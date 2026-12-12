@@ -1,0 +1,2 @@
+load_scene("shop.glb")
+Leaf = Leaf | move(0,0,0.07)

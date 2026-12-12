@@ -1,0 +1,31 @@
+{
+  "upstream": "837361a985f43249777c91a2c88776344735c15d",
+  "head": "3a7d0e6f238a878e9ad721a3db6886aba4714e5e",
+  "before_tree": "8e83164632868c69fe30d5b9a9fb6aaec315b5be",
+  "after_tree": "cc782765ceecaf282fb90cadd21a9e3c8172711a",
+  "sizes_before": {
+    "cli": 3148352,
+    "mcp": 3147760,
+    "wasm": 1643678,
+    "tokens": 1069
+  },
+  "sizes_after": {
+    "cli": 3148352,
+    "mcp": 3147760,
+    "wasm": 1642376,
+    "tokens": 1069
+  },
+  "validator": {
+    "files": 33,
+    "numErrors": 0,
+    "numWarnings": 0,
+    "numInfos": 159,
+    "numHints": 0
+  },
+  "release": {
+    "passed": 613,
+    "failed": 0,
+    "ignored": 0,
+    "filtered": 1
+  }
+}
