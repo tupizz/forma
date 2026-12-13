@@ -1,0 +1,1 @@
+wasm-opt -Oz --enable-simd --enable-bulk-memory --enable-sign-ext --enable-mutable-globals --enable-nontrapping-float-to-int target/wasm32-unknown-unknown/wasm-release/sculta_wasm.wasm -o $SCRATCH/full/rebuilt.wasm 

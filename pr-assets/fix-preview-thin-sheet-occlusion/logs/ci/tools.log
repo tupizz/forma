@@ -1,0 +1,11 @@
+server: {'name': 'sculta-mcp', 'version': '0.4.6'} exit: 0
+tools: ['eval', 'inspect', 'tx', 'export']
+tools array, compact json.dumps (repo method): o200k_tokens=1127 bytes=3455 chars=3455 chars/4=864
+tools array, compact, ensure_ascii=False: o200k_tokens=1127 bytes=3455 chars=3455 chars/4=864
+result object, compact: o200k_tokens=1129 bytes=3465 chars=3465 chars/4=866
+raw tools/list response line as sent by server: o200k_tokens=1143 bytes=3499 chars=3499 chars/4=875
+tools array, pretty indent=2: o200k_tokens=1429 bytes=4706 chars=4706 chars/4=1176
+  tool eval: o200k_tokens=868 bytes=2436 chars=2436 chars/4=609
+  tool inspect: o200k_tokens=79 bytes=320 chars=320 chars/4=80
+  tool tx: o200k_tokens=62 bytes=261 chars=261 chars/4=65
+  tool export: o200k_tokens=119 bytes=433 chars=433 chars/4=108

@@ -1,0 +1,30 @@
+Clean export replay, 2026-12-13
+Base ad920b892b0e4db71b7876c4367418a1d02ffeca
+Patch 94d91f6854cd78ca91dae2a927c7be384c984771
+Both release binaries rebuilt from separate exports with cargo build --locked --release -p sculta-cli.
+The four sheet_ regression tests passed on the patch.
+bash kit/replay.sh "$tmp/replay" "$before" "$after"
+All four score sections (base, fixed, cycles, stress) match the archived results.
+1428 byte-identical PNGs and 18 additional PNGs with identical decoded RGBA samples.
+1446 images compared. The optional #476 combination is covered by the original run only.
+The full release workflow, budgets and benchmark data in the archive come from the original run on these same commits.
+Archive SHA256 7cd284d174ddc6db686b7801471b81dac32da468e232461bc940f7f18b0371fc
+Images with container differences only
+aperture/w0-test.png
+aperture/w0.08-control.png
+aperture/w0.004-test.png
+aperture/w0.004-control.png
+aperture/w0.02-test.png
+aperture/w0.02-control.png
+aperture/w0.08-test.png
+aperture/w0-control.png
+blender/yaw60-test.png
+blender/open30-control.png
+blender/open0-control.png
+blender/yaw30-control.png
+blender/open0-test.png
+blender/front-control.png
+blender/yaw60-control.png
+blender/front-test.png
+blender/open30-test.png
+blender/yaw30-test.png

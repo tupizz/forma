@@ -1,0 +1,30 @@
+{
+  "base": {
+    "sculta": {
+      "size": 3265280,
+      "sha256": "94c835c4c312db16d64151a61527fd5c0a09a8e111bde4b1089b2c6565afc397"
+    },
+    "sculta-mcp": {
+      "size": 3264512,
+      "sha256": "5dc143f6bd43983490b11d7408777aece5c39a432e2e136a0c047e744b40039f"
+    },
+    "sculta.wasm": {
+      "size": 1702569,
+      "sha256": "5cd73abcd8cbb494585d5776f9128440ba25ca153bf7e3d40a8d9b6d459ccff2"
+    }
+  },
+  "fix": {
+    "sculta": {
+      "size": 3281952,
+      "sha256": "2bc4446989afb3dac90b6b2c5f221a3203387e8c1d85de30281781ea1a668e16"
+    },
+    "sculta-mcp": {
+      "size": 3264640,
+      "sha256": "b8d2994b68334ed3defa0de7db3984f6749a2ede8944138ab8cc6cd9637b183e"
+    },
+    "sculta.wasm": {
+      "size": 1707668,
+      "sha256": "fb7132b2fc1fe3b4621f7a39ec90e1fe20b709d188e927f96cba35f747af232a"
+    }
+  }
+}

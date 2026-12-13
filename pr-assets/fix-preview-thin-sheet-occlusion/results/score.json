@@ -1,0 +1,816 @@
+{
+  "base": {
+    "cabinet": {
+      "hidden": 39,
+      "leaks": 27,
+      "pixels": 13504,
+      "positive": 9,
+      "cases": {
+        "front": {
+          "blocked": true,
+          "pixels": 504
+        },
+        "target0.1": {
+          "blocked": true,
+          "pixels": 504
+        },
+        "target1": {
+          "blocked": true,
+          "pixels": 504
+        },
+        "target3": {
+          "blocked": true,
+          "pixels": 504
+        },
+        "target30": {
+          "blocked": true,
+          "pixels": 504
+        },
+        "target100": {
+          "blocked": true,
+          "pixels": 504
+        },
+        "gap0": {
+          "blocked": true,
+          "pixels": 504
+        },
+        "gap0.001": {
+          "blocked": true,
+          "pixels": 504
+        },
+        "gap0.005": {
+          "blocked": true,
+          "pixels": 504
+        },
+        "gap0.015": {
+          "blocked": true,
+          "pixels": 504
+        },
+        "gap0.02": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "gap0.05": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "sheet0.0002": {
+          "blocked": true,
+          "pixels": 504
+        },
+        "sheet0.003": {
+          "blocked": true,
+          "pixels": 504
+        },
+        "sheet0.01": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "sheet0.02": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "scale0.01": {
+          "blocked": true,
+          "pixels": 504
+        },
+        "scale0.1": {
+          "blocked": true,
+          "pixels": 504
+        },
+        "scale100": {
+          "blocked": true,
+          "pixels": 504
+        },
+        "scale1000": {
+          "blocked": true,
+          "pixels": 504
+        },
+        "width320": {
+          "blocked": true,
+          "pixels": 168
+        },
+        "width640": {
+          "blocked": true,
+          "pixels": 336
+        },
+        "width1920": {
+          "blocked": true,
+          "pixels": 1008
+        },
+        "nearNone": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "near0.001": {
+          "blocked": true,
+          "pixels": 504
+        },
+        "near0.01": {
+          "blocked": true,
+          "pixels": 504
+        },
+        "near0.1": {
+          "blocked": true,
+          "pixels": 504
+        },
+        "near1": {
+          "blocked": true,
+          "pixels": 504
+        },
+        "near3": {
+          "blocked": true,
+          "pixels": 504
+        },
+        "yaw5": {
+          "blocked": true,
+          "pixels": 495
+        },
+        "yawNoPost5": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "yaw15": {
+          "blocked": true,
+          "pixels": 474
+        },
+        "yawNoPost15": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "yaw30": {
+          "blocked": true,
+          "pixels": 439
+        },
+        "yawNoPost30": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "yaw45": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "yawNoPost45": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "yaw60": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "yawNoPost60": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "open0": {
+          "blocked": false,
+          "pixels": 16044
+        },
+        "open30": {
+          "blocked": false,
+          "pixels": 12643
+        },
+        "open60": {
+          "blocked": false,
+          "pixels": 7047
+        },
+        "proud0": {
+          "blocked": false,
+          "pixels": 16159
+        },
+        "proud30": {
+          "blocked": false,
+          "pixels": 11739
+        },
+        "proud60": {
+          "blocked": false,
+          "pixels": 6101
+        },
+        "flush0": {
+          "blocked": false,
+          "pixels": 504
+        },
+        "flush30": {
+          "blocked": false,
+          "pixels": 440
+        },
+        "flush60": {
+          "blocked": false,
+          "pixels": 5922
+        }
+      }
+    },
+    "shutter": {
+      "covered": 19,
+      "exposed": 18,
+      "rows": 1800
+    },
+    "diagonal": {
+      "total": 48,
+      "leaks": 6,
+      "pixels": 108
+    },
+    "folds": [
+      160,
+      160,
+      160,
+      0,
+      0,
+      0
+    ],
+    "slots": [
+      119,
+      0,
+      0,
+      0
+    ],
+    "bars": [
+      382,
+      377,
+      375,
+      365,
+      335
+    ],
+    "barSlot": [
+      39,
+      39,
+      39,
+      39,
+      39
+    ],
+    "seamRows": [
+      40,
+      40,
+      40,
+      40,
+      40,
+      40
+    ],
+    "rail": [
+      64,
+      202960,
+      0
+    ],
+    "changes": {
+      "archive/hero": 0,
+      "archive/inside": 0,
+      "archive/top": 0,
+      "archive/quad": 0,
+      "archive/iso": 0,
+      "archive/plan": 0,
+      "orrery/hero": 0,
+      "orrery/top": 0,
+      "orrery/quad": 0,
+      "orrery/detail": 0,
+      "orrery/iso": 0,
+      "orrery/plan": 0
+    }
+  },
+  "fixed": {
+    "cabinet": {
+      "hidden": 39,
+      "leaks": 0,
+      "pixels": 0,
+      "positive": 9,
+      "cases": {
+        "front": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "target0.1": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "target1": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "target3": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "target30": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "target100": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "gap0": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "gap0.001": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "gap0.005": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "gap0.015": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "gap0.02": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "gap0.05": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "sheet0.0002": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "sheet0.003": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "sheet0.01": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "sheet0.02": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "scale0.01": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "scale0.1": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "scale100": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "scale1000": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "width320": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "width640": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "width1920": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "nearNone": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "near0.001": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "near0.01": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "near0.1": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "near1": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "near3": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "yaw5": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "yawNoPost5": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "yaw15": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "yawNoPost15": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "yaw30": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "yawNoPost30": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "yaw45": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "yawNoPost45": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "yaw60": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "yawNoPost60": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "open0": {
+          "blocked": false,
+          "pixels": 16044
+        },
+        "open30": {
+          "blocked": false,
+          "pixels": 12643
+        },
+        "open60": {
+          "blocked": false,
+          "pixels": 7048
+        },
+        "proud0": {
+          "blocked": false,
+          "pixels": 16159
+        },
+        "proud30": {
+          "blocked": false,
+          "pixels": 11737
+        },
+        "proud60": {
+          "blocked": false,
+          "pixels": 6099
+        },
+        "flush0": {
+          "blocked": false,
+          "pixels": 504
+        },
+        "flush30": {
+          "blocked": false,
+          "pixels": 438
+        },
+        "flush60": {
+          "blocked": false,
+          "pixels": 5920
+        }
+      }
+    },
+    "shutter": {
+      "covered": 19,
+      "exposed": 23,
+      "rows": 2300
+    },
+    "diagonal": {
+      "total": 48,
+      "leaks": 0,
+      "pixels": 0
+    },
+    "folds": [
+      160,
+      160,
+      160,
+      160,
+      160,
+      160
+    ],
+    "slots": [
+      119,
+      119,
+      119,
+      119
+    ],
+    "bars": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "barSlot": [
+      39,
+      39,
+      39,
+      39,
+      39
+    ],
+    "seamRows": [
+      40,
+      40,
+      40,
+      40,
+      40,
+      40
+    ],
+    "rail": [
+      64,
+      202960,
+      0
+    ],
+    "changes": {
+      "archive/hero": 7901,
+      "archive/inside": 7251,
+      "archive/top": 0,
+      "archive/quad": 0,
+      "archive/iso": 0,
+      "archive/plan": 10636,
+      "orrery/hero": 7477,
+      "orrery/top": 0,
+      "orrery/quad": 0,
+      "orrery/detail": 8286,
+      "orrery/iso": 0,
+      "orrery/plan": 10627
+    }
+  },
+  "joint": {
+    "cabinet": {
+      "hidden": 39,
+      "leaks": 0,
+      "pixels": 0,
+      "positive": 9,
+      "cases": {
+        "front": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "target0.1": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "target1": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "target3": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "target30": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "target100": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "gap0": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "gap0.001": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "gap0.005": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "gap0.015": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "gap0.02": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "gap0.05": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "sheet0.0002": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "sheet0.003": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "sheet0.01": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "sheet0.02": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "scale0.01": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "scale0.1": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "scale100": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "scale1000": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "width320": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "width640": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "width1920": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "nearNone": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "near0.001": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "near0.01": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "near0.1": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "near1": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "near3": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "yaw5": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "yawNoPost5": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "yaw15": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "yawNoPost15": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "yaw30": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "yawNoPost30": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "yaw45": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "yawNoPost45": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "yaw60": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "yawNoPost60": {
+          "blocked": true,
+          "pixels": 0
+        },
+        "open0": {
+          "blocked": false,
+          "pixels": 16044
+        },
+        "open30": {
+          "blocked": false,
+          "pixels": 12643
+        },
+        "open60": {
+          "blocked": false,
+          "pixels": 7048
+        },
+        "proud0": {
+          "blocked": false,
+          "pixels": 16159
+        },
+        "proud30": {
+          "blocked": false,
+          "pixels": 11737
+        },
+        "proud60": {
+          "blocked": false,
+          "pixels": 6099
+        },
+        "flush0": {
+          "blocked": false,
+          "pixels": 504
+        },
+        "flush30": {
+          "blocked": false,
+          "pixels": 438
+        },
+        "flush60": {
+          "blocked": false,
+          "pixels": 5920
+        }
+      }
+    },
+    "shutter": {
+      "covered": 19,
+      "exposed": 23,
+      "rows": 2300
+    },
+    "diagonal": {
+      "total": 48,
+      "leaks": 0,
+      "pixels": 0
+    },
+    "folds": [
+      160,
+      160,
+      160,
+      160,
+      160,
+      160
+    ],
+    "slots": [
+      119,
+      119,
+      119,
+      119
+    ],
+    "bars": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "barSlot": [
+      39,
+      39,
+      39,
+      39,
+      39
+    ],
+    "seamRows": [
+      40,
+      40,
+      40,
+      40,
+      40,
+      40
+    ],
+    "rail": [
+      64,
+      202960,
+      0
+    ],
+    "changes": {
+      "archive/hero": 7901,
+      "archive/inside": 7251,
+      "archive/top": 0,
+      "archive/quad": 0,
+      "archive/iso": 0,
+      "archive/plan": 10636,
+      "orrery/hero": 7477,
+      "orrery/top": 0,
+      "orrery/quad": 0,
+      "orrery/detail": 8286,
+      "orrery/iso": 0,
+      "orrery/plan": 10627
+    }
+  },
+  "integrationPairs": 464,
+  "cycles": {
+    "front": 0,
+    "yaw30": 0,
+    "yaw60": 0,
+    "open0": 15791,
+    "open30": 12409
+  },
+  "stress": [
+    28,
+    12,
+    0
+  ]
+}

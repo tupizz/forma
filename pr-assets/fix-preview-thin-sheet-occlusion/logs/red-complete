@@ -1,0 +1,38 @@
+   Compiling sculta-core v0.4.6 ($SCRATCH/base-tree/crates/sculta-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.33s
+     Running unittests src/lib.rs (target/debug/build/sculta-core/2d256464126adeeb/out/sculta_core-2d256464126adeeb)
+
+running 3 tests
+test render::look_at_camera_tests::camera_sheet_hides_a_nearby_edge_but_keeps_a_flush_seam ... FAILED
+test render::look_at_camera_tests::camera_sheet_keeps_long_seams_that_cross_the_view ... FAILED
+test render::look_at_camera_tests::perspective_sheet_keeps_an_edge_visible_through_a_subpixel_slit ... FAILED
+
+failures:
+
+---- render::look_at_camera_tests::camera_sheet_hides_a_nearby_edge_but_keeps_a_flush_seam stdout ----
+
+thread 'render::look_at_camera_tests::camera_sheet_hides_a_nearby_edge_but_keeps_a_flush_seam' (41792045) panicked at crates/sculta-core/src/render.rs:886:13:
+edge behind a 1 mm sheet, ortho=false
+
+---- render::look_at_camera_tests::camera_sheet_keeps_long_seams_that_cross_the_view stdout ----
+
+thread 'render::look_at_camera_tests::camera_sheet_keeps_long_seams_that_cross_the_view' (41792046) panicked at crates/sculta-core/src/render.rs:905:9:
+assertion `left == right` failed
+  left: [66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66]
+ right: [125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125, 125]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- render::look_at_camera_tests::perspective_sheet_keeps_an_edge_visible_through_a_subpixel_slit stdout ----
+
+thread 'render::look_at_camera_tests::perspective_sheet_keeps_an_edge_visible_through_a_subpixel_slit' (41792047) panicked at crates/sculta-core/src/render.rs:896:9:
+only 0 of 120 rows show the exposed edge
+
+
+failures:
+    render::look_at_camera_tests::camera_sheet_hides_a_nearby_edge_but_keeps_a_flush_seam
+    render::look_at_camera_tests::camera_sheet_keeps_long_seams_that_cross_the_view
+    render::look_at_camera_tests::perspective_sheet_keeps_an_edge_visible_through_a_subpixel_slit
+
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 58 filtered out; finished in 0.06s
+
+error: test failed, to rerun pass `-p sculta-core --lib`

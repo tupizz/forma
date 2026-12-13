@@ -1,0 +1,4 @@
+slot 0 expected 0.0 measured 0.0 center ray sample hits aperture? False
+slot 0.004 expected 0.191355 measured 0.190523 center ray sample hits aperture? False
+slot 0.02 expected 0.956776 measured 0.957059 center ray sample hits aperture? True
+slot 0.08 expected 3.827105 measured 3.828105 center ray sample hits aperture? True

@@ -1,0 +1,7 @@
+Rows losing the last orange sample of a stripe 53
+Fold and slot rows [160, 160, 160, 160, 160, 160, 119, 119, 119, 119]
+Traceback (most recent call last):
+  File "$ROUND/kit/stripe_guard.py", line 10, in <module>
+    assert all(v[-1]==0 for v in pairs) and min(rows[:6])>=155 and min(rows[6:])>=110
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

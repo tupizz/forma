@@ -1,0 +1,11 @@
+    Finished `release` profile [optimized] target(s) in 0.10s
+     Running unittests src/lib.rs (target/release/build/sculta-core/2efdabc834de6274/out/sculta_core-2efdabc834de6274)
+
+running 4 tests
+test render::look_at_camera_tests::camera_sheet_keeps_long_seams_that_cross_the_view ... ok
+test render::look_at_camera_tests::camera_sheet_has_no_pinholes_on_the_shared_diagonal ... ok
+test render::look_at_camera_tests::perspective_sheet_keeps_an_edge_visible_through_a_subpixel_slit ... ok
+test render::look_at_camera_tests::camera_sheet_hides_a_nearby_edge_but_keeps_a_flush_seam ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 58 filtered out; finished in 0.01s
+

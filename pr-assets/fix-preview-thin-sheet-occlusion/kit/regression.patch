@@ -1,0 +1,58 @@
+diff --git a/crates/sculta-core/src/render.rs b/crates/sculta-core/src/render.rs
+index 09fce447..43fdca55 100644
+--- a/crates/sculta-core/src/render.rs
++++ b/crates/sculta-core/src/render.rs
+@@ -846,6 +846,53 @@ mod look_at_camera_tests {
+         assert!(with_box(5.2) != control, "a flush box lost its outline");
+     }
+ 
++    // The centre ray hits the module's left edge. A 4 mm slit admits the ray
++    // but both neighbouring pixel centres hit the sheet at this resolution.
++    fn sheet_column(gap: f64, front: Option<f64>) -> Vec<u8> {
++        let c = Camera {
++            eye: [0.; 3], target: [0., 100., 0.], width: 640, height: 360,
++            ortho_height: None, fov_y_degrees: Some(42.), ..camera()
++        };
++        let mut scene = PolyMesh::new();
++        let mut add = |w, d, h, x, y| {
++            let mut part = make_box(w, d, h, 0);
++            part.translate(Vec3::new(x, y, 0.));
++            scene.append_mesh(&part);
++        };
++        add(0.4, 0.4, 0.4, 30., 0.); // off screen, crossing the near plane
++        add(8., 0.1, 5., 0., 6.);
++        if gap == 0. {
++            add(8., 0.001, 5., 0., 4.9005);
++        } else {
++            for side in [-1., 1.] {
++                add(4. - gap / 2., 0.001, 5., side * (2. + gap / 4.), 4.9005);
++            }
++        }
++        if let Some(y) = front {
++            add(0.6, 0.08, 1.4, 0.3, y + 0.04);
++        }
++        render_camera_png_bytes(&scene, &c).expect("render the sheet");
++        RENDER_POOL.with(|pool| {
++            let fb = pool.borrow();
++            (120..240).map(|y| fb.rgb[3 * (y * fb.w + 320)]).collect()
++        })
++    }
++
++    #[test]
++    fn perspective_sheet_hides_a_nearby_edge_but_keeps_a_flush_seam() {
++        let wall = sheet_column(0., None);
++        assert!(sheet_column(0., Some(4.911)) == wall, "edge behind a 1 mm sheet");
++        assert!(sheet_column(0., Some(4.9)) != wall, "missing flush seam");
++    }
++
++    #[test]
++    fn perspective_sheet_keeps_an_edge_visible_through_a_subpixel_slit() {
++        let wall = sheet_column(0.004, None);
++        let edge = sheet_column(0.004, Some(4.921));
++        let dark = edge.iter().zip(&wall).filter(|(a, b)| a < b).count();
++        assert!(dark >= 110, "only {dark} of 120 rows show the exposed edge");
++    }
++
+     fn camera() -> Camera {
+         Camera { eye: [0., -5., 0.], target: [0.; 3], up: [0., 0., 1.],
+             width: 200, height: 100, ortho_height: Some(4.), fov_y_degrees: None }

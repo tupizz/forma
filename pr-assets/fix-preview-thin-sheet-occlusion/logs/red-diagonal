@@ -1,0 +1,30 @@
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.3
+   Compiling thiserror v2.0.21
+   Compiling serde v1.0.229
+   Compiling serde_json v1.0.154
+   Compiling smallvec v1.16.6
+   Compiling sculta-core v0.4.6 ($REPO/crates/sculta-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.85s
+     Running unittests src/lib.rs ($SCRATCH/fixed/debug/build/sculta-core/2d256464126adeeb/out/sculta_core-2d256464126adeeb)
+
+running 1 test
+test render::look_at_camera_tests::camera_sheet_has_no_pinholes_on_the_shared_diagonal ... FAILED
+
+failures:
+
+---- render::look_at_camera_tests::camera_sheet_has_no_pinholes_on_the_shared_diagonal stdout ----
+
+thread 'render::look_at_camera_tests::camera_sheet_has_no_pinholes_on_the_shared_diagonal' (41878936) panicked at crates/sculta-core/src/render.rs:927:9:
+hole between adjacent triangles
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    render::look_at_camera_tests::camera_sheet_has_no_pinholes_on_the_shared_diagonal
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 61 filtered out; finished in 0.06s
+
+error: test failed, to rerun pass `-p sculta-core --lib`

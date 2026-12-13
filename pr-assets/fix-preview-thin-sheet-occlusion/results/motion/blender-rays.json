@@ -1,0 +1,218 @@
+{
+  "slide--0.85-00": {
+    "visible": 0,
+    "expected": 0
+  },
+  "slide--0.85-01": {
+    "visible": 0,
+    "expected": 0
+  },
+  "slide--0.85-02": {
+    "visible": 0,
+    "expected": 0
+  },
+  "slide--0.85-03": {
+    "visible": 100,
+    "expected": 100
+  },
+  "slide--0.85-04": {
+    "visible": 100,
+    "expected": 100
+  },
+  "slide--0.85-05": {
+    "visible": 100,
+    "expected": 100
+  },
+  "slide--0.85-06": {
+    "visible": 100,
+    "expected": 100
+  },
+  "slide--0.85-07": {
+    "visible": 100,
+    "expected": 100
+  },
+  "slide--0.85-08": {
+    "visible": 100,
+    "expected": 100
+  },
+  "slide--0.85-09": {
+    "visible": 100,
+    "expected": 100
+  },
+  "slide--0.85-10": {
+    "visible": 100,
+    "expected": 100
+  },
+  "slide--0.85-11": {
+    "visible": 100,
+    "expected": 100
+  },
+  "slide--0.85-12": {
+    "visible": 100,
+    "expected": 100
+  },
+  "slide--0.85-13": {
+    "visible": 0,
+    "expected": 0
+  },
+  "slide-0-00": {
+    "visible": 0,
+    "expected": 0
+  },
+  "slide-0-01": {
+    "visible": 0,
+    "expected": 0
+  },
+  "slide-0-02": {
+    "visible": 0,
+    "expected": 0
+  },
+  "slide-0-03": {
+    "visible": 0,
+    "expected": 0
+  },
+  "slide-0-04": {
+    "visible": 0,
+    "expected": 0
+  },
+  "slide-0-05": {
+    "visible": 100,
+    "expected": 100
+  },
+  "slide-0-06": {
+    "visible": 100,
+    "expected": 100
+  },
+  "slide-0-07": {
+    "visible": 100,
+    "expected": 100
+  },
+  "slide-0-08": {
+    "visible": 100,
+    "expected": 100
+  },
+  "slide-0-09": {
+    "visible": 100,
+    "expected": 100
+  },
+  "slide-0-10": {
+    "visible": 100,
+    "expected": 100
+  },
+  "slide-0-11": {
+    "visible": 100,
+    "expected": 100
+  },
+  "slide-0-12": {
+    "visible": 0,
+    "expected": 0
+  },
+  "slide-0-13": {
+    "visible": 0,
+    "expected": 0
+  },
+  "slide-0.85-00": {
+    "visible": 0,
+    "expected": 0
+  },
+  "slide-0.85-01": {
+    "visible": 0,
+    "expected": 0
+  },
+  "slide-0.85-02": {
+    "visible": 0,
+    "expected": 0
+  },
+  "slide-0.85-03": {
+    "visible": 0,
+    "expected": 0
+  },
+  "slide-0.85-04": {
+    "visible": 0,
+    "expected": 0
+  },
+  "slide-0.85-05": {
+    "visible": 0,
+    "expected": 0
+  },
+  "slide-0.85-06": {
+    "visible": 100,
+    "expected": 100
+  },
+  "slide-0.85-07": {
+    "visible": 100,
+    "expected": 100
+  },
+  "slide-0.85-08": {
+    "visible": 100,
+    "expected": 100
+  },
+  "slide-0.85-09": {
+    "visible": 100,
+    "expected": 100
+  },
+  "slide-0.85-10": {
+    "visible": 100,
+    "expected": 100
+  },
+  "slide-0.85-11": {
+    "visible": 100,
+    "expected": 100
+  },
+  "slide-0.85-12": {
+    "visible": 0,
+    "expected": 0
+  },
+  "slide-0.85-13": {
+    "visible": 0,
+    "expected": 0
+  },
+  "perspective-0-covered": {
+    "visible": 0,
+    "expected": 0
+  },
+  "perspective-0-flush": {
+    "visible": 100,
+    "expected": 100
+  },
+  "perspective-0-open": {
+    "visible": 100,
+    "expected": 100
+  },
+  "perspective-100-covered": {
+    "visible": 0,
+    "expected": 0
+  },
+  "perspective-100-flush": {
+    "visible": 100,
+    "expected": 100
+  },
+  "perspective-100-open": {
+    "visible": 100,
+    "expected": 100
+  },
+  "ortho-0-covered": {
+    "visible": 0,
+    "expected": 0
+  },
+  "ortho-0-flush": {
+    "visible": 100,
+    "expected": 100
+  },
+  "ortho-0-open": {
+    "visible": 100,
+    "expected": 100
+  },
+  "ortho-100-covered": {
+    "visible": 0,
+    "expected": 0
+  },
+  "ortho-100-flush": {
+    "visible": 100,
+    "expected": 100
+  },
+  "ortho-100-open": {
+    "visible": 100,
+    "expected": 100
+  }
+}

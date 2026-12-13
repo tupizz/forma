@@ -1,0 +1,53 @@
+--- a/crates/sculta-core/src/render.rs
++++ b/crates/sculta-core/src/render.rs
+@@ -22,6 +22,7 @@
+ thread_local! {
+     static RENDER_POOL: RefCell<Framebuffer> = const {
+         RefCell::new(Framebuffer {
++            stroke: Vec::new(),
+             w: 0,
+             h: 0,
+             rgb: Vec::new(),
+@@ -37,6 +38,7 @@
+     rgb: Vec<u8>,
+     alpha: Vec<u8>,
+     zbuf: Vec<f32>,
++    stroke: Vec<bool>,
+ }
+ 
+ /// Which pixel centres a screen triangle covers, decided exactly.
+@@ -733,6 +735,9 @@
+                 None => z - 0.0025 <= self.zbuf[pi] + 0.001,
+             };
+             if visible {
++                if hidden.is_some() && std::mem::replace(&mut self.stroke[pi], true) {
++                    continue;
++                }
+                 let ci = pi * 3;
+                 if !self.alpha.is_empty() && self.alpha[pi] < 255 {
+                     blend_pixel(
+@@ -1537,6 +1542,8 @@
+             // Crisp dark feature edges on opaque geometry
+             if let Some(lines) = &mut outlines {
+                 lines.build();
++                fb.stroke.clear();
++                fb.stroke.resize(width * height, false);
+             }
+             for &(a, b) in &feature_edges {
+                 let visibility = outlines.as_mut().map(|lines| (lines, a, b));
+@@ -2489,6 +2496,7 @@
+             (fb.w, fb.h, fb.zbuf.clone(), vec![180u8; fb.rgb.len()])
+         });
+         let mut fb_simd = Framebuffer {
++            stroke: Vec::new(),
+             w,
+             h,
+             rgb: base_rgb.clone(),
+@@ -2496,6 +2504,7 @@
+             zbuf: zbuf.clone(),
+         };
+         let mut fb_scalar = Framebuffer {
++            stroke: Vec::new(),
+             w,
+             h,
+             rgb: base_rgb,

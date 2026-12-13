@@ -1,0 +1,1 @@
+cargo test --locked --release -p sculta-core -p sculta-lang -p sculta-cli -p sculta-mcp -p sculta-server -p sculta-print -p sculta-cad -- --skip test_10000_fuzzed_modeling_operations_zero_crashes_zero_nans 

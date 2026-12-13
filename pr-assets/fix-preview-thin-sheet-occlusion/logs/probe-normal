@@ -1,0 +1,19 @@
+original 382 different pixels. Central rows 120
+no-back 382 different pixels. Central rows 120
+no-post 0 different pixels. Central rows 0
+minimal 0 different pixels. Central rows 0
+Traceback (most recent call last):
+  File "$ROUND/kit/red.py", line 26, in <module>
+    assert not any(counts.values()), 'a fully occluded module changed the preview'
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: a fully occluded module changed the preview
+base-tree fold slope 1 red 72 adjacent 140 darker 160
+base-tree fold slope 2 red 72 adjacent 139 darker 160
+base-tree fold slope 3 red 76 adjacent 151 darker 160
+base-tree fold slope 4 red 157 adjacent 157 darker 0
+base-tree fold slope 5 red 161 adjacent 161 darker 0
+base-tree fold slope 8 red 166 adjacent 166 darker 0
+base-tree 4 mm slot, clearance mm 10 changed 381 central 119
+base-tree 4 mm slot, clearance mm 20 changed 0 central 0
+base-tree 4 mm slot, clearance mm 40 changed 0 central 0
+base-tree 4 mm slot, clearance mm 110 changed 0 central 0

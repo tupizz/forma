@@ -1,0 +1,6 @@
+Post=box(0.3,0.3,0.3) | move(40,0,0) | mat("Post",color=(0.36,0.59,0.8))
+Back=box(8,0.12,5) | move(0,6,0) | mat("Back",color=(0.35,0.38,0.45))
+Gate=box(4,0.001,4) | move(2.002,4.9005,0) | mat("Gate",color=(0.36,0.59,0.8))
+Bottom=box(6,0.12,0.06) | move(0,4.84,-1.22) | mat("Bottom",color=(0.91,0.7,0.18))
+Rail1=box(6,0.12,0.06) | move(0,4.84,1.22) | mat("Rail1",color=(0.91,0.7,0.18))
+Carrier=box(0.68,0.09,1.5) | move(0.34,4.966,0) | mat("Carrier",color=(1,0.24,0.05))

@@ -1,0 +1,26 @@
+[
+  {
+    "gap_mm": 0,
+    "expected_px": 0.0,
+    "measured_px": 0.0,
+    "pixel_centres_inside": 0
+  },
+  {
+    "gap_mm": 4.0,
+    "expected_px": 0.19135524653943453,
+    "measured_px": 0.19052287581699345,
+    "pixel_centres_inside": 0
+  },
+  {
+    "gap_mm": 20.0,
+    "expected_px": 0.9567762326971727,
+    "measured_px": 0.9570588235294117,
+    "pixel_centres_inside": 2
+  },
+  {
+    "gap_mm": 80.0,
+    "expected_px": 3.827104930788691,
+    "measured_px": 3.828104575163399,
+    "pixel_centres_inside": 8
+  }
+]

@@ -1,0 +1,22 @@
+
+> sculta-3d@0.4.6 build:wasm
+> RUSTFLAGS="--remap-path-prefix=$HOME=/home -C target-feature=+simd128" cargo build --locked --profile wasm-release --target wasm32-unknown-unknown -p sculta-wasm && mkdir -p wasm && cp target/wasm32-unknown-unknown/wasm-release/sculta_wasm.wasm wasm/sculta.wasm && (command -v wasm-opt >/dev/null 2>&1 && wasm-opt -Oz --enable-simd --enable-bulk-memory --enable-sign-ext --enable-mutable-globals --enable-nontrapping-float-to-int wasm/sculta.wasm -o wasm/sculta.wasm || true)
+
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling serde v1.0.229
+   Compiling serde_json v1.0.154
+   Compiling thiserror v2.0.21
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.19
+   Compiling syn v3.0.10
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.21
+   Compiling smallvec v1.16.6
+   Compiling sculta-core v0.4.6 ($SCRATCH/full/crates/sculta-core)
+   Compiling sculta-lang v0.4.6 ($SCRATCH/full/crates/sculta-lang)
+   Compiling sculta-wasm v0.4.6 ($SCRATCH/full/crates/sculta-wasm)
+    Finished `wasm-release` profile [optimized] target(s) in 23.68s

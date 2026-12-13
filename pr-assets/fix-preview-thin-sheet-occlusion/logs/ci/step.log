@@ -1,0 +1,118 @@
+
+=== flange_4_bore.step === PASS (OCCT BRepCheck=VALID)
+  roots=1 solids=1 shells=1 faces=11 edges=27 (occt_seams=5) verts=18
+  volume=2571.6815  surface_area=2142.8319  size=[40.00,20.00,4.00]
+  surfaces={'Plane': 6, 'Cylinder': 5}  cyl_radii=[2.5, 2.5, 2.5, 2.5, 5.0]  cones=[]
+  step_curves={'Line': 12, 'Circle': 10}  step_bsplines=0
+
+=== pipe_hollow.step === PASS (OCCT BRepCheck=VALID)
+  roots=1 solids=1 shells=1 faces=4 edges=6 (occt_seams=2) verts=4
+  volume=5026.5482  surface_area=2915.3980  size=[20.00,20.00,25.00]
+  surfaces={'Cylinder': 2, 'Plane': 2}  cyl_radii=[6.0, 10.0]  cones=[]
+  step_curves={'Circle': 4}  step_bsplines=0
+
+=== beveled_enclosure.step === PASS (OCCT BRepCheck=VALID)
+  roots=1 solids=1 shells=1 faces=19 edges=48 (occt_seams=0) verts=32
+  volume=2592.6604  surface_area=3629.1548  size=[40.00,20.00,10.00]
+  surfaces={'Plane': 11, 'Cylinder': 8}  cyl_radii=[1.5, 1.5, 1.5, 1.5, 3.0, 3.0, 3.0, 3.0]  cones=[]
+  step_curves={'Line': 32, 'Circle': 16}  step_bsplines=0
+
+=== cone_pointed.step === PASS (OCCT BRepCheck=VALID)
+  roots=1 solids=1 shells=1 faces=2 edges=3 (occt_seams=1) verts=2
+  volume=2094.3951  surface_area=1016.6407  size=[20.00,20.00,20.00]
+  surfaces={'Cone': 1, 'Plane': 1}  cyl_radii=[]  cones=[(0.0, 26.57)]
+  step_curves={'Circle': 1}  step_bsplines=0
+
+=== frustum_bored.step === PASS (OCCT BRepCheck=VALID)
+  roots=1 solids=1 shells=1 faces=4 edges=6 (occt_seams=2) verts=4
+  volume=4712.3890  surface_area=2066.7000  size=[24.00,24.00,20.00]
+  surfaces={'Cone': 1, 'Plane': 2, 'Cylinder': 1}  cyl_radii=[3.0]  cones=[(6.0, 16.7)]
+  step_curves={'Circle': 4}  step_bsplines=0
+
+=== sphere_solid.step === PASS (OCCT BRepCheck=VALID)
+  roots=1 solids=1 shells=1 faces=2 edges=6 (occt_seams=2) verts=4
+  volume=4188.7902  surface_area=1256.6371  size=[20.00,20.00,20.00]
+  surfaces={'Sphere': 2}  cyl_radii=[]  cones=[]
+  step_curves={'Circle': 2}  step_bsplines=0
+
+=== torus_solid.step === PASS (OCCT BRepCheck=VALID)
+  roots=1 solids=1 shells=1 faces=4 edges=8 (occt_seams=0) verts=4
+  volume=4737.4101  surface_area=2368.7051  size=[38.00,38.00,8.00]
+  surfaces={'Torus': 4}  cyl_radii=[]  cones=[]
+  step_curves={'Circle': 8}  step_bsplines=0
+
+=== cross_pipe_tee.step === PASS (OCCT BRepCheck=VALID)
+  roots=1 solids=1 shells=1 faces=4 edges=9 (occt_seams=3) verts=6
+  volume=11046.3270  surface_area=3566.0565  size=[20.00,20.00,40.00]
+  surfaces={'Cylinder': 2, 'Plane': 2}  cyl_radii=[5.0, 10.0]  cones=[]
+  step_curves={'BSpline': 4, 'Circle': 2}  step_bsplines=2
+
+=== equal_radius_tee.step === PASS (OCCT BRepCheck=VALID)
+  roots=1 solids=1 shells=1 faces=8 edges=14 (occt_seams=4) verts=8
+  volume=11745.7945  surface_area=3399.3633  size=[36.00,16.00,36.00]
+  surfaces={'Plane': 4, 'Cylinder': 4}  cyl_radii=[8.0, 8.0, 8.0, 8.0]  cones=[]
+  step_curves={'Circle': 6, 'Ellipse': 4}  step_bsplines=0
+
+=== oblique_miter.step === PASS (OCCT BRepCheck=VALID)
+  roots=1 solids=1 shells=1 faces=5 edges=12 (occt_seams=2) verts=8
+  volume=3874.6563  surface_area=2981.9124  size=[20.00,20.00,28.72]
+  surfaces={'Cylinder': 2, 'Plane': 3}  cyl_radii=[7.0, 10.0]  cones=[]
+  step_curves={'Ellipse': 4, 'Circle': 4, 'Line': 2}  step_bsplines=0
+
+=== chamfered_cyl.step === PASS (OCCT BRepCheck=VALID)
+  roots=1 solids=1 shells=1 faces=4 edges=5 (occt_seams=2) verts=3
+  volume=8905.3680  surface_area=2319.2035  size=[24.00,24.00,20.00]
+  surfaces={'Plane': 2, 'Cylinder': 1, 'Cone': 1}  cyl_radii=[12.0]  cones=[(10.0, 45.0)]
+  step_curves={'Circle': 3}  step_bsplines=0
+
+=== hex_nut.step === PASS (OCCT BRepCheck=VALID)
+  roots=1 solids=1 shells=1 faces=9 edges=21 (occt_seams=1) verts=14
+  volume=1676.3371  surface_area=1100.1462  size=[20.00,17.32,8.00]
+  surfaces={'Plane': 8, 'Cylinder': 1}  cyl_radii=[4.0]  cones=[]
+  step_curves={'Line': 18, 'Circle': 2}  step_bsplines=0
+
+=== mixed_subsurf_bore.step === PASS (OCCT BRepCheck=VALID)
+  roots=1 solids=1 shells=1 faces=113 edges=201 (occt_seams=1) verts=88
+  volume=1473.0788  surface_area=999.6861  size=[20.00,20.00,10.40]
+  surfaces={'Plane': 112, 'Cylinder': 1}  cyl_radii=[4.0]  cones=[]
+  step_curves={'Line': 136, 'Ellipse': 64}  step_bsplines=0
+
+=== tube_elbow.step === PASS (OCCT BRepCheck=VALID)
+  roots=1 solids=1 shells=1 faces=4 edges=5 (occt_seams=2) verts=3
+  volume=2010.6234  surface_area=1105.8434  size=[24.00,24.00,8.00]
+  surfaces={'Cylinder': 2, 'Plane': 2}  cyl_radii=[4.0, 4.0]  cones=[]
+  step_curves={'Circle': 2, 'Ellipse': 1}  step_bsplines=0
+
+=== arc_tube_handle.step === PASS (OCCT BRepCheck=VALID)
+  roots=1 solids=1 shells=1 faces=3 edges=3 (occt_seams=1) verts=2
+  volume=1332.3966  surface_area=944.8131  size=[36.00,6.00,18.00]
+  surfaces={'Torus': 1, 'Plane': 2}  cyl_radii=[]  cones=[]
+  step_curves={'Circle': 2}  step_bsplines=0
+
+=== bevel_all_block.step === PASS (OCCT BRepCheck=VALID)
+  roots=1 solids=1 shells=1 faces=27 edges=51 (occt_seams=1) verts=26
+  volume=6143.4809  surface_area=2298.4602  size=[30.00,20.00,12.00]
+  surfaces={'Plane': 26, 'Cylinder': 1}  cyl_radii=[4.0]  cones=[]
+  step_curves={'Line': 48, 'Circle': 2}  step_bsplines=0
+
+=== coaxial_dome_pipe.step === PASS (OCCT BRepCheck=VALID)
+  roots=1 solids=1 shells=1 faces=3 edges=6 (occt_seams=2) verts=4
+  volume=10513.5764  surface_area=2558.9309  size=[24.00,24.00,32.00]
+  surfaces={'Sphere': 1, 'Cylinder': 1, 'Plane': 1}  cyl_radii=[10.0]  cones=[]
+  step_curves={'Circle': 3}  step_bsplines=0
+
+=== imperial_flange.step === PASS (OCCT BRepCheck=VALID)
+  roots=1 solids=1 shells=1 faces=7 edges=15 (occt_seams=1) verts=10
+  volume=7389.1339  surface_area=3548.3800  size=[50.80,25.40,6.35]
+  surfaces={'Plane': 6, 'Cylinder': 1}  cyl_radii=[6.35]  cones=[]
+  step_curves={'Line': 12, 'Circle': 2}  step_bsplines=0
+
+=== OpenCASCADE XCAF Colored Multi-Part Assembly Verification ===
+  colored_assembly.step: PASS (solids=3, names=['base_plate', 'brass_collar', 'steel_pin'], xcaf_colors=[(0.24, 0.34, 0.48), (0.86, 0.67, 0.25), (0.82, 0.22, 0.24)])
+
+=== Downstream OpenCASCADE Live B-Rep Edit Verification ===
+  [1] flange_4_bore BRepFilletAPI_MakeFillet(r=0.5): PASS (filleted_edges=10, torus_faces=10)
+  [2] cross_pipe_tee BRepAlgoAPI_Cut(r=3.0): PASS (vol 11046.3 -> 10487.2)
+  [3] beveled_enclosure BRepFilletAPI_MakeFillet(r=0.8): PASS (bot_edges=8, torus_corners=4)
+
+SUMMARY: ALL PASSED

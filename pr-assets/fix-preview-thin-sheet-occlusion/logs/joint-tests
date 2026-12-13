@@ -1,0 +1,40 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling serde_core v1.0.229
+   Compiling serde v1.0.229
+   Compiling zmij v1.0.23
+   Compiling thiserror v2.0.21
+   Compiling serde_json v1.0.154
+   Compiling syn v3.0.10
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.19
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.21
+   Compiling smallvec v1.16.6
+   Compiling sculta-core v0.4.6 ($SCRATCH/joint/crates/sculta-core)
+    Finished `release` profile [optimized] target(s) in 33.99s
+     Running unittests src/lib.rs (target/release/build/sculta-core/2efdabc834de6274/out/sculta_core-2efdabc834de6274)
+
+running 18 tests
+test render::camera::tests::clip_keeps_face_local_rgba_on_a_shared_edge ... ok
+test render::blend::tests::patch_order_respects_connectivity_material_and_creases ... ok
+test render::look_at_camera_tests::free_camera_clips_geometry_behind_the_eye ... ok
+test render::camera_tests::quad_panels_swap_only_when_edge_on ... ok
+test render::look_at_camera_tests::rectangular_camera_uses_vertical_span_or_vertical_fov ... ok
+test render::look_at_camera_tests::opaque_wall_hides_edges_even_with_an_offscreen_box_at_the_eye ... ok
+test render::look_at_camera_tests::iso_places_the_positive_x_marker_on_the_right ... ok
+test render::look_at_camera_tests::translucent_diagonal_is_blended_exactly_once_in_either_winding ... ok
+test render::look_at_camera_tests::coplanar_translucent_faces_blend_in_one_order_across_their_overlap ... ok
+test render::look_at_camera_tests::perspective_paint_midpoint_stays_on_the_surface ... ok
+test render::look_at_camera_tests::vertex_colors_blend_across_a_face ... ok
+test render::look_at_camera_tests::camera_sheet_has_no_pinholes_on_the_shared_diagonal ... ok
+test render::look_at_camera_tests::camera_sheet_keeps_long_seams_that_cross_the_view ... ok
+test render::camera_tests::simd_ssao_matches_scalar_reference_bit_for_bit ... ok
+test render::look_at_camera_tests::perspective_sheet_keeps_an_edge_visible_through_a_subpixel_slit ... ok
+test render::look_at_camera_tests::triangles_that_share_an_edge_leave_no_hole_between_them ... ok
+test render::look_at_camera_tests::perspective_keeps_the_nearer_rail_in_front_of_a_wall ... ok
+test render::look_at_camera_tests::camera_sheet_hides_a_nearby_edge_but_keeps_a_flush_seam ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 45 filtered out; finished in 0.01s
+

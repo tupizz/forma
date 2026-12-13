@@ -1,0 +1,410 @@
+diff --git a/crates/sculta-core/src/render.rs b/crates/sculta-core/src/render.rs
+index 8f7fe61a..98d638a7 100644
+--- a/crates/sculta-core/src/render.rs
++++ b/crates/sculta-core/src/render.rs
+@@ -15,6 +15,7 @@ use std::path::Path;
+ 
+ mod blend;
+ mod camera;
++mod occlusion;
+ pub use camera::Camera;
+ use camera::Frame;
+ 
+@@ -695,31 +696,43 @@ impl Framebuffer {
+         p0: [f32; 3],
+         p1: [f32; 3],
+         color: [u8; 3],
+-        infinity_depth: Option<f32>,
++        visibility: Option<(&mut occlusion::Outlines, usize, usize)>,
+         vp: (i32, i32, i32, i32),
+     ) {
+-        let dx = p1[0] - p0[0];
+-        let dy = p1[1] - p0[1];
+-        let steps = dx.abs().max(dy.abs()).ceil() as i32;
++        let mut start = p0;
++        let mut dx = p1[0] - p0[0];
++        let mut dy = p1[1] - p0[1];
++        let mut steps = dx.abs().max(dy.abs()).ceil() as i32;
+         let max_steps = (self.w.max(self.h) * 2).max(2048) as i32;
+-        if steps <= 0 || steps > max_steps {
+-            return;
+-        }
++        let hidden = if let Some((lines, i, j)) = visibility {
++            let Some((p, q)) = lines.segment(i, j, steps > max_steps) else { return };
++            if steps > max_steps {
++                start = [p.x as f32, p.y as f32, 0.];
++                dx = q.x as f32 - start[0];
++                dy = q.y as f32 - start[1];
++                steps = dx.abs().max(dy.abs()).ceil() as i32;
++            }
++            if steps <= 0 || steps > max_steps { return; }
++            Some(lines.mask(p, q, steps))
++        } else {
++            if steps <= 0 || steps > max_steps { return; }
++            None
++        };
+         let inv = 1.0 / (steps as f32);
+         for s in 0..=steps {
+             let t = s as f32 * inv;
+-            let x = (p0[0] + dx * t).round() as i32;
+-            let y = (p0[1] + dy * t).round() as i32;
++            let x = (start[0] + dx * t).round() as i32;
++            let y = (start[1] + dy * t).round() as i32;
+             if x < vp.0 || x >= vp.2 || y < vp.1 || y >= vp.3 {
+                 continue;
+             }
+             let z = p0[2] + (p1[2] - p0[2]) * t;
+             let pi = y as usize * self.w + x as usize;
+-            // In perspective, z(infinity) - z is proportional to 1 / eye distance.
+-            // Cap the combined bias at 0.35% of that range so that a near object
+-            // cannot expose distant edges. Keep the original rounding at full bias.
+-            let scale = infinity_depth.map_or(1.0, |limit| (limit - z).clamp(0.0, 1.0));
+-            if z - 0.0025 * scale <= self.zbuf[pi] + 0.001 * scale {
++            let visible = match hidden {
++                Some(mask) => !mask[s as usize],
++                None => z - 0.0025 <= self.zbuf[pi] + 0.001,
++            };
++            if visible {
+                 let ci = pi * 3;
+                 if !self.alpha.is_empty() && self.alpha[pi] < 255 {
+                     blend_pixel(
+@@ -846,6 +859,83 @@ mod look_at_camera_tests {
+         assert!(with_box(5.2) != control, "a flush box lost its outline");
+     }
+ 
++    // The centre ray hits the module's left edge. A 4 mm slit admits the ray
++    // but both neighbouring pixel centres hit the sheet at this resolution.
++    fn sheet_column(gap: f64, front: Option<f64>, ortho: bool, height: f64) -> Vec<u8> {
++        let c = Camera {
++            eye: [0.; 3], target: [0., 100., 0.], width: 640, height: 360,
++            ortho_height: ortho.then_some(3.78),
++            fov_y_degrees: (!ortho).then_some(42.), ..camera()
++        };
++        let mut scene = PolyMesh::new();
++        let mut add = |w, d, h, x, y| {
++            let mut part = make_box(w, d, h, 0);
++            part.translate(Vec3::new(x, y, 0.));
++            scene.append_mesh(&part);
++        };
++        add(0.4, 0.4, 0.4, 30., 0.); // off screen, crossing the near plane
++        add(8., 0.1, 5., 0., 6.);
++        if gap == 0. {
++            add(8., 0.001, 5., 0., 4.9005);
++        } else {
++            for side in [-1., 1.] {
++                add(4. - gap / 2., 0.001, 5., side * (2. + gap / 4.), 4.9005);
++            }
++        }
++        if let Some(y) = front {
++            add(0.6, 0.08, height, 0.3, y + 0.04);
++        }
++        render_camera_png_bytes(&scene, &c).expect("render the sheet");
++        RENDER_POOL.with(|pool| {
++            let fb = pool.borrow();
++            (120..240).map(|y| fb.rgb[3 * (y * fb.w + 320)]).collect()
++        })
++    }
++
++    #[test]
++    fn camera_sheet_hides_a_nearby_edge_but_keeps_a_flush_seam() {
++        for ortho in [false, true] {
++            let wall = sheet_column(0., None, ortho, 1.4);
++            assert!(sheet_column(0., Some(4.911), ortho, 1.4) == wall, "edge behind a 1 mm sheet, ortho={ortho}");
++            assert!(sheet_column(0., Some(4.9), ortho, 1.4) != wall, "missing flush seam, ortho={ortho}");
++        }
++    }
++
++    #[test]
++    fn perspective_sheet_keeps_an_edge_visible_through_a_subpixel_slit() {
++        let wall = sheet_column(0.004, None, false, 1.4);
++        let edge = sheet_column(0.004, Some(4.921), false, 1.4);
++        let dark = edge.iter().zip(&wall).filter(|(a, b)| a < b).count();
++        assert!(dark >= 110, "only {dark} of 120 rows show the exposed edge");
++    }
++
++    #[test]
++    fn camera_sheet_has_no_pinholes_on_the_shared_diagonal() {
++        // The middle sample of the vertical edge falls on the internal
++        // diagonal. The two triangles must agree on who covers it.
++        let c = Camera {
++            eye: [0.; 3], target: [0., 4.9, 0.], width: 640, height: 360,
++            ortho_height: None, fov_y_degrees: Some(42.), ..camera()
++        };
++        let mut sheet = make_box(6., 0.001, 4., 0);
++        sheet.translate(Vec3::new(0., 4.9005, 0.));
++        let mut block = make_box(0.65, 0.08, 1.42, 0);
++        block.translate(Vec3::new(0.325, 4.951, 0.));
++        let bare = render_camera_png_bytes(&sheet, &c).expect("bare panel");
++        sheet.append_mesh(&block);
++        let loaded = render_camera_png_bytes(&sheet, &c).expect("panel with a hidden block");
++        assert!(bare == loaded, "hole between adjacent triangles");
++    }
++
++    #[test]
++    fn camera_sheet_keeps_long_seams_that_cross_the_view() {
++        // Both endpoints are off screen. Extending the seam beyond 2048
++        // projected pixels must not change its visible central section.
++        let full = sheet_column(0., Some(4.9), false, 21.);
++        let longer = sheet_column(0., Some(4.9), false, 22.);
++        assert_eq!(full, longer);
++    }
++
+     fn camera() -> Camera {
+         Camera { eye: [0., -5., 0.], target: [0.; 3], up: [0., 0., 1.],
+             width: 200, height: 100, ortho_height: Some(4.), fov_y_degrees: None }
+@@ -1319,10 +1409,15 @@ fn render_framebuffer(
+         }
+ 
+         for (label, cam, vp) in views {
++            let mut outlines = frame.filter(|_| !feature_edges.is_empty())
++                .map(|_| occlusion::Outlines::new(mesh.verts.len(), width, height));
+             let ssao_vp = if let Some(frame) = frame {
+                 for (dst, &p) in proj_verts.iter_mut().zip(&mesh.verts) {
+                     let [x, y, d] = frame.project(p);
+                     *dst = [x as f32, y as f32, frame.buffer_depth(d) as f32];
++                    if let Some(lines) = &mut outlines {
++                        lines.project(x, y, if frame.perspective { d.recip() } else { -d });
++                    }
+                 }
+                 *vp
+             } else {
+@@ -1380,6 +1475,9 @@ fn render_framebuffer(
+                     translucent_indices.push((depths[group] as f32, group, ti, back_facing));
+                     continue;
+                 }
++                if let Some(lines) = &mut outlines {
++                    lines.add(t.verts);
++                }
+                 let p0 = proj_verts[t.verts[0] as usize];
+                 let p1 = proj_verts[t.verts[1] as usize];
+                 let p2 = proj_verts[t.verts[2] as usize];
+@@ -1441,11 +1539,13 @@ fn render_framebuffer(
+             }
+ 
+             // Crisp dark feature edges on opaque geometry
+-            let infinity_depth = frame
+-                .filter(|f| f.perspective)
+-                .map(|f| f.buffer_depth(f64::INFINITY) as f32);
++            if let Some(lines) = &mut outlines {
++                lines.build();
++            }
+             for &(a, b) in &feature_edges {
+-                fb.draw_line_z(proj_verts[a as usize], proj_verts[b as usize], [32, 42, 58], infinity_depth, *vp);
++                let (a, b) = (a as usize, b as usize);
++                let visibility = outlines.as_mut().map(|lines| (lines, a, b));
++                fb.draw_line_z(proj_verts[a], proj_verts[b], [32, 42, 58], visibility, *vp);
+             }
+ 
+             // Fast branchless 3x3 depth-discontinuity silhouette & screen-space cavity AO pass
+diff --git a/crates/sculta-core/src/render/occlusion.rs b/crates/sculta-core/src/render/occlusion.rs
+new file mode 100644
+index 00000000..bf190018
+--- /dev/null
++++ b/crates/sculta-core/src/render/occlusion.rs
+@@ -0,0 +1,206 @@
++//! Intersect feature edges with opaque triangles before rounding to pixels.
++//! The nearest pixel centre may hit a different face across a fold or a slit.
++//! In screen space both reciprocal perspective distance and negative
++//! orthographic distance are affine over each triangle. Larger means closer.
++use super::{F32x4, Vec3};
++
++#[derive(Clone, Copy)]
++struct Bounds {
++    lo: F32x4,
++    hi: F32x4,
++    near: f64,
++}
++impl Bounds {
++    fn point(v: Vec3) -> Self {
++        // Include the diagonals to reject long, slanted faces cheaply. Only
++        // these conservative overlap checks use f32, never the clipping.
++        let xy = F32x4::new(
++            v.x as f32,
++            v.y as f32,
++            (v.x + v.y) as f32,
++            (v.x - v.y) as f32,
++        );
++        Self {
++            lo: xy,
++            hi: xy,
++            near: v.z,
++        }
++    }
++
++    fn union(self, other: Self) -> Self {
++        Self {
++            lo: self.lo.min(other.lo),
++            hi: self.hi.max(other.hi),
++            near: self.near.max(other.near),
++        }
++    }
++
++    fn overlaps(self, line: Self) -> bool {
++        self.near > line.near && !self.hi.lt(line.lo).or(line.hi.lt(self.lo)).any()
++    }
++}
++
++const GROUP: usize = 8;
++
++pub(super) struct Outlines {
++    points: Vec<Vec3>,
++    faces: Vec<[u32; 3]>,
++    levels: Vec<Vec<Bounds>>,
++    dims: [usize; 2],
++    hidden: Vec<bool>,
++}
++
++impl Outlines {
++    pub fn new(n: usize, width: usize, height: usize) -> Self {
++        Self {
++            points: Vec::with_capacity(n),
++            faces: Vec::new(),
++            levels: vec![Vec::new()],
++            dims: [width, height],
++            hidden: Vec::new(),
++        }
++    }
++
++    pub fn project(&mut self, x: f64, y: f64, z: f64) {
++        self.points.push(Vec3::new(x, y, z));
++    }
++
++    pub fn add(&mut self, tri: [u32; 3]) {
++        let [a, b, c] = tri.map(|i| self.points[i as usize]);
++        let lo = a.min(b).min(c);
++        let hi = a.max(b).max(c);
++        if hi.x < -1. || hi.y < -1. || lo.x > self.dims[0] as f64 || lo.y > self.dims[1] as f64 {
++            return;
++        }
++        self.faces.push(tri);
++        self.levels[0].push(
++            Bounds::point(a)
++                .union(Bounds::point(b))
++                .union(Bounds::point(c)),
++        );
++    }
++
++    // Keep faces in mesh order and group consecutive bounds. A parent at
++    // index i covers children beginning at GROUP * i on the level below.
++    pub fn build(&mut self) {
++        while let Some(level) = self.levels.last().filter(|l| l.len() > GROUP) {
++            let next = level
++                .chunks(GROUP)
++                .map(|c| c[1..].iter().copied().fold(c[0], Bounds::union))
++                .collect();
++            self.levels.push(next);
++        }
++    }
++
++    pub fn segment(&self, i: usize, j: usize, long: bool) -> Option<(Vec3, Vec3)> {
++        let (p, q) = (self.points[i], self.points[j]);
++        let [w, h] = self.dims.map(|d| d as f64);
++        if p.x.max(q.x) < -1. || p.y.max(q.y) < -1. || p.x.min(q.x) > w || p.y.min(q.y) > h {
++            return None;
++        }
++        if !long {
++            return Some((p, q));
++        }
++        let mut range = (0., 1.);
++        for (a, b) in [
++            (p.x + 1., q.x + 1.),
++            (w - p.x, w - q.x),
++            (p.y + 1., q.y + 1.),
++            (h - p.y, h - q.y),
++        ] {
++            if !clip(&mut range, a, b) {
++                return None;
++            }
++        }
++        Some((p + (q - p) * range.0, p + (q - p) * range.1))
++    }
++
++    pub fn mask(&mut self, p: Vec3, q: Vec3, steps: i32) -> &[bool] {
++        let mut line = Bounds::point(p).union(Bounds::point(q));
++        line.near = p.z.min(q.z);
++        self.hidden.clear();
++        self.hidden.resize(steps as usize + 1, false);
++        // Traverse without a stack. Stop early only once every sample is
++        // hidden, even if hundreds of overlapping faces share a pixel.
++        let mut next = 0;
++        let top = self.levels.len() - 1;
++        let mut level = top;
++        let mut id = 0;
++        loop {
++            let row = &self.levels[level];
++            if id < row.len() && row[id].overlaps(line) {
++                if level != 0 {
++                    level -= 1;
++                    id *= GROUP;
++                    continue;
++                }
++                let verts = self.faces[id].map(|k| self.points[k as usize]);
++                if let Some((lo, hi)) = behind(p, q, verts) {
++                    // Shared sides can straddle an integer by a few ulps.
++                    // Round outward in sample units, never in depth.
++                    const ROUNDING: f64 = 1e-9;
++                    let first = (lo * f64::from(steps) - ROUNDING).ceil() as usize;
++                    let last = (hi * f64::from(steps) + ROUNDING).floor() as usize;
++                    if first <= last && last >= next {
++                        self.hidden[first..=last].fill(true);
++                        if first <= next {
++                            next = last + 1;
++                            while next < self.hidden.len() && self.hidden[next] {
++                                next += 1;
++                            }
++                            if next == self.hidden.len() {
++                                break;
++                            }
++                        }
++                    }
++                }
++            }
++            id += 1;
++            if id >= row.len() {
++                break;
++            }
++            while level < top && id % GROUP == 0 {
++                level += 1;
++                id /= GROUP;
++            }
++        }
++        &self.hidden
++    }
++}
++
++// Clip the segment to the part behind the triangle's plane and inside its
++// three sides. Keep contact visible, including a separate flush part.
++fn behind(p: Vec3, q: Vec3, [a, b, c]: [Vec3; 3]) -> Option<(f64, f64)> {
++    let n = (b - a).cross(c - a);
++    if n.z == 0. || a.z.max(b.z).max(c.z) <= p.z.min(q.z) {
++        return None;
++    }
++    let mut range = (0., 1.);
++    let sign = n.z.signum();
++    // Allow a small relative error in the plane test for coplanar edges.
++    let depth = |r: Vec3| (a - r).dot(n) * sign - 1e-10 * n.z.abs() * r.z.abs();
++    if !clip(&mut range, depth(p), depth(q)) {
++        return None;
++    }
++    for (u, v) in [(a, b), (b, c), (c, a)] {
++        let d = v - u;
++        let side = |r: Vec3| (d.x * (r.y - u.y) - d.y * (r.x - u.x)) * sign;
++        if !clip(&mut range, side(p), side(q)) {
++            return None;
++        }
++    }
++    Some(range)
++}
++
++// For f(t) = u + (v-u)t, restrict the parameter range to f(t) >= 0.
++fn clip(range: &mut (f64, f64), u: f64, v: f64) -> bool {
++    if u < 0. {
++        if v < 0. {
++            return false;
++        }
++        range.0 = range.0.max(u / (u - v));
++    } else if v < 0. {
++        range.1 = range.1.min(u / (u - v));
++    }
++    range.0 <= range.1
++}
