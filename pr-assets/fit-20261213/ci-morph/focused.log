@@ -1,0 +1,8 @@
+    Finished `release` profile [optimized] target(s) in 0.02s
+     Running tests/glb_dropped_features.rs (target/release/build/sculta-core/155216abac79744a/out/glb_dropped_features-155216abac79744a)
+
+running 2 tests
+test warn_once_when_importing_base_positions_instead_of_a_morphed_shape ... ok
+test scene_warning_reports_dropped_features_for_assets ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

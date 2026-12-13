@@ -1,0 +1,1161 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling serde v1.0.229
+   Compiling thiserror v2.0.21
+   Compiling serde_json v1.0.154
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.3
+   Compiling syn v3.0.10
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.21
+   Compiling smallvec v1.16.6
+   Compiling sculta-core v0.4.6 (/tmp/build/morph/crates/sculta-core)
+   Compiling sculta-lang v0.4.6 (/tmp/build/morph/crates/sculta-lang)
+   Compiling sculta-print v0.4.2 (/tmp/build/morph/crates/sculta-print)
+   Compiling sculta-cad v0.1.0 (/tmp/build/morph/crates/sculta-cad)
+   Compiling sculta-cli v0.4.6 (/tmp/build/morph/crates/sculta-cli)
+   Compiling sculta-server v0.4.6 (/tmp/build/morph/crates/sculta-server)
+   Compiling sculta-mcp v0.4.6 (/tmp/build/morph/crates/sculta-mcp)
+    Finished `release` profile [optimized] target(s) in 5m 43s
+     Running unittests src/lib.rs (target/release/build/sculta-cad/eee7568314083e78/out/sculta_cad-eee7568314083e78)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/release/build/sculta-cad/5d7e39f4d4da51a7/out/sculta_cad-5d7e39f4d4da51a7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cad_pipeline.rs (target/release/build/sculta-cad/f62b46ada3e59cd2/out/cad_pipeline-f62b46ada3e59cd2)
+
+running 11 tests
+test iso_286_fits_and_metric_fasteners ... ok
+test nurbs_coons_patch_evaluates_and_tessellates ... ok
+test mcp_jsonrpc_lists_tools_and_executes_cad_calls ... ok
+test parametric_schema_extraction_bounds_and_override_eval ... ok
+test spatial_surface_probe_and_named_anchor_verification ... ok
+test step_analytic_export_and_import_roundtrip_preserves_colors_and_assembly ... ok
+test cnc_dfm_audits_bore_aspect_ratio_and_clean_flange ... ok
+test curved_step_roundtrips_preserve_topology_and_volume ... ok
+test mcp_root_limits_reads_writes_and_load ... ok
+test cli_binary_fit_and_hardware_json_succeed ... ok
+test step_import_reports_skipped_faces_and_open_solids ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+     Running unittests src/main.rs (target/release/build/sculta-cli/dab72c0e58c344f8/out/sculta-dab72c0e58c344f8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cli_boolean_approximate.rs (target/release/build/sculta-cli/dd4d760804816ebe/out/cli_boolean_approximate-dd4d760804816ebe)
+
+running 3 tests
+test exact_boolean_is_unchanged ... ok
+test permissive_keeps_the_result_and_reports_it ... ok
+test strict_refuses_and_writes_nothing ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/cli_exit_codes.rs (target/release/build/sculta-cli/290533da06b6872f/out/cli_exit_codes-290533da06b6872f)
+
+running 8 tests
+test help_gives_the_contact_tolerance_default_each_lint_profile_uses ... ok
+test issue_145_closed_stdout_pipe_exits_cleanly_without_panic ... ok
+test missing_script_serializes_error_in_json_mode ... ok
+test issue_84_strict_invariant_failure_exits_with_code_3 ... ok
+test render_and_draw_paths_with_the_wrong_extension_are_rejected ... ok
+test output_write_errors_preserve_earlier_files_and_use_the_requested_format ... ok
+test blender_python_exception_fails_json_export ... ok
+test preview_options_and_dash_prefixed_scripts ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+     Running tests/cli_export_flags.rs (target/release/build/sculta-cli/e7d4e78d4842bb6a/out/cli_export_flags-e7d4e78d4842bb6a)
+
+running 5 tests
+test unsupported_later_format_preserves_existing_output ... ok
+test pivot_flag_sets_the_default_and_scripts_can_override_it ... ok
+test issue_393_eval_accepts_repeated_and_comma_separated_out_flags ... ok
+test invalid_export_flag_values_exit_2 ... ok
+test json_output_says_when_only_the_last_part_was_written ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/cli_fs_guard.rs (target/release/build/sculta-cli/ed01f11f63ee212f/out/cli_fs_guard-ed01f11f63ee212f)
+
+running 1 test
+test cli_no_fs_and_allow_import_dir_guard_load ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/inspect_glb_parts.rs (target/release/build/sculta-cli/f401ed1fb3a87ab3/out/inspect_glb_parts-f401ed1fb3a87ab3)
+
+running 1 test
+test inspect_checks_each_glb_node_on_its_own ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/inspect_units.rs (target/release/build/sculta-cli/dbbfacab99ef191d/out/inspect_units-dbbfacab99ef191d)
+
+running 1 test
+test inspect_reports_geometry_in_the_requested_unit ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/inspect_wt_reason.rs (target/release/build/sculta-cli/5c4bc42acde602a7/out/inspect_wt_reason-5c4bc42acde602a7)
+
+running 1 test
+test a_wt_bad_line_says_why ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/overlap_hint.rs (target/release/build/sculta-cli/e9b6c20777fa99f6/out/overlap_hint-e9b6c20777fa99f6)
+
+running 1 test
+test overlapping_shells_hint_names_options_that_exist ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/scene_materials_cli.rs (target/release/build/sculta-cli/3da934a911c1c0d2/out/scene_materials_cli-3da934a911c1c0d2)
+
+running 3 tests
+test test_non_glb_multi_part_scene_exports ... ok
+test test_material_srgb_linear_roundtrip_and_translucency_emissive_glb ... ok
+test test_native_cli_multipart_scene_ergonomics_and_spec ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/subcommand_help.rs (target/release/build/sculta-cli/c5334a9119edc631/out/subcommand_help-c5334a9119edc631)
+
+running 2 tests
+test unknown_help_topic_and_docs_are_usage_errors ... ok
+test help_is_focused_and_precedes_input_validation ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running unittests src/lib.rs (target/release/build/sculta-core/2efdabc834de6274/out/sculta_core-2efdabc834de6274)
+
+running 58 tests
+test analytic::tests::cone_signed_distance_and_normal_match_iso_step_convention ... ok
+test analytic::tests::equal_radius_orthogonal_cylinders_project_smoothly_at_saddle ... ok
+test analytic::tests::cylinder_and_plane_snap_3_surfaces_exact ... ok
+test boolean::tests::point_in_tri_tolerance_is_a_distance_even_past_a_short_edge ... ok
+test bvh4::tests::outward_f32_rounding_encloses_exact_f64_across_scales ... ok
+test boolean::tests::open_imported_surface_gets_a_solidify_hint_not_a_cutter_hint ... ok
+test fs_roots::tests::mcp_root_args_reject_unknown_flags ... ok
+test fs_roots::tests::roots_fail_closed ... ok
+test instancing::tests::int4_scene_pack_policy_routes_all_four_regimes_deterministically ... ok
+test instancing::tests::trs_exact_recovery_for_translation_rotation_and_nonuniform_scale ... ok
+test instancing::tests::trs_dedup_rejects_reflected_or_different_topology_safely ... ok
+test boolean::tests::actionable_bad_edge_pair_and_self_intersection_diagnostics ... ok
+test mesh::weld_tests::empty_input_preserves_early_return ... ok
+test bvh4::tests::bvh4_overlap_and_closest_match_brute_force ... ok
+test boolean::tests::nudge_scope_isolation_failure_and_nonfinite_measurement ... ok
+test export_opts::tests::issue_394_named_glb_for_blend_keeps_part_name ... ok
+test mesh::weld_tests::latest_representative_wins_not_nearest ... ok
+test boolean::tests::local_and_global_booleans_give_the_same_vertex_colors ... ok
+test mesh::weld_tests::long_x_separated_searches_never_activate_the_index ... ok
+test mesh::weld_tests::cleanup_keeps_actual_corner_attributes_and_mesh_metadata ... ok
+test mesh::weld_tests::merged_points_do_not_extend_tolerance_chains ... ok
+test mesh::weld_tests::index_unsafe_domain_keeps_the_full_legacy_scan ... ok
+test mesh::weld_tests::moderate_or_cheap_searches_do_not_pay_for_an_index ... ok
+test render::blend::tests::patch_order_respects_connectivity_material_and_creases ... ok
+test render::camera::tests::clip_keeps_face_local_rgba_on_a_shared_edge ... ok
+test render::look_at_camera_tests::free_camera_clips_geometry_behind_the_eye ... ok
+test render::camera_tests::quad_panels_swap_only_when_edge_on ... ok
+test render::look_at_camera_tests::coplanar_translucent_faces_blend_in_one_order_across_their_overlap ... ok
+test mesh::weld_tests::per_cell_x_break_and_emitted_x_window_keep_older_representatives_out ... ok
+test render::camera_tests::simd_ssao_matches_scalar_reference_bit_for_bit ... ok
+test render::look_at_camera_tests::opaque_wall_hides_edges_even_with_an_offscreen_box_at_the_eye ... ok
+test render::look_at_camera_tests::perspective_paint_midpoint_stays_on_the_surface ... ok
+test render::look_at_camera_tests::perspective_keeps_the_nearer_rail_in_front_of_a_wall ... ok
+test render::look_at_camera_tests::iso_places_the_positive_x_marker_on_the_right ... ok
+test mesh::weld_tests::signed_zero_and_nan_payloads_keep_representative_bits ... ok
+test render::look_at_camera_tests::rectangular_camera_uses_vertical_span_or_vertical_fov ... ok
+test render::look_at_camera_tests::translucent_diagonal_is_blended_exactly_once_in_either_winding ... ok
+test render::look_at_camera_tests::vertex_colors_blend_across_a_face ... ok
+test render::look_at_camera_tests::triangles_that_share_an_edge_leave_no_hole_between_them ... ok
+test mesh::weld_tests::numerical_fixtures_really_use_the_index_when_safe ... ok
+test scene::tests::cached_part_persists_across_snapshots_and_unverified_still_checks_self_ix ... ok
+test mesh::weld_tests::a_long_unsuccessful_search_activates_the_index_once ... ok
+test mesh::weld_tests::all_nine_neighbor_cells_preserve_candidates ... ok
+test scene::tests::checkpoint_rollback_latest_and_fifo_eviction ... ok
+test scene::tests::linear_operator_invariance_and_scene_lint_hardening ... ok
+test scene::tests::lint_tells_a_sealed_void_from_an_inside_out_shell_outside_the_body ... ok
+test simd::tests::f32x4_ops_and_masks_match_scalar ... ok
+test units::tests::default_is_meter ... ok
+test units::tests::parse_aliases ... ok
+test uv_policy::tests::int4_policy_handles_nan_and_empty_safely ... ok
+test uv_policy::tests::int4_policy_is_deterministic_and_routes_distinct_shapes ... ok
+test uv_policy::tests::int4_split_ranker_prefers_high_gain_neck_cut ... ok
+test mesh::weld_tests::safe_quotient_limits_and_normal_tolerance_scales ... ok
+test mesh::weld_tests::rounded_distance_and_next_bit_boundaries ... ok
+test mesh::weld_tests::exceptional_tolerances_and_coordinates_match_old_sweep ... ok
+test mesh::weld_tests::unsafe_domain_is_validated_once_including_future_points ... ok
+test mesh::weld_tests::activated_index_uses_seeded_and_new_representatives ... ok
+test mesh::weld_tests::fixed_seed_plane_slab_volume_clusters_and_duplicates ... ok
+
+test result: ok. 58 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+     Running tests/adversarial_soundness.rs (target/release/build/sculta-core/7da382fe2f02a00b/out/adversarial_soundness-7da382fe2f02a00b)
+
+running 7 tests
+test pinch_vertex_two_cubes_sharing_corner_detected_as_non_manifold ... ok
+test pinch_vertex_two_tetrahedra_detected_as_non_manifold ... ok
+test malformed_deserialized_mesh_oob_indices_never_panics ... ok
+test micro_scale_nested_boxes_and_self_intersections_detected ... ok
+test under_fuzzed_ops_produce_valid_watertight_solids ... ok
+test bvh_exponentially_skewed_centroids_no_stack_overflow ... ok
+test balanced_pm45_diagonal_fins_clear_and_detect_overlap ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
+
+     Running tests/bevel_export_tris.rs (target/release/build/sculta-core/e13d9907d2b25094/out/bevel_export_tris-e13d9907d2b25094)
+
+running 2 tests
+test bevel_growth_follows_the_selected_edges_on_a_box ... ok
+test bevelled_props_export_the_in_memory_triangle_count ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/boolean_nudge_branches.rs (target/release/build/sculta-core/a9f2d8e01ff661ab/out/boolean_nudge_branches-a9f2d8e01ff661ab)
+
+running 6 tests
+test thin_result_suppression_is_a_note_not_an_approximation ... ok
+test detached_and_global_retries_are_reported ... ok
+test exact_controls_report_nothing ... ok
+test thin_result_suppression_is_reported ... ok
+test localized_retry_is_reported_in_model_units ... ok
+test best_effort_fallback_is_reported ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+
+     Running tests/boolean_nudge_policy.rs (target/release/build/sculta-core/1b038234a6b75ec2/out/boolean_nudge_policy-1b038234a6b75ec2)
+
+running 2 tests
+test scene_direct_strict_does_not_replace_or_consume_operands ... ok
+test raw_owned_borrowed_batch_report_in_scope_and_keep_behaviour_outside ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/boolean_seams.rs (target/release/build/sculta-core/a67e8c8d66d7e109/out/boolean_seams-a67e8c8d66d7e109)
+
+running 4 tests
+test two_holes_in_a_line_leave_a_closed_board ... ok
+test many_holes_in_several_faces_leave_a_closed_board ... ok
+test round_prisms_with_different_facets_intersect_closed ... ok
+test many_holes_in_one_face_leave_a_closed_board ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+
+     Running tests/box_boolean_fuzz.rs (target/release/build/sculta-core/cf00e9134e8f4957/out/box_boolean_fuzz-cf00e9134e8f4957)
+
+running 9 tests
+test tangent_cut_preserves_the_original_mesh_and_batched_holes ... ok
+test issue_190_edge_touching_union_is_exact ... ok
+test issue_190_three_box_union ... ok
+test cavity_crossing_the_outer_wall_still_reports_overlap ... ok
+test edge_against_face_distinguishes_tangency_from_penetration ... ok
+test issue_190_cut_edge_closing_through_both_ends ... ok
+test cavity_touching_a_reentrant_edge_is_not_a_second_solid ... ok
+test issue_190_touching_intersect_stays_empty ... ok
+test issue_190_box_boolean_fuzz ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests/clearance_fit.rs (target/release/build/sculta-core/66518ff9485bee5e/out/clearance_fit-66518ff9485bee5e)
+
+running 7 tests
+test empty_mesh_has_no_contact ... ok
+test contact_coplanar_and_positive_gap ... ok
+test contained_islands_are_independent_of_order ... ok
+test issue_142_flush_stacked_parts_report_contact_not_intersecting ... ok
+test transverse_face_piercing_has_a_shared_witness ... ok
+test contact_band_scales_with_part_size ... ok
+test translated_boxes_agree_with_analytical_distance ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/csg_localized.rs (target/release/build/sculta-core/c3eef5baa2a7d115/out/csg_localized-c3eef5baa2a7d115)
+
+running 10 tests
+test localized_disjoint_union_uses_default_slot_for_unmaterialed_tool ... ok
+test localized_disjoint_union_preserves_and_remaps_metadata ... ok
+test localized_disjoint_difference_preserves_base_metadata ... ok
+test localized_disjoint_union_prepends_default_slot_for_unmaterialed_base ... ok
+test sequential_bosses_union_volume ... ok
+test sub_weld_crossing_on_thin_sliver_stays_clean ... ok
+test flush_coplanar_boss_stays_single_component ... ok
+test overlapping_and_edge_cuts_commute ... ok
+test batch_cut_matches_sequential_cuts ... ok
+test sequential_holes_keep_exact_volume_and_genus ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests/decimate_intersections.rs (target/release/build/sculta-core/71a4bd862b8a6b5f/out/decimate_intersections-71a4bd862b8a6b5f)
+
+running 5 tests
+test intersecting_input_still_decimates ... ok
+test thin_pipe_preserves_its_bore ... ok
+test concentric_spheres_preserve_the_cavity ... ok
+test closely_spaced_rings_keep_separate_surfaces ... ok
+test tall_pipe_with_twenty_thousand_triangles_stays_clear ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s
+
+     Running tests/feature_extraction.rs (target/release/build/sculta-core/840eeee4a1389d27/out/feature_extraction-840eeee4a1389d27)
+
+running 12 tests
+test analytic_surfaces_give_machine_exact_bore_radius_even_at_low_segs ... ok
+test box_planes_symmetry_and_wall_thickness ... ok
+test concave_extrusion_measures_thickness_on_its_surface ... ok
+test coarse_stl_cylinders_keep_their_full_ring ... ok
+test concave_extrusion_detects_only_actual_symmetry ... ok
+test pipe_detects_boss_bore_and_wall_thickness ... ok
+test horizontal_bore_and_asymmetry_detection ... ok
+test shelled_box_measures_wall_thickness ... ok
+test rim_chamfer_bevel_reports_all_planes_and_no_phantom_cylinder ... ok
+test wall_thickness_p01_and_small_face_fallback ... ok
+test sphere_and_torus_do_not_produce_false_cylinders ... ok
+test flange_with_five_holes_survives_stl_and_glb_roundtrip ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/fuzz_features.rs (target/release/build/sculta-core/567c31505532b94e/out/fuzz_features-567c31505532b94e)
+
+running 7 tests
+test cache_invalidation_on_mutation_and_cow_rollback ... ok
+test fuzz_extreme_scales_and_huge_translations ... ok
+test fuzz_oblique_cylinders_and_counterbored_coaxial_holes ... ok
+test fuzz_malformed_degenerate_and_nan_meshes_never_panic ... ok
+test fuzz_negative_shapes_no_false_cylinders ... ok
+test fuzz_60_random_multi_bore_plates_exact_recovery ... ok
+test fuzz_100_random_complex_cad_parts_determinism_and_finiteness ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+
+     Running tests/fuzz_invariants.rs (target/release/build/sculta-core/f4caf6c20623300c/out/fuzz_invariants-f4caf6c20623300c)
+
+running 7 tests
+test test_issue_172_assign_material_honors_sides_and_all_selectors ... ok
+test test_issue_245_bevel_vertical_on_boolean_union_produces_bevel_strips ... ok
+test test_import_parsers_adversarial_fuzz_zero_panics_zero_nans ... ok
+test test_deterministic_byte_identical_glb_replay ... ok
+test test_strict_transactional_fuzz_100_percent_watertight ... ok
+test test_exports_are_byte_identical_across_runs_and_threads ... ok
+test test_seeded_extreme_argument_chains_end_valid_or_in_a_clean_error ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 3.22s
+
+     Running tests/glb_dropped_features.rs (target/release/build/sculta-core/155216abac79744a/out/glb_dropped_features-155216abac79744a)
+
+running 2 tests
+test warn_once_when_importing_base_positions_instead_of_a_morphed_shape ... ok
+test scene_warning_reports_dropped_features_for_assets ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/icosphere.rs (target/release/build/sculta-core/3cda8cba3091a544/out/icosphere-3cda8cba3091a544)
+
+running 5 tests
+test icosphere_is_deterministic ... ok
+test icosphere_is_closed_manifold ... ok
+test icosphere_vertices_lie_on_radius ... ok
+test icosphere_validates_radius_and_caps_subdiv ... ok
+test icosphere_counts_follow_subdivision ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/issue_regressions.rs (target/release/build/sculta-core/87b30469736d5f68/out/issue_regressions-87b30469736d5f68)
+
+running 43 tests
+test a_path_that_turns_straight_back_is_a_named_error ... ok
+test closed_vertical_loops_keep_their_profile_roll ... ok
+test a_non_planar_sweep_keeps_the_exact_profile_along_every_run ... ok
+test corners_sit_on_the_true_bisector_for_unequal_legs_and_sharp_turns ... ok
+test inset_border_is_exactly_amount_wide_on_every_side ... ok
+test issue_184_hole_bridge_never_runs_through_its_own_hole ... ok
+test glb_import_accepts_indexed_and_nonindexed_triangle_strips ... ok
+test a_segment_too_short_for_its_miter_is_a_named_error ... ok
+test inset_that_cannot_fit_or_is_not_positive_is_an_error ... ok
+test cut_or_intersect_with_empty_result_never_returns_a_skin ... ok
+test closed_square_tube_and_sweep_reach_full_radius_at_every_corner ... ok
+test a_finely_segmented_arc_keeps_its_section ... ok
+test extrude_zero_distance_is_rejected ... ok
+test issue_188_blueprint_draws_outlines_of_smooth_surfaces ... ok
+test bisect_preserves_the_open_boundary_of_a_missing_face ... ok
+test issue_474_unsupported_mesh_exports_name_the_supported_route ... ok
+test loft_rejects_duplicate_section_elevations ... ok
+test issue_398_loft_preserves_profile_corners ... ok
+test obj_and_stl_weld_coincident_vertices_without_losing_small_triangles ... ok
+test negative_extrude_cuts_a_pocket_instead_of_folding_walls ... ok
+test issue_187_glb_primitive_without_material_keeps_the_default ... ok
+test millimetre_plate_small_hole_is_clean ... ok
+test issue_474_unsupported_scene_exports_name_the_supported_route ... ok
+test second_hole_bridges_into_the_correct_copy_of_a_shared_vertex ... ok
+test revolve_rejects_negative_and_non_finite_radii ... ok
+test stl_over_face_budget_says_too_many_triangles ... ok
+test straight_paths_keep_their_rings_and_frame_orientation ... ok
+test strict_rejects_single_shell_self_intersection ... ok
+test test_issue_183_concave_quad_triangulation_and_glb ... ok
+test issue_282_shell_open_top_on_cone_is_byte_deterministic ... ok
+test text3d_names_unsupported_characters ... ok
+test cut_resolves_small_cutter_in_large_part ... ok
+test tube_and_sweep_keep_their_full_width_through_a_right_angle ... ok
+test tube_repeated_closing_and_foldback_paths ... ok
+test test_issue_186_section_loops_scale_invariant ... ok
+test unresolvable_ratio_fails_loudly_never_silently ... ok
+test remesh_bisect_direct_watertight_across_offsets_and_hollow_shells ... ok
+test seeded_plates_with_many_holes_stay_watertight ... ok
+test relief_band_keeps_both_cut_planes ... ok
+test overlap_check_detects_crossing_contained_and_coplanar_shells ... ok
+test overlap_check_is_near_linear_on_thousands_of_shells ... ok
+test strict_eval_path_on_slivers_is_fast_and_ok ... ok
+test issue_281_gear_shell_top_tear ... ok
+
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+
+     Running tests/kernel_tests.rs (target/release/build/sculta-core/221a056c775a68c0/out/kernel_tests-221a056c775a68c0)
+
+running 27 tests
+test test_bevel_vertical_after_hole_cut_and_curved_wall_guard ... ok
+test test_bevel_xy_clamping_solidify_guard_and_bvh_self_intersection ... ok
+test test_coplanar_union_exact_watertight ... ok
+test test_deform_curve_on_3d_bezier_has_no_false_self_intersection ... ok
+test test_issue_82_glb_base_color_srgb_to_linear_roundtrip ... ok
+test test_semantic_selectors_extrude_inset_subsurf ... ok
+test test_ergonomics_radial_axis_disjoint_array_caps_and_high_segs ... ok
+test test_pipe_loft_thread_creased_subsurf_and_3mf_export ... ok
+test test_glb_yup_roundtrip_legacy_compat_and_import_fixes ... ok
+test test_issue_93_open_top_requires_flat_top_face ... ok
+test test_chained_top_and_bottom_rim_bevel_matches_outer_rim ... ok
+test test_issue_81_remesh_voxel_preserves_center_all_axes ... ok
+test test_issue_94_bevel_general_polyhedron_is_deterministic ... ok
+test test_snapshot_restores_last_modified_and_mesh_materials ... ok
+test test_sweep_and_sweep_advanced_share_initial_frame ... ok
+test test_strict_volume_floor_is_relative_to_the_part ... ok
+test test_shell_preserves_walls_on_notches_and_holes ... ok
+test test_transactional_checkpoint_and_rollback ... ok
+test test_rim_breaking_scallop_cuts ... ok
+test test_pbr_materials_spatial_queries_and_headless_png_renderer ... ok
+test test_step_blueprint_svg_sweep_and_text3d ... ok
+test test_unit_scale_tiny_hole_and_close_shell_holes ... ok
+test test_all_12_benchmark_geometries_and_export ... ok
+test test_strict_patterns_zero_vol_and_scale_invariant_csg ... ok
+test test_twisted_loft_shell_cut_and_scale_invariant_vol ... ok
+test test_batch_hole_rows_8_to_20_holes_all_scales ... ok
+test test_issue_78_high_res_twisted_loft_shell_and_cut ... ok
+
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.72s
+
+     Running tests/lint_codes_doc.rs (target/release/build/sculta-core/27684b98a204ebcc/out/lint_codes_doc-27684b98a204ebcc)
+
+running 1 test
+test lint_codes_are_documented ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/mcp_ergonomics.rs (target/release/build/sculta-core/129c41313c29b7b5/out/mcp_ergonomics-129c41313c29b7b5)
+
+running 7 tests
+test scalar_persistence_and_transactional_restore ... ok
+test merged_scene_mesh_preserves_materials_and_bbox ... ok
+test volume_diffs_use_the_part_scale ... ok
+test observations_keep_small_nonzero_volumes_visible ... ok
+test export_blueprint_svg_scene_spans_all_parts ... ok
+test render_preview_scene_and_bytes_contain_both_part_colors ... ok
+test scene_revision_staleness_and_view_bytes_helpers ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/near_contact.rs (target/release/build/sculta-core/c44fbefac6e0c606/out/near_contact-c44fbefac6e0c606)
+
+running 3 tests
+test a_sheared_box_keeps_its_shape ... ok
+test cutting_faces_retain_material_tags_and_reversed_planes ... ok
+test near_contact_retains_box_volume_and_topology ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/obj_comments.rs (target/release/build/sculta-core/55d29e3c87ec327d/out/obj_comments-55d29e3c87ec327d)
+
+running 4 tests
+test rejects_unfinished_obj_continuation ... ok
+test imports_face_records_with_inline_comments ... ok
+test imports_continued_obj_records_as_one_face ... ok
+test imports_vertex_split_across_lines ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/regression_fixes.rs (target/release/build/sculta-core/d9e805e1443d43ea/out/regression_fixes-d9e805e1443d43ea)
+
+running 18 tests
+test summary_reports_non_finite_vertices ... ok
+test test_zero_length_normals_repaired_and_shifted_newell_accurate ... ok
+test test_glb_images_only_written_where_they_can_be_sampled ... ok
+test scene_preserves_distinct_texture_samplers ... ok
+test test_glb_import_applies_khr_texture_transform_to_texcoord0 ... ok
+test glb_import_reads_quantized_positions ... ok
+test remeshing_a_distant_box_preserves_its_volume_and_winding ... ok
+test test_glb_round_trip_keeps_base_colour_and_emissive_images ... ok
+test test_glb_import_keeps_texcoord0_through_a_round_trip ... ok
+test glb_import_names_a_required_compression_extension ... ok
+test test_concave_loft_alignment_hollow_loft_and_3d_sheet ... ok
+test test_glb_unconditional_welding_per_prim_compaction_and_u16_indices ... ok
+test test_glb_import_copies_no_more_image_bytes_than_the_file_holds ... ok
+test test_renderer_per_view_tight_framing_on_elongated_prop ... ok
+test test_glb_omits_unused_texcoord0_and_welds_smooth_vertices_without_45deg_splits ... ok
+test test_auto_smooth_default_propagation_and_smooth_render ... ok
+test test_sweep_and_prune_many_disjoint_shells_fast_and_accurate ... ok
+test test_uv_unwrap_deterministic_zero_inversions_and_elongated_packing ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/step_analytic_brep.rs (target/release/build/sculta-core/af0523dc12ebb446/out/step_analytic_brep-af0523dc12ebb446)
+
+running 15 tests
+test revolve_stepped_shaft_lifts_to_cylinders_cones_and_planes ... ok
+test oblique_miter_cut_cylinder_emits_exact_ellipse ... ok
+test mitered_tube_elbow_and_circular_arc_tube_lift_to_exact_conics ... ok
+test ap214_colors_and_multi_part_assembly_hierarchy_emit_valid_step ... ok
+test coplanar_union_merges_planes_and_multi_solid_scene_units_work ... ok
+test shelled_cylinder_cup_and_chamfered_cylinder_cone ... ok
+test beveled_shelled_enclosure_lifts_outer_and_inner_fillet_cylinders ... ok
+test cone_frustum_pipe_sphere_and_torus_all_lift_cleanly ... ok
+test equal_radius_orthogonal_pipe_tee_handles_tangential_saddle ... ok
+test hex_nut_keeps_flat_hex_planes_and_lifts_only_circular_bore ... ok
+test mirror_scale_and_radial_pattern_preserve_analytic_surfaces ... ok
+test bevel_all_box_and_coaxial_dome_pipe_lift_cleanly ... ok
+test cross_drilled_pipe_tee_lifts_curved_curved_ssi_bspline ... ok
+test flange_4_bore_lifts_to_exact_analytic_brep_step ... ok
+test mixed_analytic_and_faceted_solid_stitches_watertight ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/stl_facets.rs (target/release/build/sculta-core/fa94e7ce399bf032/out/stl_facets-fa94e7ce399bf032)
+
+running 4 tests
+test ascii_stl_accepts_mixed_case_keywords_and_welds_shared_edges ... ok
+test ascii_stl_does_not_join_vertices_across_facets ... ok
+test ascii_stl_ignores_triangles_with_repeated_vertices_like_binary_stl ... ok
+test ascii_stl_rejects_misplaced_or_incomplete_facets_even_after_a_valid_face ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/units_export.rs (target/release/build/sculta-core/71a5b52356b13bfb/out/units_export-71a5b52356b13bfb)
+
+running 12 tests
+test stl_and_obj_have_no_unit_field_and_keep_model_units ... ok
+test threemf_declares_unit_and_keeps_model_coordinates ... ok
+test an_fbx_export_names_the_glb_route ... ok
+test step_declares_conversion_based_unit_for_imperial ... ok
+test step_distance_accuracy_is_physically_constant ... ok
+test glb_is_scaled_to_metres_because_gltf_is_defined_in_metres ... ok
+test step_declares_si_prefix_for_metric_units ... ok
+test single_part_glb_keeps_its_name_when_an_export_pivot_moves_the_node ... ok
+test glb_import_converts_metres_back_to_the_scene_unit ... ok
+test default_exports_stay_metres ... ok
+test scene_unit_flows_through_export_and_snapshots ... ok
+test single_part_glb_preserves_the_selected_name_in_bytes_and_on_disk ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/vertex_colors.rs (target/release/build/sculta-core/05e0912d2c987671/out/vertex_colors-05e0912d2c987671)
+
+running 11 tests
+test vcolor_validation_errors ... ok
+test vcolor_selective_faces_and_multiply_layering ... ok
+test vcolor_toon_steps_and_ao_directional_shading ... ok
+test vcolor_height_gradient_and_glb_color0_roundtrip ... ok
+test coplanar_faces_of_two_painted_parts_keep_their_own_colors ... ok
+test scene_glb_exports_color0_only_for_colored_parts ... ok
+test box_booleans_interpolate_split_faces_and_inserted_edge_corners ... ok
+test booleans_keep_and_interpolate_vertex_colors ... ok
+test decimate_keeps_vertex_colors ... ok
+test a_painted_tool_keeps_its_own_colors_through_a_boolean ... ok
+test mirror_of_overlapping_halves_keeps_vertex_colors ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/release/build/sculta-lang/8900dbad993f1da2/out/sculta_lang-8900dbad993f1da2)
+
+running 7 tests
+test tests::test_topic_usage_hints_on_error_and_spec_discovery ... ok
+test tests::test_units_default_and_errors_roll_back ... ok
+test tests::test_deform_curve_positional_axis ... ok
+test tests::test_units_statement_sets_scene_unit_and_exports ... ok
+test tests::test_features_query_in_pipe ... ok
+test tests::test_unknown_kwargs_and_clamp_warnings ... ok
+test tests::test_multi_segment_general_and_seam_bevel ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/audit_regressions.rs (target/release/build/sculta-lang/03f8704623e2af38/out/audit_regressions-03f8704623e2af38)
+
+running 34 tests
+test clearance_micro_scale_disjoint_boxes_not_false_positive ... ok
+test decimate_mesh_preserves_4_tri_tetrahedron_component ... ok
+test default_part_follows_surviving_assignments_across_history ... ok
+test eval_script_transaction_atomicity_and_parser_vars_sync ... ok
+test flip_winding_extrude_invariants_and_glb_json_escaping ... ok
+test glb_import_ignores_base_color_alpha_for_opaque_materials ... ok
+test glb_import_respects_a_scene_without_mesh_instances ... ok
+test glb_materials_use_the_gltf_defaults_for_omitted_pbr_factors ... ok
+test glb_overflow_and_obj_isize_min_return_clean_err ... ok
+test gpu_instance_rotation_uses_accessor_stride_and_parent_transform ... ok
+test insert_asset_overwrite_at_capacity_does_not_evict ... ok
+test inset_and_bevel_preserve_materials_and_weld_syncs_uvs ... ok
+test glb_cyclic_and_diamond_dag_return_err_quickly ... ok
+test beveled_plate_keeps_the_bore_material_in_glb ... ok
+test issue_80_subsurfed_loft_add_cone_left_and_right_valid_solids ... ok
+test lexer_handles_many_newlines_in_linear_time ... ok
+test mid_expression_max_faces_enforced_on_subsurf_and_array ... ok
+test load_scene_frames_preserves_local_axes_after_world_edit ... ok
+test load_scene_frames_combine_a_world_pivot_with_imported_axes ... ok
+test remesh_voxel_handles_huge_and_infinite_voxel_size ... ok
+test load_scene_keeps_the_group_parents_of_each_part ... ok
+test remove_part_keeps_last_modified_on_remaining_part_and_step_triangulates_nonplanar_quads ... ok
+test rim_bevel_preserves_a_material_boundary_inside_a_flat_cap ... ok
+test remesh_voxel_unions_overlapping_shells_without_xor_cavity ... ok
+test step_preserves_solid_and_void_shell_topology ... ok
+test reserved_constant_assignment_rejected_and_bare_selector_last_assignment_diagnosed ... ok
+test one_undo_per_eval_even_with_scripted_rollbacks ... ok
+test vertical_bevel_reaches_half_the_shortest_footprint_edge ... ok
+test uv_unwrap_terminates_for_over_400_charts_and_nan_margin ... ok
+test issue_83_subsurf_levels_and_bevel_width_emit_clamp_warnings ... ok
+test issue_129_bevel_outer_rim_on_holed_and_stepped_discs ... ok
+test issue_127_hollow_sphere_two_far_apart_cuts_stay_watertight ... ok
+test issue_130_remesh_sphere_nurbs_tube_union_watertight_across_voxel_sizes ... ok
+test issue_116_lattice_mast_crossing_box_and_tube_beams ... ok
+
+test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.65s
+
+     Running tests/bare_axis_name.rs (target/release/build/sculta-lang/5df51a5bdf783b83/out/bare_axis_name-5df51a5bdf783b83)
+
+running 2 tests
+test a_bare_axis_name_where_a_number_goes_says_it_is_the_axis_name ... ok
+test a_defined_axis_letter_and_other_wrong_types_keep_their_behaviour ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/bare_mesh_expr.rs (target/release/build/sculta-lang/bf22e34420c55c41/out/bare_mesh_expr-bf22e34420c55c41)
+
+running 4 tests
+test bare_mesh_list_errors_on_empty_and_populated_scenes ... ok
+test single_standalone_mesh_still_saves_as_result ... ok
+test bare_pipe_after_named_part_errors_and_rolls_back ... ok
+test valid_bare_directives_and_queries_after_named_part_succeed ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/bevel_materials.rs (target/release/build/sculta-lang/0b71b35b92ddeefc/out/bevel_materials-0b71b35b92ddeefc)
+
+running 1 test
+test issue_173_vertical_bevel_keeps_per_face_materials ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/bevel_open_surface.rs (target/release/build/sculta-lang/f8da72fe30f0f7f4/out/bevel_open_surface-f8da72fe30f0f7f4)
+
+running 1 test
+test bevel_never_opens_a_closed_solid ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/bevel_self_intersection.rs (target/release/build/sculta-lang/d627b858627e1f30/out/bevel_self_intersection-d627b858627e1f30)
+
+running 1 test
+test issue_241_squeezed_bevel_reports_folded_faces ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/boolean_contacts.rs (target/release/build/sculta-lang/f2917543686392bc/out/boolean_contacts-f2917543686392bc)
+
+running 1 test
+test strict_unions_preserve_point_and_edge_contacts ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cold_start_ergonomics.rs (target/release/build/sculta-lang/08f5613c56bc8929/out/cold_start_ergonomics-08f5613c56bc8929)
+
+running 6 tests
+test spec_and_gbnf_document_cold_start_ergonomics ... ok
+test floor_division_operator_semantics_and_precedence ... ok
+test statement_level_for_gives_actionable_comprehension_error ... ok
+test list_comprehension_unpacks_tuples_into_names ... ok
+test list_comprehension_iterates_arbitrary_lists ... ok
+test list_concatenation_works_for_numbers_and_meshes ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/empty_result_warning.rs (target/release/build/sculta-lang/7125e6c8262fef91/out/empty_result_warning-7125e6c8262fef91)
+
+running 2 tests
+test issue_242_empty_result_is_explained ... ok
+test open_part_warning_gives_the_bad_edges_strict_mode_names ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/ergonomics_scent.rs (target/release/build/sculta-lang/cf37e7c124f8bae7/out/ergonomics_scent-cf37e7c124f8bae7)
+
+running 6 tests
+test unknown_checkpoint_lists_available_tags_when_non_empty ... ok
+test observe_prints_err_header_for_invalid_open_mesh_in_non_strict_scene ... ok
+test undo_with_nothing_to_undo_says_it_reverts_a_whole_eval ... ok
+test issue_395_diagnostics_identify_the_part_parameter_and_scope ... ok
+test scene_cached_invariants_preserve_parity_across_tx_and_avoid_recomputation ... ok
+test pipeline_readable_tokens_named_queries_line_numbers_and_fast_disjoint_at_batch ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/eval_history.rs (target/release/build/sculta-lang/ebdc2156a6cf2cbb/out/eval_history-ebdc2156a6cf2cbb)
+
+running 4 tests
+test multiple_undos_without_an_edit_do_not_create_another_frame ... ok
+test undo_then_edit_restores_the_entire_pre_eval_history ... ok
+test queries_and_checkpoints_keep_the_last_edit_undoable ... ok
+test settings_and_scalars_changed_after_undo_count_as_edits ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/export_pivot_smooth.rs (target/release/build/sculta-lang/c9b666a7231cddea/out/export_pivot_smooth-c9b666a7231cddea)
+
+running 9 tests
+test pivot_errors_are_clear ... ok
+test scene_pivot_base_moves_node_origin_to_bottom_centre_without_moving_the_part ... ok
+test single_part_export_honours_pivot_and_units ... ok
+test default_export_keeps_world_space_vertices_and_no_translation ... ok
+test export_settings_roll_back_with_the_scene ... ok
+test glb_carries_provenance_and_per_node_qa_extras ... ok
+test bare_flat_makes_untouched_parts_flat_but_not_explicitly_smoothed_ones ... ok
+test part_pivot_overrides_scene_default_and_point_pivot_is_a_hinge ... ok
+test scene_smooth_default_applies_to_untouched_parts_only ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/expression_maths.rs (target/release/build/sculta-lang/a946808b1560e7f4/out/expression_maths-a946808b1560e7f4)
+
+running 36 tests
+test a_stray_percent_is_a_clear_syntax_error ... ok
+test clamp_rejects_lo_above_hi ... ok
+test clamp_holds_a_value_inside_its_range ... ok
+test floor_ceil_and_round_give_whole_numbers ... ok
+test min_and_max_name_themselves_when_given_fewer_than_two ... ok
+test percent_binds_like_multiply_and_divide_from_the_left ... ok
+test non_finite_literals_and_results_leave_earlier_scalars_intact ... ok
+test list_helpers_require_one_unambiguous_argument ... ok
+test a_zero_result_is_never_negative_zero ... ok
+test min_and_max_are_still_selector_keywords_when_bare ... ok
+test a_part_named_floor_and_a_call_to_floor_share_a_script ... ok
+test min_and_max_take_two_or_more_numbers ... ok
+test argument_errors_read_like_sqrt ... ok
+test percent_by_tiny_or_huge_numbers_is_an_exact_value ... ok
+test percent_by_zero_is_an_arithmetic_error ... ok
+test len_counts_items_and_unicode_scalars ... ok
+test percent_inside_strings_and_comments_is_still_text ... ok
+test a_3_by_4_grid_from_one_comprehension ... ok
+test percent_works_on_numbers_only ... ok
+test rand_does_not_depend_on_call_order ... ok
+test pow_raises_and_rejects_non_finite_results ... ok
+test percent_is_the_floored_remainder_with_the_sign_of_the_divisor ... ok
+test rand_is_reserved_and_checks_its_arguments_like_its_neighbours ... ok
+test new_function_names_stay_usable_as_variables_and_parts_like_sqrt ... ok
+test rand_matches_the_reference_values_exactly ... ok
+test rand_seed_defaults_to_zero_and_can_be_named ... ok
+test boolean_limit_counts_every_tool_in_each_placement ... ok
+test rand_takes_whole_numbers_from_minus_to_plus_2_pow_32_only ... ok
+test round_takes_halves_away_from_zero ... ok
+test sum_accepts_numeric_lists_and_comprehensions ... ok
+test string_plus_joins_strings_and_numbers ... ok
+test the_grammar_accepts_percent_and_the_new_calls ... ok
+test range_limit_error_points_at_the_split ... ok
+test a_rand_scatter_gives_the_same_scene_every_time ... ok
+test rand_stays_in_the_unit_interval_and_differs_between_seeds ... ok
+test string_joins_share_a_budget_across_statements ... ok
+
+test result: ok. 36 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/fuzz_expressiveness.rs (target/release/build/sculta-lang/23d6ee92c9d9529e/out/fuzz_expressiveness-23d6ee92c9d9529e)
+
+running 3 tests
+test fuzz_500_adversarial_parser_macros_comprehensions_and_scalar_tx ... ok
+test fuzz_50_random_meshing_gear_pairs_positive_clearance ... ok
+test fuzz_200_random_gears_watertight_and_non_self_intersecting ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.15s
+
+     Running tests/gbnf_grammar.rs (target/release/build/sculta-lang/842b6d6cf78a6814/out/gbnf_grammar-842b6d6cf78a6814)
+
+running 3 tests
+test the_grammar_refuses_the_invalid_syntax_fixture_where_it_breaks ... ok
+test grammar_and_parser_agree_on_comments_strings_and_comprehensions ... ok
+test the_grammar_accepts_every_script_in_the_repository ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/group_pivot.rs (target/release/build/sculta-lang/473f45596b5fe1ce/out/group_pivot-473f45596b5fe1ce)
+
+running 5 tests
+test mapping_world_vertices_preserves_group_pivot_settings ... ok
+test group_center_preserves_shared_mesh_placements ... ok
+test nested_pivots_include_later_descendants_and_keep_part_origins ... ok
+test origin_is_compatible_and_invalid_edits_roll_back ... ok
+test transformed_instances_rotate_about_the_group_in_both_profiles ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/icosphere.rs (target/release/build/sculta-lang/abc3e997d64e5e71/out/icosphere-abc3e997d64e5e71)
+
+running 4 tests
+test icosphere_rejects_invalid_arguments ... ok
+test icosphere_placement_and_determinism ... ok
+test compact_ico_matches_pipe_and_rejects_invalid_levels ... ok
+test icosphere_levels_and_invariants ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/lang_expressiveness.rs (target/release/build/sculta-lang/2dcd3380b2cd5d63/out/lang_expressiveness-2dcd3380b2cd5d63)
+
+running 21 tests
+test test_torus_rejects_minor_radius_not_below_major ... ok
+test at_count_over_the_cap_points_to_inst_which_places_the_same_copies ... ok
+test an_instance_member_and_a_part_cannot_share_a_node_name ... ok
+test test_sphere_rings_low_poly ... ok
+test instance_names_match_exactly_and_replacing_a_set_is_allowed ... ok
+test inst_rejects_only_ambiguous_triples_for_three_instances ... ok
+test test_load_warns_about_dropped_glb_features ... ok
+test gpu_batch_round_trip_preserves_each_world_space_box ... ok
+test test_low_poly_torus_revolve_pipe ... ok
+test test_mesh_list_acts_as_union ... ok
+test test_list_comprehensions_in_at_and_extrude2d ... ok
+test test_trig_tan_atan_atan2 ... ok
+test test_spec_smooth_hollow_loft_and_draped_poncho_sheet ... ok
+test test_underscore_local_mesh_vars_not_in_scene ... ok
+test test_scalar_persistence_across_eval_and_rollback ... ok
+test test_parametric_def_macros ... ok
+test test_two_meshing_gears_positive_clearance_and_exact_diameters ... ok
+test test_scene_hierarchy_instancing_automatic_dedup_and_gpu_instancing ... ok
+test test_gear_standalone_bore_and_features ... ok
+test test_gear_edge_cases_and_validation ... ok
+test issue_280_subdivided_gear_hub_booleans_stay_closed ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/lint_critique.rs (target/release/build/sculta-lang/60155fb6f9488f23/out/lint_critique-60155fb6f9488f23)
+
+running 11 tests
+test contact_tolerance_and_disjoint_reporting ... ok
+test lint_of_an_empty_scene_says_nothing_was_checked ... ok
+test sealed_cavities_are_not_floating_shells ... ok
+test layer_a_lint_detects_all_failure_modes ... ok
+test explicit_placements_only_excuse_the_requested_copies ... ok
+test non_union_patterns_only_excuse_the_requested_copies ... ok
+test layer_a_lint_zero_false_positives_on_clean_solids_and_assemblies ... ok
+test dag_provenance_profiles_and_text3d_zero_false_positives ... ok
+test contacts_cover_transformed_instances_and_large_assemblies ... ok
+test gear_bore_fits_a_default_shaft_turned_with_the_gear ... ok
+test contact_budget_counts_only_skipped_candidates ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/operation_arguments.rs (target/release/build/sculta-lang/866ab59931459dff/out/operation_arguments-866ab59931459dff)
+
+running 3 tests
+test bevel_and_decimate_reject_non_finite_arguments_at_the_core_boundary ... ok
+test invalid_mesh_arguments_report_the_parameter ... ok
+test mesh_arguments_allow_auto_sizing_and_valid_decimation_targets ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/phase1_quality_pipeline.rs (target/release/build/sculta-lang/114d32a3789be72e/out/phase1_quality_pipeline-114d32a3789be72e)
+
+running 4 tests
+test test_decal_anchor_obb_transforms_and_gltf_extras ... ok
+test test_coplanar_boolean_cad_normals_and_exact_loft_corners ... ok
+test test_mikktspace_and_radial_spun_metal_gltf_tangents ... ok
+test test_multi_segment_boolean_seam_convex_and_concave_fillets ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/point_tuple_element.rs (target/release/build/sculta-lang/af403a0df9e706c9/out/point_tuple_element-af403a0df9e706c9)
+
+running 2 tests
+test a_point_tuple_names_the_element_that_is_not_a_number ... ok
+test a_list_of_points_keeps_its_behaviour ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/revolve_ring_profile.rs (target/release/build/sculta-lang/aa04dcf28e317abe/out/revolve_ring_profile-aa04dcf28e317abe)
+
+running 5 tests
+test compact_dialect_warns_too ... ok
+test scene_warns_for_translated_profile_after_removing_duplicates ... ok
+test closing_the_profile_on_its_first_point_gives_the_ring ... ok
+test intended_fills_stay_quiet ... ok
+test ring_profiles_from_the_issue_warn ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/shell_inside_out.rs (target/release/build/sculta-lang/30202f71ab9d991d/out/shell_inside_out-30202f71ab9d991d)
+
+running 1 test
+test shell_reports_an_inside_out_inner_wall ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/thread_resolution.rs (target/release/build/sculta-lang/c216a836bc6d2060/out/thread_resolution-c216a836bc6d2060)
+
+running 1 test
+test long_threads_keep_full_resolution ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running tests/tool_nudge_warning.rs (target/release/build/sculta-lang/8f19165a2168b1e5/out/tool_nudge_warning-8f19165a2168b1e5)
+
+running 5 tests
+test direct_parser_public_entries_enforce_strict_mode ... ok
+test failed_transaction_and_scene_switch_do_not_lose_or_leak_nudges ... ok
+test issue_490_real_contact_cases_are_reported ... ok
+test compact_named_and_inline_tools_and_nested_operations_are_reported ... ok
+test exact_controls_are_clean_and_warning_has_correct_statement ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/validation.rs (target/release/build/sculta-lang/126efe3356d0e0e7/out/validation-126efe3356d0e0e7)
+
+running 37 tests
+test box_errors_state_the_exclusive_dimension_minimum ... ok
+test pipe_deform_rejects_an_unknown_axis_letter ... ok
+test pipe_count_arguments_must_be_whole_and_non_negative ... ok
+test pipe_camera_and_light_names_point_to_the_render_step ... ok
+test compact_rejects_an_axis_other_than_x_y_z ... ok
+test finite_numbers_still_parse_in_every_notation ... ok
+test pipe_open_imported_surface_points_to_solidify ... ok
+test both_dialects_accept_a_single_leading_bom ... ok
+test pipe_comments_start_with_hash ... ok
+test pipe_deform_rejects_an_axis_that_is_not_a_letter ... ok
+test pipe_deform_rejects_a_positional_argument_it_would_drop ... ok
+test pipe_mirror_and_align_reject_an_empty_axis ... ok
+test pipe_nesting_limit_names_the_depth_a_script_can_write ... ok
+test pipe_clamps_zero_loft_segments_without_enabling_exact_mode ... ok
+test compact_rejects_non_finite_numbers_and_shorthand_operands ... ok
+test pipe_radial_rejects_an_axis_that_is_not_a_letter ... ok
+test pipe_rejects_duplicate_keyword_arguments ... ok
+test pipe_rejects_duplicate_loft_elevations ... ok
+test pipe_rejects_an_axis_other_than_x_y_z ... ok
+test pipe_rejects_a_second_expression_on_the_same_line ... ok
+test pipe_reports_physical_lines_after_multiline_strings ... ok
+test pipe_rejects_non_finite_numbers_where_they_are_written ... ok
+test pipe_rejects_extra_positional_arguments ... ok
+test pipe_load_of_a_step_file_names_the_sculta_cad_import ... ok
+test pipe_unknown_names_get_a_suggestion_and_the_accepted_list ... ok
+test pipe_surfaces_kernel_refusals_by_operation_name ... ok
+test compact_rejects_trailing_tokens_and_bad_enums ... ok
+test sandbox_step_load_points_to_a_glb_without_requesting_a_step_upload ... ok
+test pipe_vcolor_and_bake_color_export_glb_color0 ... ok
+test valid_mirror_and_align_axes_act_on_that_axis ... ok
+test pipe_warns_when_mat_with_only_a_name_does_not_reuse_the_material ... ok
+test pipe_spec_kwargs_extrude2d_z0_and_readable_syntax_errors ... ok
+test valid_radial_and_deform_axes_still_orient_the_part ... ok
+test valid_primitive_axes_orient_the_part ... ok
+test pipe_valid_deform_argument_forms_still_shape_the_part ... ok
+test pipe_valid_forms_from_the_spec_evaluate ... ok
+test pipe_deform_refines_only_faces_that_cross_the_axis ... ok
+
+test result: ok. 37 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running unittests src/main.rs (target/release/build/sculta-mcp/f3003c6ed33533b4/out/sculta_mcp-f3003c6ed33533b4)
+
+running 21 tests
+test tests::frame_limit_includes_the_newline ... ok
+test tests::base64_matches_rfc4648_vectors ... ok
+test tests::frames_within_limit_and_eof ... ok
+test tests::conflicting_export_targets_do_not_change_the_scene ... ok
+test tests::oversized_frame_is_drained_and_the_session_recovers ... ok
+test tests::normals_topic_is_advertised_and_served ... ok
+test tests::unterminated_final_frame_behaves_like_read_line ... ok
+test tests::inspect_lint_reports_contacts_and_defects ... ok
+test tests::inspect_lint_on_an_empty_scene_is_not_a_pass ... ok
+test tests::issue_144_tx_rollback_without_tag_restores_latest_checkpoint ... ok
+test tests::unknown_tool_arguments_are_refused_with_the_valid_names ... ok
+test tests::issue_490_mcp_reports_perturbed_boolean ... ok
+test tests::schema_and_tool_parity ... ok
+test tests::delta_first_eval_and_fused_eval_out_one_turn_workflow ... ok
+test tests::preview_preflight_and_partial_export_receipts ... ok
+test tests::root_confinement_refuses_outside_paths ... ok
+test tests::mcp_ax_auto_lint_nested_dirs_partial_out_and_multipart_note ... ok
+test tests::batch_export_view_inspect_part_and_staleness_lifecycle ... ok
+test tests::wrong_typed_arguments_are_refused_not_defaulted ... ok
+test tests::issue_171_preview_success_text_reports_clamped_png_dimensions ... ok
+test tests::fuzz_250_mcp_session_state_machine_invariants ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+
+     Running tests/root_args.rs (target/release/build/sculta-mcp/44820105e4cca2a0/out/root_args-44820105e4cca2a0)
+
+running 2 tests
+test relative_paths_land_in_the_root_when_started_outside_it ... ok
+test bad_roots_exit_2 ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+
+     Running unittests src/lib.rs (target/release/build/sculta-print/570e39ae8f004a2d/out/sculta_print-570e39ae8f004a2d)
+
+running 73 tests
+test bvh::tests::test_bvh_concave_ngon_and_closest_point ... ok
+test bvh::tests::test_bvh_query_aabb_negative_eps_and_deep_overflow ... ok
+test dfm::tests::test_collinear_bed_hull_safety ... ok
+test dfm::tests::test_closed_hollow_box_ceiling_bridge ... ok
+test dfm::tests::test_audit_scene_per_part_tipping_not_masked ... ok
+test bvh::tests::test_bvh_raycast_axes_and_skip_face ... ok
+test dfm::tests::test_build_volume_and_exclusion_zones ... ok
+test dfm::tests::test_audit_scene_oob_nan_and_empty_part_safety ... ok
+test dfm::tests::test_intersecting_parts_clearance_fail ... ok
+test dfm::tests::test_clean_box_passes_all_checks ... ok
+test dfm::tests::test_bed_adhesion_slender_tower_and_tipping_com ... ok
+test dfm::tests::test_audit_scene_multi_part_clearance ... ok
+test dfm::tests::test_concave_l_shape_clears_p1s_cutter_zone ... ok
+test dfm::tests::test_bridge_vs_unsupported_ceiling_and_cantilever ... ok
+test dfm::tests::test_ams_swaps_and_purge_mass_comparison ... ok
+test dfm::tests::test_floating_islands_and_nested_hole_detection ... ok
+test dfm::tests::test_oob_vertex_index_returns_fail_without_panic ... ok
+test dfm::tests::test_open_non_watertight_mesh_fails_only_boundary_faces ... ok
+test dfm::tests::test_audit_scene_plate_center_false_h2d_dual ... ok
+test dfm::tests::test_sls_exempt_from_bed_adhesion_tipping ... ok
+test dfm::tests::test_extruded_2d_e_arch_and_multi_pillar_bridges ... ok
+test dfm::tests::test_tall_thin_angled_wall_no_false_island ... ok
+test dfm::tests::test_l_corner_cantilever_fails_while_u_alcove_bridges ... ok
+test dfm::tests::test_three_sided_sharp_needle_fails_while_broad_pyramid_passes ... ok
+test dfm::tests::test_annular_flange_and_hollow_pipe_flange_dfm ... ok
+test dfm::tests::test_razor_thin_wall_and_off_centroid_thin_region ... ok
+test dfm::tests::test_two_pillar_plus_cantilever_fails_bridges ... ok
+test dfm::tests::test_sculta_lang_meters_to_mm_audit_and_json_roundtrip ... ok
+test dfm::tests::test_wall_thickness_and_90_deg_corner_guard ... ok
+test dfm::tests::test_wide_planform_spearheads_fail_while_broad_pyramid_passes ... ok
+test dfm::tests::test_wide_planform_chisel_and_rounded_spearheads_fail ... ok
+test export_3mf::tests::test_3mf_no_thumbnail_and_step_zero_length_edge ... ok
+test export_3mf::tests::test_3mf_multi_material_submeshes_and_slicer_metadata ... ok
+test export_3mf::tests::scene_3mf_build_items_reference_both_placed_pins ... ok
+test export_3mf::tests::test_3mf_rejects_huge_nonfinite_area_and_collinear_degenerate_meshes ... ok
+test dfm::tests::test_overhangs_sine_convention_and_sls_skip ... ok
+test export_3mf::tests::test_step_mm_export_and_guards ... ok
+test export_3mf::tests::test_3mf_unit_scaling_and_namespaces ... ok
+test heatmap::tests::test_render_heatmap_error_guards ... ok
+test export_3mf::tests::test_3mf_scene_and_256px_thumbnail ... ok
+test export_3mf::tests::test_deflate_roundtrip_and_compression_ratio ... ok
+test orient::tests::test_orient_final_audit_runs_wall_thickness ... ok
+test heatmap::tests::test_heatmap_mesh_5_slot_palette ... ok
+test orient::tests::test_mbr_xy_yaw_large_hull_rotating_calipers ... ok
+test orient::tests::test_orient_empty_and_corrupt_mesh_no_panic ... ok
+test heatmap::tests::test_render_scene_heatmap_png ... ok
+test export_3mf::tests::test_zip_headers_crc_and_method8 ... ok
+test heatmap::tests::test_render_heatmap_png_valid_and_color_check ... ok
+test orient::tests::test_orient_tall_tower_lies_flat ... ok
+test orient::tests::test_orient_multicolor_ams_swap_minimization ... ok
+test dfm::tests::test_blunt_razor_wedges_pointed_cones_pyramids_and_small_chamfers ... ok
+test orient::tests::test_orient_rectangular_bed_z_yaw_fit ... ok
+test orient::tests::test_orient_plate_center_false_no_negative_spill ... ok
+test orient::tests::test_rotation_matrix_matches_euler_xyz ... ok
+test profiles::tests::test_aliases_and_normalization ... ok
+test profiles::tests::test_exclusion_zones_and_defaults ... ok
+test profiles::tests::test_profile_counts_and_unique_ids ... ok
+test profiles::tests::test_voron_underscore_aliases ... ok
+test tests::test_glb_overflow_prevalidator_rejects_crafted_offsets_and_counts ... ok
+test tests::test_glb_prevalidator_accepts_quantized_positions ... ok
+test tests::test_obj_isize_min_negative_index_rejected_without_panic ... ok
+test tests::test_stdin_sniffing_uppercase_solid_and_obj_inline_comments ... ok
+test tests::test_try_scaled_to_mm_rejects_overflow ... ok
+test units::tests::test_nan_and_corrupted_inf_aabb_rejected ... ok
+test orient::tests::test_orient_tetrahedron_or_tripod_convex_hull ... ok
+test orient::tests::test_orient_horizontal_bridge_preserved ... ok
+test units::tests::test_resolve_unit_scale_rules ... ok
+test units::tests::test_unit_mode_parse_and_display ... ok
+test units::tests::test_scale_scene_preserves_last_part_and_non_manifold ... ok
+test orient::tests::test_orient_upside_down_l_bracket ... ok
+test orient::tests::test_orient_twisted_wide_plate_mbr_xy_fit ... ok
+test dfm::tests::test_stl_reimported_cones_chamfers_and_slivers_wall_thickness ... ok
+test orient::tests::test_orient_high_poly_cone_tip_down_flips_onto_base ... ok
+
+test result: ok. 73 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running unittests src/main.rs (target/release/build/sculta-print/8ba1f440a0a83bcf/out/sculta_print-8ba1f440a0a83bcf)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cli_and_mcp.rs (target/release/build/sculta-print/01e559ad0297eae5/out/cli_and_mcp-01e559ad0297eae5)
+
+running 15 tests
+test print_step_keeps_cavities_and_disjoint_solids ... ok
+test print_glb_uses_metres_for_vertices_and_placements ... ok
+test test_mcp_stdio_all_4_tools_and_protocol_boundaries ... ok
+test print_instances_survive_check_orientation_and_export ... ok
+test test_mcp_root_limits_reads_writes_and_load ... ok
+test test_cli_profiles_subcommand ... ok
+test test_cli_orient_overhang_cone_stl_recheck_passes ... ok
+test test_cli_help_version_and_usage_errors ... ok
+test test_cli_stdin_sniffing_and_bounds_regressions ... ok
+test print_auto_units_follow_the_script_and_glb_format ... ok
+test test_tier5_adversarial_remediation_regressions ... ok
+test test_cli_orient_and_export_all_formats ... ok
+test test_cli_check_formats_units_heatmap_and_exit_codes ... ok
+test test_compact_json_detail_modes_and_output_unit ... ok
+test test_cli_bounds_endpoints_and_stdin_comment_name_sniffing ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s
+
+     Running tests/library_pipeline.rs (target/release/build/sculta-print/74ca7e41c39d3089/out/library_pipeline-74ca7e41c39d3089)
+
+running 5 tests
+test test_unit_bridge_and_input_formats_stl_obj_glb_sculta ... ok
+test test_all_18_printers_and_9_materials_matrix ... ok
+test test_heatmap_orient_3mf_deflate_and_step_e2e ... ok
+test test_all_9_dfm_checks_pass_and_fail_e2e ... ok
+test test_cnc_kitchen_m2_to_m5_heat_insert_bosses ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running unittests src/main.rs (target/release/build/sculta-server/766206485f030fbd/out/sculta_server-766206485f030fbd)
+
+running 6 tests
+test tests::parse_worker_count_clamps_zero_and_huge_values ... ok
+test tests::read_line_limited_handles_multibyte_utf8_across_buffer_chunks ... ok
+test tests::read_line_limited_distinguishes_too_long_and_invalid_utf8 ... ok
+test tests::handle_connection_supports_expect_100_continue_and_rejects_bad_content_length ... ok
+test tests::process_converts_glb_metres_to_the_requested_unit ... ok
+test tests::issue_490_http_reports_perturbed_boolean ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sculta_cad
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sculta_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sculta_lang
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sculta_print
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

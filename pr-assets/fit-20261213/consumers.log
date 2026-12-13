@@ -1,0 +1,13 @@
+24 703 node pairs, max bounds error (mm) 0.0011920928955078125 affected objects [24, 25, 25, 1, 24]
+96 8128 node pairs, max bounds error (mm) 0.0013113021850585938 affected objects [96, 97, 97, 1, 96]
+240 47278 node pairs, max bounds error (mm) 0.0013113021850585938 affected objects [240, 241, 241, 1, 240]
+expected refusal mesh names changed, aborting
+expected refusal requires a static mesh
+foil intersection mm3 18.000001813983545
+buried intersection mm3 18.000001813983545
+below intersection mm3 18.00030696768449
+partial intersection mm3 3.5998602278352143
+touch intersection mm3 0.0
+clear intersection mm3 0.0
+slot intersection mm3 0.0
+11 evaluated shapes. Direct return missed 6 overlaps.

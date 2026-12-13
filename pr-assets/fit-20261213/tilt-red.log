@@ -1,0 +1,40 @@
+   Compiling sculta-core v0.4.6 (/home/user/vork3d/forma/crates/sculta-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.71s
+     Running tests/clearance_fit.rs (/tmp/build/dev/debug/build/sculta-core/57514ebf0984d47a/out/clearance_fit-57514ebf0984d47a)
+
+running 13 tests
+test empty_mesh_has_no_contact ... ok
+test contained_islands_are_independent_of_order ... ok
+test contact_band_scales_with_part_size ... ok
+test clearance_detects_a_shim_fully_inside_a_long_rail ... ok
+test lint_distinguishes_a_buried_shim_from_one_seated_on_the_rail ... ok
+test thin_part_in_an_open_slot_is_clear_despite_overlapping_bounds ... ok
+test contact_coplanar_and_positive_gap ... ok
+test a_short_strip_penetrating_by_twenty_microns_is_not_flush ... FAILED
+test tilting_a_seated_strip_does_not_turn_contact_into_penetration ... FAILED
+test coincident_boxes_still_intersect ... ok
+test issue_142_flush_stacked_parts_report_contact_not_intersecting ... ok
+test transverse_face_piercing_has_a_shared_witness ... ok
+test translated_boxes_agree_with_analytical_distance ... ok
+
+failures:
+
+---- a_short_strip_penetrating_by_twenty_microns_is_not_flush stdout ----
+
+thread 'a_short_strip_penetrating_by_twenty_microns_is_not_flush' (43461458) panicked at crates/sculta-core/tests/clearance_fit.rs:184:13:
+angle=0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- tilting_a_seated_strip_does_not_turn_contact_into_penetration stdout ----
+
+thread 'tilting_a_seated_strip_does_not_turn_contact_into_penetration' (43461468) panicked at crates/sculta-core/tests/clearance_fit.rs:169:17:
+angle=23, length=15: ClearanceReport { min_distance: 0.0, intersecting: true, flush_contact: false, closest_a: [7.5, -12.55618943352157, 14.224700591208284], closest_b: [7.5, -12.55618943352157, 14.224700591208284], aabb_gap: [-1207.5, -26.23438832339455, -11.135837161944302] }
+
+
+failures:
+    a_short_strip_penetrating_by_twenty_microns_is_not_flush
+    tilting_a_seated_strip_does_not_turn_contact_into_penetration
+
+test result: FAILED. 11 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sculta-core --test clearance_fit`

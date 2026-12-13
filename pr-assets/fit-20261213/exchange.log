@@ -1,0 +1,12 @@
+src main CONTACT 15 direct 1 lint 11
+src main CLEAR 30 direct 30 lint 30
+src main INTERSECTING 45 direct 22 lint 22
+src strip CONTACT 15 direct 5 lint 15
+src strip CLEAR 30 direct 30 lint 30
+src strip INTERSECTING 45 direct 45 lint 45
+back main CONTACT 15 direct 1 lint 11
+back main CLEAR 30 direct 30 lint 30
+back main INTERSECTING 45 direct 22 lint 22
+back strip CONTACT 15 direct 5 lint 15
+back strip CLEAR 30 direct 30 lint 30
+back strip INTERSECTING 45 direct 45 lint 45

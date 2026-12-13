@@ -1,0 +1,5 @@
+foil INTERSECTING True
+partial-mm-0.1-0 INTERSECTING True
+touch-mm-0.1-23 CONTACT False
+slot-mm-0.1-0 CLEAR False
+strip MCP checks and rollback passed

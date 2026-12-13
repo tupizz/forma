@@ -1,0 +1,25 @@
+   Compiling sculta-core v0.4.6 (/home/user/vork3d/forma/crates/sculta-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.71s
+     Running tests/glb_dropped_features.rs (/tmp/build/dev/debug/build/sculta-core/f55004aedc7c6e0d/out/glb_dropped_features-f55004aedc7c6e0d)
+
+running 2 tests
+test warn_once_when_importing_base_positions_instead_of_a_morphed_shape ... FAILED
+test scene_warning_reports_dropped_features_for_assets ... ok
+
+failures:
+
+---- warn_once_when_importing_base_positions_instead_of_a_morphed_shape stdout ----
+
+thread 'warn_once_when_importing_base_positions_instead_of_a_morphed_shape' (43480382) panicked at crates/sculta-core/tests/glb_dropped_features.rs:57:5:
+assertion `left == right` failed
+  left: None
+ right: Some("GLB features not kept on import: position morph targets (base shape loaded, bake the pose before measuring)")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    warn_once_when_importing_base_positions_instead_of_a_morphed_shape
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sculta-core --test glb_dropped_features`

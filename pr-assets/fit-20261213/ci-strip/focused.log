@@ -1,0 +1,20 @@
+    Finished `release` profile [optimized] target(s) in 0.03s
+     Running tests/clearance_fit.rs (target/release/build/sculta-core/66518ff9485bee5e/out/clearance_fit-66518ff9485bee5e)
+
+running 14 tests
+test empty_mesh_has_no_contact ... ok
+test contact_coplanar_and_positive_gap ... ok
+test coincident_boxes_still_intersect ... ok
+test contact_band_scales_with_part_size ... ok
+test clearance_detects_a_shim_fully_inside_a_long_rail ... ok
+test contained_islands_are_independent_of_order ... ok
+test lint_distinguishes_a_buried_shim_from_one_seated_on_the_rail ... ok
+test issue_142_flush_stacked_parts_report_contact_not_intersecting ... ok
+test thin_part_in_an_open_slot_is_clear_despite_overlapping_bounds ... ok
+test a_short_strip_penetrating_by_twenty_microns_is_not_flush ... ok
+test transverse_face_piercing_has_a_shared_witness ... ok
+test tilting_a_seated_strip_does_not_turn_contact_into_penetration ... ok
+test translated_boxes_agree_with_analytical_distance ... ok
+test long_strips_distinguish_small_penetrations_from_flush_contact ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

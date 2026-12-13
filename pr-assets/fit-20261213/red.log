@@ -1,0 +1,53 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling serde v1.0.229
+   Compiling thiserror v2.0.21
+   Compiling serde_json v1.0.154
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.19
+   Compiling syn v3.0.10
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.21
+   Compiling smallvec v1.16.6
+   Compiling sculta-core v0.4.6 (/home/user/vork3d/forma/crates/sculta-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.17s
+     Running tests/clearance_fit.rs (/tmp/build/dev/debug/build/sculta-core/57514ebf0984d47a/out/clearance_fit-57514ebf0984d47a)
+
+running 10 tests
+test empty_mesh_has_no_contact ... ok
+test contact_coplanar_and_positive_gap ... ok
+test contact_band_scales_with_part_size ... ok
+test contained_islands_are_independent_of_order ... ok
+test clearance_detects_a_shim_fully_inside_a_long_rail ... FAILED
+test lint_distinguishes_a_buried_shim_from_one_seated_on_the_rail ... FAILED
+test thin_part_in_an_open_slot_is_clear_despite_overlapping_bounds ... ok
+test issue_142_flush_stacked_parts_report_contact_not_intersecting ... ok
+test transverse_face_piercing_has_a_shared_witness ... ok
+test translated_boxes_agree_with_analytical_distance ... ok
+
+failures:
+
+---- clearance_detects_a_shim_fully_inside_a_long_rail stdout ----
+
+thread 'clearance_detects_a_shim_fully_inside_a_long_rail' (43438526) panicked at crates/sculta-core/tests/clearance_fit.rs:122:13:
+scale=0.001: ClearanceReport { min_distance: 0.0165, intersecting: false, flush_contact: false, closest_a: [0.0075, -0.006, 5e-5], closest_b: [0.007500000000048024, -0.0225, 5.000000000365129e-5], aabb_gap: [-1.2075, -0.028499999999999998, -0.018050000000000004] }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- lint_distinguishes_a_buried_shim_from_one_seated_on_the_rail stdout ----
+
+thread 'lint_distinguishes_a_buried_shim_from_one_seated_on_the_rail' (43438532) panicked at crates/sculta-core/tests/clearance_fit.rs:140:13:
+assertion `left == right` failed: z=17.9
+  left: FlushContact
+ right: Intersecting
+
+
+failures:
+    clearance_detects_a_shim_fully_inside_a_long_rail
+    lint_distinguishes_a_buried_shim_from_one_seated_on_the_rail
+
+test result: FAILED. 8 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sculta-core --test clearance_fit`
